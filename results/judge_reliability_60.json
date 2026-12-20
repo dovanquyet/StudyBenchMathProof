@@ -1,0 +1,1717 @@
+{
+  "summary": {
+    "n_pairs": 60,
+    "tp": 45,
+    "fn": 15,
+    "tn": 60,
+    "fp": 0,
+    "tpr": 0.75,
+    "tnr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 0.875,
+    "cohens_kappa": 0.75,
+    "parse_errors": 1
+  },
+  "by_domain": {
+    "Number Theory": {
+      "n_pairs": 20,
+      "tp": 17,
+      "fn": 3,
+      "tn": 20,
+      "fp": 0,
+      "tpr": 0.85,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "accuracy": 0.925,
+      "cohens_kappa": 0.85,
+      "parse_errors": 0
+    },
+    "Algebra": {
+      "n_pairs": 20,
+      "tp": 17,
+      "fn": 3,
+      "tn": 20,
+      "fp": 0,
+      "tpr": 0.85,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "accuracy": 0.925,
+      "cohens_kappa": 0.85,
+      "parse_errors": 0
+    },
+    "Combinatorics": {
+      "n_pairs": 20,
+      "tp": 11,
+      "fn": 9,
+      "tn": 20,
+      "fp": 0,
+      "tpr": 0.55,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "accuracy": 0.775,
+      "cohens_kappa": 0.55,
+      "parse_errors": 1
+    }
+  },
+  "by_depth": {
+    "2": {
+      "n_pairs": 42,
+      "tp": 33,
+      "fn": 9,
+      "tn": 42,
+      "fp": 0,
+      "tpr": 0.7857,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "accuracy": 0.8929,
+      "cohens_kappa": 0.7857,
+      "parse_errors": 0
+    },
+    "3": {
+      "n_pairs": 17,
+      "tp": 11,
+      "fn": 6,
+      "tn": 17,
+      "fp": 0,
+      "tpr": 0.6471,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "accuracy": 0.8235,
+      "cohens_kappa": 0.6471,
+      "parse_errors": 1
+    },
+    "4": {
+      "n_pairs": 1,
+      "tp": 1,
+      "fn": 0,
+      "tn": 1,
+      "fp": 0,
+      "tpr": 1.0,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "accuracy": 1.0,
+      "cohens_kappa": 1.0,
+      "parse_errors": 0
+    }
+  },
+  "records": [
+    {
+      "problem_id": "NEMO_N3",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete/truncated after beginning to invoke a standard result about power sums; it never establishes the required rational polynomial representation P_k(n)=nQ_k(n).",
+        "It never constructs a common positive integer denominator t or proves that n divides t(f(1)+...+f(n)).",
+        "It never derives the lower bound gcd(n, f(1)+...+f(n)) >= n/t or concludes that this exceeds 2023^2023 for all sufficiently large n."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N4",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and stops immediately after introducing distinct divisors; it does not establish the congruence characterization or count bad moduli.",
+        "It does not provide the required bound on the total number of bad moduli or conclude that a good modulus m <= n^0.01 exists."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N11",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated mid-sentence and does not establish that p does not divide k.",
+        "It omits the application of the divisibility hypothesis to obtain the congruences modulo p for indices n+p+k and n+k.",
+        "It omits the period argument using gcd(k,p+k)=1 and the final conclusion that every difference a_m-a_n is divisible by infinitely many primes."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N16",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is truncated in the forward direction and does not complete the argument for f^j or f^{p-1}.",
+        "The converse direction is entirely missing, including the power-sum congruences, uniqueness of the divisible value, and the argument for arbitrary c."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N26",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated after an incomplete sentence and does not complete part (a).",
+        "It does not provide the integer-valued polynomial basis expansion F(X)=sum a_i binom(X,i) or compare leading coefficients.",
+        "It does not derive v_p(a_k)=-1 or state the resulting contradiction.",
+        "Part (b), including the construction g(X)=product_{j=1}^k (X+jp) and its divisibility argument, is entirely absent."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N32",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is incomplete and stops after the initial algebraic rewriting.",
+        "It never establishes the congruence A^4*C(n,j)^4 \u2261 f(j) mod p using the product congruence and invertibility of j!.",
+        "It never proves the degree bound deg f = 4(p-1-n) < p-1 or identifies the vanishing values f(n+1),...,f(p-1).",
+        "It never applies the finite-field polynomial-sum fact or concludes that p divides the required sum."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N41",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "ref_flaws": [
+        "The proof does not justify that the conditional claim implies the result for every b_n. After obtaining a_{n+k}=3(n+k), it does not show that b_{n+k+1}=1, nor does it handle the possible case b_{n+k+1}=3 (which is prime and leads to a new anchor only after one more step). Hence the induction does not actually close."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated and does not complete the induction or establish the required conclusion.",
+        "The initial cases are not verified; merely listing initial values of b_n does not establish the induction base.",
+        "There is no derivation that b_{n+k}=gcd(n+k,2k+1) or that it divides 2k+1.",
+        "There is no argument excluding composite 2k+1 via a prime divisor and minimality of k.",
+        "There is no proof that 2k+1 is prime, that b_{n+k}=2k+1, or that a_{n+k}=3(n+k)."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N44",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and ends mid-sentence, so it never establishes the required inequality.",
+        "Gauss' identity is applied only to the left-hand side; the right-hand side is not rewritten as required.",
+        "The functions f_i(d) and f(d) are never defined, and the inequality f(d) <= sum_i f_i(d) is not stated or used.",
+        "Cauchy-Schwarz is never applied to sum_i f_i(d)^2, and the final comparison with the right-hand side is absent."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N47",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and stops immediately after factoring n = 2^r(2m+1); it never carries out the induction step.",
+        "It does not handle the case where m is large by decomposing m and prepending 2^r while multiplying the remaining terms by 2^{r+1}.",
+        "It does not handle large r, construct 2^{2q} = 1 + (2^q - 1)(2^q + 1), or obtain k+1 admissible terms.",
+        "It does not prove the threshold implication n >= 4 n_k^3 or establish n_{k+1} = 4 n_k^3, so the induction never reaches k = 2004."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N48",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "ref_flaws": [
+        "In the composite case, the proof constructs the sequence but does not verify that it contains exactly n distinct integers or that every pair satisfies the required strict inequality; it merely states that this is not difficult to check. This is an unproved required milestone."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated in the middle of the case where some a_i is divisible by p, so the required contradiction is not completed.",
+        "The case where no a_i is divisible by p is entirely missing, including the pigeonhole argument on the residues \u00b1a_i modulo p.",
+        "The converse direction for composite 2n-1 is entirely missing, including the required construction and verification."
+      ]
+    },
+    {
+      "problem_id": "IMOPB_PB-Basic-018",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and stops mid-sentence at the definition of d, so no coprimality argument is provided.",
+        "It never establishes that x-y and 2x+2y+1 are coprime, nor that x-y is positive.",
+        "It never applies the coprime product-square lemma to conclude that 2x+2y+1 is a perfect square."
+      ]
+    },
+    {
+      "problem_id": "IMOPB_PB-Basic-021",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The stated divisibility lemma omits the necessary condition that b is odd; as written, 2^a+1 | 2^{ab}+1 is false, e.g. a=1, b=2.",
+        "The proof never establishes that every x_i has 2-adic valuation 1 or that the relevant quotient is odd.",
+        "The induction step is missing: there is no derivation of x_{n-1}-1 | x_n-1 or of x_n | x_{n+1}.",
+        "The candidate proof is incomplete/truncated and does not complete the induction."
+      ]
+    },
+    {
+      "problem_id": "IMOPB_PB-Basic-022",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and stops immediately after asserting the existence of an integer a with P(a)=q^(2024m).",
+        "It never proves that a-c must be a power of q, nor carries out the congruence and divisibility arguments required in Milestones 2 and 3.",
+        "It never establishes that Q takes the value 1 or -1 infinitely often, that Q is constant, or the final restrictions on n and the sign."
+      ]
+    },
+    {
+      "problem_id": "IMOPB_PB-Basic-024",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and ends abruptly at 'In this case, we have a='.",
+        "The even-a case is not carried out: there is no reduction modulo 11, no application of the lemma, and no contradiction.",
+        "The odd-a case is entirely missing, so the required quadratic-residue argument modulo 11 is absent.",
+        "The stated lemma is not proved, though it is standard; more importantly, it is never actually applied."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N1",
+      "domain": "Number Theory",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is truncated after beginning the argument for a_3 and never completes the induction showing that a_1,...,a_{p_n} is a permutation of 1,...,p_n.",
+        "It does not establish the prime-factor restriction for a_k-1,...,a_k-p_n when p_n < k <= p_{n+1} and a_k > p_{n+1}.",
+        "It does not apply Sylvester's theorem or derive the required contradiction for a_k > p_n + p_{n+1}.",
+        "It does not handle the case p_{n+1} < a_k <= p_n + p_{n+1}, nor prove that each block is a permutation or conclude a_n/n -> 1."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N2",
+      "domain": "Number Theory",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "ref_flaws": [
+        "The proof stops after stating the inequality 1/k^2 < 1/(k-1) - 1/k for k>2. It does not explicitly treat the k=2 term separately, telescope the remaining sum, or conclude that the total is strictly less than 4."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and ends mid-sentence after 'On the other hand, n has'.",
+        "It does not establish the divisor-pairing bound that n has at most 2*sqrt(n) divisors, nor derive n_k >= k^2/4.",
+        "It does not derive 1/lcm(a_1,...,a_k) <= 4/k^2 or bound the sum.",
+        "It does not perform the required telescoping estimate or prove the final strict inequality < 4."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N5",
+      "domain": "Number Theory",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated mid-sentence after the first identity and does not complete even the range argument showing the sum equals p+1.",
+        "It never converts the desired inversion count into the number of n with n+I(n)>p+1, so Milestone 1 is incomplete.",
+        "It omits the symmetry pairing I(p-n)=p-I(n) and the formula f(p)=(p-1)/2-u/2 required by Milestone 2.",
+        "It omits the equivalences and root counts for n+I(n)=p and n+I(n)=p\u00b11, and gives no substitution or final bound, so Milestones 3 and 4 are absent."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N6",
+      "domain": "Number Theory",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated and does not establish the required characterization of geometric-mean integrality in terms of p-adic valuations.",
+        "It never introduces v_p(a_n), proves the valuation sequence is nice, or carries out the unbounded-divisor argument.",
+        "It does not show that all p-adic valuations are constant or conclude that every solution is constant."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N7",
+      "domain": "Number Theory",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof ends abruptly after 'the above relation shows', so it never derives that x_{n+1}-x_n <= 0 or that x_n is eventually constant.",
+        "It does not establish that eventual constancy forces k=1 and a_n=b_n eventually.",
+        "It does not provide the required backward induction to prove a_n=b_n for all n."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N8",
+      "domain": "Number Theory",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is incomplete and stops at 'Now let C=(c+1)'. It never proves that every block of C consecutive a-terms contains a term greater than 1, never derives the counting bound d_{Cn} >= n, and never completes the contradiction using b_{Cn} >= 2^n/(Cn+n)."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A1",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is truncated in the middle of an equation and does not rewrite the summand as 2^{k+1}/(x_k+2).",
+        "It does not provide the required telescoping decomposition or perform the summation and final inequality."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A5",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated in the middle of the zero-x case, so the required bound |x| <= 1/2 is not completed.",
+        "The case where all x_n are nonzero is not treated at all.",
+        "The product-over-a-period argument, AM-GM forcing all factors to equal 1, and the converse verification are missing."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A6",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated in the middle of the key inequality and never derives the required bounds n = O(N^{1/2}) and k = O(N^{1/3}).",
+        "There is no estimate for the finitely many cases n <= C, nor any bound k = O(N^{1/2}) for them.",
+        "The counting argument and pigeonhole conclusion showing infinitely many nonrepresentable m are entirely missing."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A14",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "ref_flaws": [
+        "After adding the pairwise AM-GM inequalities, the candidate replaces the resulting weighted sum of squares by an invalid expression: sum_{i=1}^n a_i^2 sum_{j=1}^{n-1} 1/2^{j-i}. This expression does not match the contributions from pairs i<j, includes terms with j<=i, omits the factor 2 in the first contribution, and has negative exponents that can be arbitrarily large.",
+        "The claim that sum_{j=1}^{n-1} 1/2^j < 1 controls the displayed coefficient is unjustified because the actual exponent is j-i, not j, and can be negative.",
+        "No valid collection of the coefficient of each a_k^2 is performed, so the required bound by 2^k is not established."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is incomplete and ends in a malformed expression, so no valid AM-GM inequality is actually established for each pair i<j.",
+        "There is no division by 2*sqrt(2), no summation over all pairs, and no derivation of the required bound.",
+        "The coefficient collection for each a_k^2 is entirely absent, so the crucial comparison with 2^k is not proved."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A15",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated after the incomplete sentence 'It is also clear that taking derivatives is a linear'; linearity is not fully established.",
+        "There is no strong induction expressing (ab)^(k) as a finite nonnegative linear combination of a^(i)b^(j).",
+        "There is no application of the product rule to the inductive expression or verification that coefficients remain nonnegative and finitely supported.",
+        "There is no conclusion that every derivative of ab is positive, so goodness of the product sequence is not proved."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A20",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "ref_flaws": [
+        "The displayed symmetric lower bound is written as sum h >= ||g||_infinity ||1||_1 instead of ||g||_infinity ||f||_1. Since ||1||_1 is infinite/undefined on Z, this key inequality is false as stated.",
+        "The interpolation bound is explicitly proved only for f; the analogous bound for g is asserted but not actually derived."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and ends mid-sentence, so the required arguments are not established.",
+        "The second claimed lower bound is written as sum h >= ||g||_infinity ||1||_1 instead of ||g||_infinity ||f||_1, which is a fatal typo/error.",
+        "No weighted AM-GM combination of the two lower bounds is provided.",
+        "No Lp interpolation bounds for f and g are proved or used.",
+        "The final conclusion sum h >= ||f||_p ||g||_q is never derived."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A22",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is truncated and does not complete the pigeonhole argument or establish x_i = x_j and x_{i+1} = x_{j+1}.",
+        "No argument is given that alpha^j - alpha^i and alpha^{j+1} - alpha^{i+1} are integers.",
+        "The integer cases alpha in {-1, 0, 1}, the nonzero denominator, and the deduction that alpha is rational are not addressed.",
+        "The rational root theorem step forcing alpha to be an integer is absent."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A27",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and terminates mid-word after the initial reformulation; it never applies Chebyshev/rearrangement or proves the required inequality for n>4."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A29",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and stops before applying the pigeonhole principle to n+1 candidate polynomials.",
+        "It never establishes that two distinct Q_i, Q_j agree at z_1.",
+        "It never uses irreducibility to conclude that P divides Q_i - Q_j, nor derives the contradiction with degree less than n."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A30",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete/truncated after beginning the first induction application.",
+        "It does not apply the induction hypothesis to the second truncated pair, does not obtain the required bound involving the maximum, and does not carry out the final algebraic verification."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A32",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The transformed inequality is incorrect: after substituting x=a-1/2, the term becomes (4x+2)/(4x^2+3), not (x+2)/(4x^2+3).",
+        "The proof stops mid-sentence and provides none of the required Cauchy-Schwarz, denominator bounding, or summation arguments."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A34",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and ends immediately after assuming the induction hypothesis.",
+        "The inductive step proving x_{n+2} > sum_{k=1}^{n+1} k x_k is missing.",
+        "The derivation of x_{n+1} > (n+1)x_n from the auxiliary inequality is missing.",
+        "The final iteration to obtain x_n > n! x_1 is missing."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A39",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and ends abruptly after merely grouping the terms; it never establishes the reciprocal-pair lower bound or the reduced inequality.",
+        "Milestones 2, 3, and 4 are entirely missing, so the required final inequality and its algebraic verification are not proved."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A40",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is incomplete and stops immediately after beginning the y=1 substitution.",
+        "It does not establish f(x) < x+1, the eventual lower bound on increments, or the telescoping contradiction."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A2",
+      "domain": "Algebra",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The key lemma is invoked but never stated or proved; the required induction using the finite difference F(X1+1,...)-F(X1,...) is completely absent.",
+        "The proof is incomplete/truncated after 'and the': it does not complete the deduction deg(g) >= 1+(n-1)(m-1) >= n.",
+        "The final application of the key lemma with a_i=m-1 to conclude deg(f) >= deg(g) >= n is not completed."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A3",
+      "domain": "Algebra",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and ends mid-sentence after 'which', so the auxiliary inequality is not actually established.",
+        "The required rewriting of the original product is absent.",
+        "No application of the auxiliary inequality or Cauchy-Schwarz is provided.",
+        "The second application of the auxiliary inequality and derivation of the final bound are absent."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A9",
+      "domain": "Algebra",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated after 'the s'; it never concludes convergence of x_n or establishes x_n <= x.",
+        "It omits the required case analysis for x_k = x versus x_k < x for all k, and therefore does not prove that all solutions are of the claimed forms."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A10",
+      "domain": "Algebra",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated mid-sentence and never completes the density argument.",
+        "The displayed inequality contains f(3^m a)/2^n instead of g(3^m a)/2^n; f is not defined on all such arguments and this is a mathematical error.",
+        "No contradiction argument proving that g is increasing is provided.",
+        "No approximation argument proving g(x) <= x g(1), no symmetric inequality, and no derivation of g(x)=x g(1) are provided."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A12",
+      "domain": "Algebra",
+      "depth": 4,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and ends mid-sentence after asserting that f((X-a)^n) must vanish at a; it never derives the required polynomial identity in a.",
+        "No induction establishing P_n(X)=nX^{n-1}P_1(X)-(n-1)X^nP_0(X) is provided.",
+        "The crucial step showing that F=P_1-XP_0 cannot vanish at any complex number, and hence is a nonzero constant, is entirely absent.",
+        "Consequently, the claimed classification of all solutions is not proved."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A13",
+      "domain": "Algebra",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "ref_flaws": [
+        "The equality sum ab t^{|a|+|b|} = (sum a t^{|a|})^2 is false for the cyclic three-term sum: the left side contains only the cross terms ab, bc, ca, while the square also contains a^2, b^2, c^2 and twice the cross terms.",
+        "Consequently the claimed nonnegativity of sum ab/(1+|a-b|) is not established and is in fact false; for a=1, b=2, c=-10 the cyclic sum is 1 - 20/13 - 10/12 < 0.",
+        "The final conclusion relies on this false or unproved nonnegativity of the transformed second sum, so the original inequality is not proved by the candidate."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated and does not complete the rescaling required in Milestone 1.",
+        "The claim that the second sum is nonnegative is merely asserted, not proved.",
+        "Milestone 2 is entirely absent: no pointwise bound using t^{|a-b|} and t^{|a|+|b|} is established.",
+        "Milestone 3 is absent: the integral identity and square-sum argument are not provided.",
+        "No valid conclusion establishing the original inequality is reached."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C1",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "ref_flaws": [
+        "The step min(x2-(k+1)/2, x3-k/2) <= (x2+x3)/2 - (2k+1)/2 is false. Since min(a,b) <= (a+b)/2, the correct bound is (x2+x3)/2 - (2k+1)/4, not -(2k+1)/2. The claimed stronger bound would require x2-x3 >= k+1, which is not guaranteed.",
+        "Because this per-k bound is invalid, the summed inequality for x4+...+xn is not established, and the subsequent combination proving x2+x3 >= 2n-5 is logically unsupported."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and stops in the middle of the statement for 1 <= k <= n-3.",
+        "The claimed bound x_{k+3} <= (x_2+x_3)/2 - (2k+1)/2 is invalid. Since x_2 >= x_3+1/2, the minimum is x_3-k/2, and the claimed inequality would require x_2-x_3 >= k+1, which is not guaranteed.",
+        "Milestone 3 is not proved: no summation of the bounds over k is given.",
+        "Milestone 4 is not proved: there is no double-counting argument for players 2 through n and no final comparison with x_1."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C2",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "ref_flaws": [
+        "The cross-edge bound contains the term |K_v|(|K_v|+1)/|K_v|, which is undefined when |K_v|=0. Vertices outside K with no neighbors in K are possible and must be handled separately; their contribution is zero.",
+        "The induction hypothesis is invoked on G\\K even when n-k is 0 or 1, outside the stated induction domain n>1. These cases have no internal edges and require a separate trivial bound."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is incomplete and ends mid-expression, so it does not establish the claimed inequality.",
+        "It never applies the induction hypothesis to G\\K or bounds the contribution from edges outside K.",
+        "It never analyzes outside vertices' neighborhoods in K or bounds the cross-edge contribution.",
+        "It never combines the internal, induced-subgraph, and cross-edge contributions to obtain n^2/2."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C3",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and stops after defining the coprime-pair condition and bar(S).",
+        "It never establishes the count of admissible pairs as the sum over A of 2^{|bar(A)|}.",
+        "It never relates the parity of this count to the number of good subsets.",
+        "It never defines or uses the swapping involution to show that the total number of admissible pairs is odd."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C5",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ref_flaws": [
+        "Pairwise distinctness of the x_{p,q} is merely asserted; the required argument comparing q and s and ruling out equality is not supplied.",
+        "The proof does not handle n = N_M being 0 or less than k. M > k does not imply a_k <= M, so a_n may be undefined and the claimed pair count (k+1)n - k(k+1)/2 is invalid unless n >= k.",
+        "Consequently, the stronger bound is not rigorously established, even though the final algebraic implication from the stronger bound to the required bound is correct."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and ends abruptly after beginning the implication check; it never proves the stated stronger bound.",
+        "It does not fix M and n=N_M or introduce the integers x_{p,q}=a_q+a_1+...+a_p.",
+        "It does not prove pairwise distinctness of the x_{p,q} using the sequence hypothesis.",
+        "It does not perform the required counting or derive the final bound."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C7",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof only states the key identity and does not expand the 2018th power over all sequences.",
+        "It does not restrict the nonnegative expansion to sequences whose sum is 3860 or show that each contributes 2^{-3860}.",
+        "It does not apply monotonicity to derive 2^{-3860}|S| <= (2018/2048)^{2018} and hence the required bound."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C9",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete/truncated and never provides the promised inductive construction of pairwise disjoint residue classes A_i.",
+        "It does not define the annual report sequence or the reset/increment rule.",
+        "It does not verify the indicator bounds or that at most one indicator decreases each year."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C10",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and stops before establishing that \u00b1i is nonzero modulo 2n+1 for 1\u2264i\u2264n.",
+        "It never proves that a point outside S has a neighbor in S exactly when its residue is \u00b1i modulo 2n+1.",
+        "It never uses the fact that the nonzero residues modulo 2n+1 are uniquely represented by \u00b11,...,\u00b1n to conclude that every point outside S has exactly one neighbor in S."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C11",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "ref_flaws": [
+        "The product is taken only for k=1,...,n-1, whereas the nth dismissal must also be included to eliminate all useful policemen by the nth evening.",
+        "The displayed denominator 2n(2n-1)...(n+1) does not match the stated product up to n-1, whose last denominator factor is n+2. The calculation silently inserts the missing k=n factor 1/(n+1), so the claimed equality to 1/2^n is invalid.",
+        "Consequently, the final useful count is not proved to be less than 1 by the nth evening; the conclusion that all policemen become useless does not follow."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and ends mid-sentence after 'We will prove that the thief can dismiss'; it provides no dismissal strategy or counting argument.",
+        "It does not establish the day-k averaging claim that some dismissal eliminates at least a fraction k/(2n+1-k) of useful policemen.",
+        "It does not derive or telescope the product bound for the number of useful policemen.",
+        "It does not conclude that fewer than 2^n policemen leave fewer than one useful policeman, hence zero."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C23",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete/truncated after beginning the case b_i=b_j; it does not establish the required contradiction.",
+        "It never proves that the b_i are pairwise distinct or that their product is at least n!.",
+        "It never derives A/p^{v_p(A)} >= n! for every prime divisor p.",
+        "It never multiplies over all m prime divisors to obtain the required inequality."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C28",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "ref_flaws": [
+        "The existence of a decomposition into binom(k,k/2) symmetric chains whose consecutive elements differ by multiplication by one prime is asserted without construction or proof. This is a nontrivial central lemma, not an immediate fact.",
+        "The divisor-subset identification is not explicitly established, and the first sentence refers to an undefined n instead of N."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof does not identify divisors with subsets of the k primes or explicitly connect parity of prime factors to subset-size parity.",
+        "The claimed decomposition into symmetric chains is merely asserted; the required property that consecutive elements differ by multiplication by one prime is not established.",
+        "The proof is truncated after 'Fix such a chain, say C=', so it contains no argument about the intersection of a chain with [a,b], parity alternation, or the per-chain imbalance bound.",
+        "There is no summation over the chains to derive S1 - S2 <= binom(k,k/2)."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C30",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete/truncated after establishing that every valid assignment has the form f_sigma; it does not prove the converse that every ordering yields a valid assignment.",
+        "It does not establish the upper bound of n! valid assignments.",
+        "It does not establish the lower bound of n assignments, either by component decomposition or by the connected-graph root construction."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C36",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The uniqueness argument is incomplete and ends mid-sentence, so it does not establish the required bound j_k <= k-1 or force p=n and j_k=k-1.",
+        "Part (b) is entirely absent: there is no consideration of subset sums of a_2,...,a_n modulo a_1 and no proof that a_1 >= 2^{n-1}."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C42",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is truncated in the middle of the induction target and never completes the argument.",
+        "No AM-GM bound for the leaf edge is applied, so the reduction to a weighted inequality on T' is missing.",
+        "The rescaling y_b = sqrt((n-2)/(n-1)) x_b and the application/comparison of the inductive hypothesis on T' are absent."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C43",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated in the middle of the argument that A is independent, so Milestone 2 is not completed.",
+        "There is no treatment of the case where N(v) is not a clique, so the required (n-k)-coloring is never constructed.",
+        "There is no treatment of the case where N(v) is a clique, so the contradiction with Delta = n-k is never established."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C4",
+      "domain": "Combinatorics",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PARSE_ERROR",
+      "ref_milestones": null,
+      "ref_flaws": [
+        "Judge output was not valid JSON."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is incomplete and stops in the middle of defining C; it never establishes the required decomposition of an arbitrary map into cyclic and transient parts.",
+        "No entry-time bound R or inequality ord(tau) <= R + ord(sigma) is proved.",
+        "The assumption ord(tau) > f(n) + n^0.501 is never used to derive R > n^0.501 or |C| <= n - n^0.501.",
+        "The prime-counting estimate alone is not shown to imply that the sum of primes below n^0.501 exceeds n, and the existence of a prime dividing no cycle length is not established.",
+        "The final extension by a p-cycle, the bound ord(sigma) <= f(n)/2, and the resulting contradiction are entirely absent."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C6",
+      "domain": "Combinatorics",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated after 'For each subset A of {1,' and therefore never establishes the required congruence M \u2261 -N_i (mod p_i).",
+        "It omits the alternating subset-sum power identity for positive exponents less than n.",
+        "It omits the application of Fermat's Little Theorem with exponent p_i - 1 and the counting argument showing M + N_i \u2261 0 (mod p_i)."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C8",
+      "domain": "Combinatorics",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "ref_flaws": [
+        "The proof stops after saying it suffices to identify coefficients; it never actually extracts the coefficient of X^{n(n+1)/2} or concludes the required equality.",
+        "It does not justify that on the left only indices k=0,...,n-1 contribute: the k=n term would involve sigma(0), which is not defined in the series, and k>n gives negative exponents."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is truncated in the middle of the first generating-function identity and does not establish the equality with -XP'/P.",
+        "Jacobi's triple product identity and the resulting formula for P^3 are never invoked or proved.",
+        "The multiplication of series and the identity -XP^2P' = -(X/3)(P^3)' are absent.",
+        "The required coefficient extraction and final comparison are absent, so the claimed identity is never proved."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C12",
+      "domain": "Combinatorics",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "ref_flaws": [
+        "The final covering lemma is invoked as well-known without the required bit-vector proof; this is an unproved leap."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is truncated mid-sentence while beginning the argument for Milestone 2, so it never establishes that every edge of K_n belongs to some G_i.",
+        "Milestone 3 is entirely absent: there is no proof that each G_i is bipartite or that odd cycles are impossible.",
+        "Milestone 4 is entirely absent: there is no use of the 2^k bound for covering K_n by k bipartite graphs."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C13",
+      "domain": "Combinatorics",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof stops after establishing |S|+|T| <= 2^n and does not apply Kleitman's lemma.",
+        "It does not establish |S intersect T| >= |S||T|/2^n or the inequality |S intersect T| <= |S|+|T|-2p.",
+        "It does not introduce the normalized variables or derive the quadratic inequality leading to the required bound."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C16",
+      "domain": "Combinatorics",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "ref_flaws": [
+        "The inequality n^2 - n + 8mn H_{n-1} - 8m(n-1) < 8mn ln n is asserted without justification. It is not immediate from H_{n-1} < ln n, which is false; it requires a nontrivial harmonic-sum estimate together with m >= n >= 2022.",
+        "The final implication from k^2/n - k < 8mn ln n to k <= 3n sqrt(m log n) is not proved. The statement that the result follows quickly is an unproved leap and does not explicitly use m >= n >= 2022."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and stops immediately after the initial double-counting/Cauchy step.",
+        "It never proves the common-neighbor bound |x'-x| <= 4m/|y-z| or the resulting upper bound 1 + 4m/|y-z|.",
+        "It never performs the summation over ordered pairs y != z to obtain the required harmonic-sum estimate.",
+        "It never bounds the harmonic sum or derives the final bound k <= 3n sqrt(m log n)."
+      ]
+    }
+  ]
+}

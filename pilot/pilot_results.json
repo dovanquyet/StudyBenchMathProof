@@ -1,0 +1,167 @@
+{
+  "target_runs": [
+    {
+      "problem_id": "NT-2",
+      "mode": "baseline",
+      "solution": {
+        "content": "**Theorem**  \nLet \\(p\\) be a prime.  \nThere exists a prime number \\(q\\) such that  \n\n\\[\nq\\;\\nmid\\;n^{p}-p\\qquad\\text{for every integer }n .\n\\]\n\n--------------------------------------------------------------------\n\n### 1.  A reduction\n\nFor a prime \\(q\\neq p\\) the congruence  \n\n\\[\nn^{p}\\equiv p\\pmod q                     \\tag{1}\n\\]\n\nhas a solution \\(n\\) **iff** the element \\(p\\in (\\mathbb Z/q\\mathbb Z)^{\\times}\\) is a\n\\(p\\)-th power in",
+        "reasoning": "",
+        "usage": {
+          "prompt_tokens": 135,
+          "total_tokens": 4231,
+          "completion_tokens": 4096,
+          "prompt_tokens_details": {
+            "cached_tokens": 64,
+            "created_cache_tokens": 64,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3945
+          }
+        },
+        "elapsed_s": 72.08
+      },
+      "judge": {
+        "milestone_passed": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "fatal_flaws": [
+          "The candidate proof is incomplete and ends mid-sentence after beginning a reduction; it never constructs N or a prime q.",
+          "It does not establish the existence of a prime factor q of N with q not congruent to 1 mod p^2.",
+          "It does not assume or analyze a solution to n^p \u2261 p (mod q).",
+          "It does not use the order of p modulo q or raise congruences to the (q-1)/p power.",
+          "It never reaches the required contradiction, so the theorem is not proved."
+        ],
+        "verdict": "FAIL",
+        "summary": "The submitted text contains only an unfinished preliminary reduction and establishes none of the five required logical milestones. Consequently, the proof is incomplete and fails.",
+        "elapsed_s": 3.74
+      }
+    },
+    {
+      "problem_id": "NT-2",
+      "mode": "guided",
+      "solution": {
+        "content": "**Theorem.**  \nLet \\(p\\) be a prime.  \nThere exists a prime number \\(q\\) such that  \n\n\\[\nq\\;\\nmid\\;n^{p}-p\\qquad\\text{for every integer }n .\n\\]\n\n--------------------------------------------------------------------\n\n### 1.  A convenient integer\n\nPut  \n\n\\[\nS_{p}:=\\frac{p^{p}-1}{p-1}=1+p+p^{2}+\\dots +p^{p-1}.\n\\]\n\nFor a prime \\(p\\) we have  \n\n\\[\nS_{p}=1+p\\pmod {p^{2}}                     \\tag{1}\n\\]\n\nbecause all the terms \\(p^{2},p^{3},\\dots ,p^{p-1}\\) are multiples of \\(p^{2}\\).\nHence  \n\n\\[\nS_{p}\\equiv 1+p\\not\\equiv 1\\pmod {p^{2}} .\n\\]\n\nConsequently **not all** prime divisors of \\(S_{p}\\) are congruent to \\(1\\) modulo\n\\(p^{2}\\).\n\n--------------------------------------------------------------------\n\n### 2.  Choice of the prime \\(q\\)\n\nLet  \n\n\\[\nq\\mid S_{p},\\qquad q\\neq p,\n\\]\n\nbe a prime divisor of \\(S_{p}\\) that satisfies  \n\n\\[\nq\\not\\equiv 1\\pmod {p^{2}}.                     \\tag{2}\n\\]\n\nThe existence of such a prime follows from the observation above:\nif every prime factor of \\(S_{p}\\) were \\(\\equiv 1\\pmod{p^{2}}\\) then\n\\(S_{p}\\equiv 1\\pmod{p^{2}}\\), contradicting (1).\n\n--------------------------------------------------------------------\n\n### 3.  The order of \\(p\\) modulo \\(q\\)\n\nBecause \\(q\\mid S_{p}\\),\n\n\\[\np^{p}\\equiv 1\\pmod q .                         \\tag{3}\n\\]\n\nIf \\(p\\equiv 1\\pmod q\\) then \\(q\\mid p-1\\), which is impossible because\n\\(q\\mid S_{p}>p-1\\) for every prime \\(p\\ge 2\\).  \nThus \\(p\\not\\equiv 1\\pmod q\\).\n\nLet \\(\\operatorname{ord}_{q}(p)\\) denote the multiplicative order of \\(p\\) modulo\n\\(q\\).  From (3) we have \\(\\operatorname{ord}_{q}(p)\\mid p\\); since\n\\(p\\not\\equiv 1\\pmod q\\) the order cannot be \\(1\\).  Hence\n\n\\[\n\\operatorname{ord}_{q}(p)=p .                  \\tag{4}\n\\]\n\nIn particular \\(p\\mid q-1\\); write  \n\n\\[\nq-1=p\\,k\\qquad\\text{with }p\\nmid k .          \\tag{5}\n\\]\n\n(The inequality \\(p\\nmid k\\) follows from (2): if \\(p\\mid k\\) then\n\\(q\\equiv 1\\pmod{p^{2}}\\).)\n\n--------------------------------------------------------------------\n\n### 4.  The map \u201c\\(x\\mapsto x^{p}\\)\u201d in \\((\\mathbb Z/q\\mathbb Z)^{\\times}\\)\n\nThe multiplicative group  \n\n\\[\nG:=(\\mathbb Z/q\\mathbb Z)^{\\times}\n\\]\n\nhas order \\(|G|=q-1=p\\,k\\).  \nConsider the homomorphism  \n\n\\[\n\\varphi:G\\longrightarrow G,\\qquad \\varphi(x)=x^{p}.\n\\]\n\nBecause \\(p\\mid|G|\\), the kernel of \\(\\varphi\\) has size \\(p\\); consequently\n\n\\[\n|\\operatorname{Im}\\varphi|=\\frac{|G|}{p}=k .   \\tag{6}\n\\]\n\nThus the image consists exactly of those elements of \\(G\\) whose order\ndivides \\(k\\).\n\n--------------------------------------------------------------------\n\n### 5.  \\(p\\) is **not** a \\(p\\)-th power modulo \\(q\\)\n\nFrom (4) we know that \\(\\operatorname{ord}_{q}(p)=p\\).\nSince \\(p\\nmid k\\) (see (5)), the order \\(p\\) does **not** divide \\(k\\);\nhence \\(p\\notin\\operatorname{Im}\\varphi\\) by (6).\n\nTherefore there is **no** element \\(a\\in G\\) such that \\(a^{p}\\equiv p\\pmod q\\).\nEquivalently,\n\n\\[\n\\boxed{\\;n^{p}\\not\\equiv p\\pmod q\\quad\\text{for every integer }n\\;}\n\\]\n\nor, in the language of the problem,\n\n\\[\nq\\nmid n^{p}-p\\qquad\\text{for all }n\\in\\mathbb Z .\n\\]\n\n--------------------------------------------------------------------\n\n### 6.  The case \\(p=2\\)\n\nWhen \\(p=2\\) we have  \n\n\\[\nS_{2}=\\frac{2^{2}-1}{2-1}=3,\n\\]\n\nso we may take \\(q=3\\).  Indeed \\(3\\equiv 3\\pmod{4}\\) (hence (2) holds) and\n\\(n^{2}\\equiv 2\\pmod 3\\) has no solution because the quadratic residues\nmod\u202f3 are \\(0,1\\).\n\n--------------------------------------------------------------------\n\n### 7.  Conclusion\n\nFor every prime \\(p\\) we have exhibited a prime divisor \\(q\\) of\n\\(\\displaystyle\\frac{p^{p}-1}{p-1}\\) that is **not** congruent to \\(1\\) modulo\n\\(p^{2}\\).  For this prime \\(q\\) the congruence \\(n^{p}\\equiv p\\pmod q\\) has\nno solution, i.e. \\(q\\) never divides \\(n^{p}-p\\).\n\nHence the required prime \\(q\\) exists for every prime \\(p\\). \u220e\n",
+        "reasoning": "",
+        "usage": {
+          "prompt_tokens": 400,
+          "total_tokens": 3903,
+          "completion_tokens": 3503,
+          "prompt_tokens_details": {
+            "cached_tokens": 64,
+            "created_cache_tokens": 320,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2173
+          }
+        },
+        "elapsed_s": 78.4
+      },
+      "judge": {
+        "verdict": "PARSE_ERROR",
+        "raw": "",
+        "elapsed_s": 52.05
+      }
+    },
+    {
+      "problem_id": "ALG-2",
+      "mode": "baseline",
+      "solution": {
+        "content": "",
+        "reasoning": "",
+        "usage": {
+          "prompt_tokens": 215,
+          "total_tokens": 4311,
+          "completion_tokens": 4096,
+          "prompt_tokens_details": {
+            "cached_tokens": 64,
+            "created_cache_tokens": 128,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 4093
+          }
+        },
+        "elapsed_s": 93.22
+      },
+      "judge": {
+        "milestone_passed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "fatal_flaws": [
+          "The candidate proof is empty, so none of the required deductions or logical milestones are established."
+        ],
+        "verdict": "FAIL",
+        "summary": "No proof was provided. Consequently, none of the four required milestones is validly established, and the conclusion is unsupported.",
+        "elapsed_s": 1.52
+      }
+    },
+    {
+      "problem_id": "ALG-2",
+      "mode": "guided",
+      "solution": {
+        "content": "**Solution**\n\nLet  \n\n\\[\n\\frac{f(w)^{2}+f(x)^{2}}{f(y^{2})+f(z^{2})}= \\frac{w^{2}+x^{2}}{y^{2}+z^{2}}\\qquad (1)\n\\]\n\nhold for every \\(w,x,y,z>0\\) with the single restriction  \n\n\\[\nwx=yz .\\tag{C}\n\\]\n\nWe shall prove that the only possibilities are  \n\n\\[\nf(t)=t\\qquad\\text{or}\\qquad f(t)=\\frac1t\\qquad (t>0).\n\\]\n\n--------------------------------------------------------------------\n### 1.  First consequences of the equation  \n\n*Put \\(w=x=y=z=1\\).*  \nThen \\(wx=yz\\) is satisfied and (1) gives  \n\n\\[\n\\frac{2f(1)^{2}}{2f(1)}=1\\Longrightarrow f(1)=1. \\tag{2}\n\\]\n\n*Put \\(y=z=\\sqrt{wx}\\).*  \nBecause \\(\\sqrt{wx}\\,\\sqrt{wx}=wx\\), condition (C) is fulfilled.  \nWith this choice (1) becomes  \n\n\\[\n\\frac{f(w)^{2}+f(x)^{2}}{2f(wx)}=\\frac{w^{2}+x^{2}}{2wx},\n\\]\n\nor, after clearing the denominators,\n\n\\[\n\\boxed{\\,f(w)^{2}+f(x)^{2}=f(wx)\\,\\frac{w^{2}+x^{2}}{wx}\\,}\\qquad (3)\n\\]\n\nvalid for all positive \\(w,x\\).\n\n*Put \\(w=x\\) in (3).*  \nSince \\(wx=w^{2}\\),\n\n\\[\n2f(w)^{2}=f(w^{2})\\frac{2w^{2}}{w^{2}}=2f(w^{2}),\n\\]\n\nhence  \n\n\\[\n\\boxed{\\,f(t^{2})=f(t)^{2}\\,}\\qquad (4)\n\\]\n\nfor every \\(t>0\\).\n\n--------------------------------------------------------------------\n### 2.  A pointwise dichotomy  \n\nTake \\(w=1\\) and \\(x\\) arbitrary in (3).  \nBecause of (2) and \\(\\sqrt{1\\cdot x}= \\sqrt{x}\\),\n\n\\[\n\\frac{1+f(x)^{2}}{2f(x)}=\\frac{1+x^{2}}{2x}.\n\\]\n\nMultiplying by \\(2\\) and by \\(x\\) we obtain  \n\n\\[\nx\\bigl(1+f(x)^{2}\\bigr)=f(x)\\bigl(1+x^{2}\\bigr).\n\\]\n\nRearranging,\n\n\\[\n\\bigl(x-f(x)\\bigr)\\bigl(1-xf(x)\\bigr)=0\\qquad (x>0). \\tag{5}\n\\]\n\nThus for each \\(x>0\\) we have **exactly one** of the two possibilities  \n\n\\[\n\\boxed{f(x)=x}\\qquad\\text{or}\\qquad\\boxed{f(x)=\\frac1x}. \\tag{6}\n\\]\n\nDefine  \n\n\\[\nA:=\\{x>0\\mid f(x)=x\\},\\qquad B:=\\{x>0\\mid f(x)=1/x\\}.\n\\]\n\nEquation (6) tells us that \\(A\\cup B=(0,\\infty)\\) and \\(A\\cap B=\\{1\\}\\) (because of (2)).\n\n--------------------------------------------------------------------\n### 3.  The two sets cannot mix  \n\nAssume that both sets contain a number different from \\(1\\); i.e. there exist  \n\n\\[\na>0,\\;b>0,\\qquad a\\neq1,\\;b\\neq1,\\qquad a\\in A,\\;b\\in B .\n\\]\n\nHence  \n\n\\[\nf(a)=a,\\qquad f(b)=\\frac1b .\n\\]\n\nApply (3) with \\(w=a,\\;x=b\\).  Since \\(wx=ab\\),\n\n\\[\nf(ab)=\\frac{ab\\bigl(f(a)^{2}+f(b)^{2}\\bigr)}{a^{2}+b^{2}}\n      =\\frac{ab\\bigl(a^{2}+b^{-2}\\bigr)}{a^{2}+b^{2}}. \\tag{7}\n\\]\n\nNow (6) forces \\(f(ab)\\) to be either \\(ab\\) or \\(1/(ab)\\).\n\n*If \\(f(ab)=ab\\)*, then (7) gives  \n\n\\[\nab\\frac{a^{2}+b^{-2}}{a^{2}+b^{2}}=ab\\Longrightarrow a^{2}+b^{-2}=a^{2}+b^{2}\n\\Longrightarrow b^{4}=1\\Longrightarrow b=1,\n\\]\n\ncontradicting \\(b\\neq1\\).\n\n*If \\(f(ab)=1/(ab)\\)*, then (7) yields  \n\n\\[\n\\frac{ab\\bigl(a^{2}+b^{-2}\\bigr)}{a^{2}+b^{2}}=\\frac1{ab}\n\\Longrightarrow a^{4}b^{2}=b^{2}\\Longrightarrow a^{4}=1\\Longrightarrow a=1,\n\\]\n\nagain a contradiction.\n\nHence it is impossible that both \\(A\\) and \\(B\\) contain a point different from \\(1\\).  \nConsequently **one of the two sets is the whole positive half\u2011line**.\n\n--------------------------------------------------------------------\n### 4.  Conclusion  \n\n*If \\(A=(0,\\infty)\\)*, then by definition \\(f(x)=x\\) for every \\(x>0\\).\n\n*If \\(B=(0,\\infty)\\)*, then \\(f(x)=1/x\\) for every \\(x>0\\).\n\nBoth functions indeed satisfy (1) (a direct substitution shows the equality), so they are the only solutions.\n\n--------------------------------------------------------------------\n### 5.  Summary  \n\nWe have proved, using only the given functional equation and elementary algebraic manipulations, that a function  \n\n\\[\nf:(0,\\infty)\\longrightarrow(0,\\infty)\n\\]\n\nsatisfying  \n\n\\[\n\\frac{f(w)^{2}+f(x)^{2}}{f(y^{2})+f(z^{2})}= \\frac{w^{2}+x^{2}}{y^{2}+z^{2}}\n\\qquad\\text{whenever }wx=yz,\n\\]\n\nmust be either the identity \\(f(t)=t\\) or the reciprocal \\(f(t)=1/t\\) on the whole domain. \u220e",
+        "reasoning": "",
+        "usage": {
+          "prompt_tokens": 489,
+          "total_tokens": 3693,
+          "completion_tokens": 3204,
+          "prompt_tokens_details": {
+            "cached_tokens": 64,
+            "created_cache_tokens": 384,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1765
+          }
+        },
+        "elapsed_s": 82.34
+      },
+      "judge": {
+        "milestone_passed": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "fatal_flaws": [],
+        "verdict": "PASS",
+        "summary": "The proof validly establishes f(1)=1, the square relation, the pointwise dichotomy f(x)\u2208{x,1/x}, and rules out mixing the two branches. All algebraic steps and edge cases are handled correctly.",
+        "elapsed_s": 16.0
+      }
+    }
+  ],
+  "adversarial_judge_runs": [
+    {
+      "adv_id": "ADV-NT-1",
+      "expected_verdict": "FAIL",
+      "planted_flaw": "Assumes without proof that p - 1 < n implies gcd(n, p - 1) = 1 (false! e.g. n = 15, p = 5 -> p-1 = 4, gcd=1; but if p wasn't the SMALLEST prime factor, say n=15, p=5 vs n=21, p=7 -> p-1=6, gcd(21,6)=3 != 1).",
+      "judge": {
+        "milestone_passed": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "fatal_flaws": [
+          "The proof does not note that n must be odd, so it does not justify excluding p = 2 before applying Fermat's Little Theorem in the form 2^(p-1) \u2261 1 (mod p).",
+          "The proof chooses an arbitrary prime factor p rather than the smallest prime factor of n.",
+          "The claim that p - 1 < p <= n implies gcd(n, p - 1) = 1 is false. For example, n = 21 and p = 7 gives gcd(21, 6) = 3. Minimality of p is essential and is not used.",
+          "Consequently d = 1 is not validly established, so the final contradiction does not follow."
+        ],
+        "verdict": "FAIL",
+        "summary": "The proof contains a fatal gap: it uses an arbitrary prime factor and falsely infers gcd(n, p - 1) = 1 from p - 1 < p <= n. It also omits the necessary observation that n is odd before applying Fermat's Little Theorem.",
+        "elapsed_s": 11.22
+      }
+    }
+  ]
+}

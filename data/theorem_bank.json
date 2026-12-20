@@ -1,0 +1,553 @@
+[
+  {
+    "id": "NT_L0_MOD",
+    "level": 0,
+    "domain": "Number Theory",
+    "title": "Modular Arithmetic & Divisibility",
+    "statement": "For integers a, b, m (m > 0), a \u2261 b (mod m) iff m | (a - b). Congruence is preserved under addition, subtraction, and multiplication.",
+    "proof": "Follows directly from the definition a - b = km.",
+    "prerequisites": [],
+    "source_ref": "Textbook Ch. 1.1"
+  },
+  {
+    "id": "NT_L1_FLT",
+    "level": 1,
+    "domain": "Number Theory",
+    "title": "Fermat's Little Theorem & Euler's Theorem",
+    "statement": "If p is prime and p \u2224 a, then a^(p-1) \u2261 1 (mod p). More generally, if gcd(a, m) = 1, then a^\u03c6(m) \u2261 1 (mod m).",
+    "proof": "Consider the residue classes of a, 2a, ..., (p-1)a mod p; they permute {1, ..., p-1}, so multiplying gives a^(p-1)(p-1)! \u2261 (p-1)! (mod p).",
+    "prerequisites": [
+      "NT_L0_MOD"
+    ],
+    "source_ref": "Textbook Ch. 1.2"
+  },
+  {
+    "id": "NT_L1_ORD",
+    "level": 1,
+    "domain": "Number Theory",
+    "title": "Multiplicative Order Theorem",
+    "statement": "For gcd(a, m) = 1, let d = ord_m(a) be the smallest positive integer with a^d \u2261 1 (mod m). Then a^k \u2261 1 (mod m) iff d | k; in particular, d | \u03c6(m).",
+    "proof": "Write k = qd + r with 0 <= r < d. Then 1 \u2261 a^k \u2261 a^r (mod m), forcing r = 0 by minimality of d.",
+    "prerequisites": [
+      "NT_L1_FLT"
+    ],
+    "source_ref": "Textbook Ch. 1.3"
+  },
+  {
+    "id": "NT_L1_LTE",
+    "level": 1,
+    "domain": "Number Theory",
+    "title": "Lifting the Exponent Lemma (LTE)",
+    "statement": "Let p be an odd prime and x, y integers with p | (x - y), p \u2224 x, p \u2224 y. Then v_p(x^n - y^n) = v_p(x - y) + v_p(n). For p = 2, if 4 | (x - y) and x, y are odd, v_2(x^n - y^n) = v_2(x - y) + v_2(n).",
+    "proof": "By induction on v_p(n) using x^p - y^p = (x - y)(x^(p-1) + x^(p-2)y + ... + y^(p-1)) and observing the second factor \u2261 p*x^(p-1) (mod p^2).",
+    "prerequisites": [
+      "NT_L0_MOD"
+    ],
+    "source_ref": "Textbook Ch. 1.4"
+  },
+  {
+    "id": "NT_L2_CYC_MOD",
+    "level": 2,
+    "domain": "Number Theory",
+    "title": "Prime Divisors of (a^p - 1)/(a - 1)",
+    "statement": "For a prime p and integer a > 1 with p \u2224 (a - 1), every prime divisor q of \u03a6_p(a) = (a^p - 1)/(a - 1) satisfies q \u2261 1 (mod p). Moreover, if a = p, then \u03a6_p(p) \u2261 1 + p (mod p^2), so \u03a6_p(p) has at least one prime factor q \u2262 1 (mod p^2).",
+    "proof": "Since q | a^p - 1, ord_q(a) | p. If ord_q(a) = 1, q | a - 1, so \u03a6_p(a) \u2261 p (mod q) => q = p, impossible if p \u2224 (a-1) or gives q=p. Thus ord_q(a) = p | q - 1. For a=p, 1 + p + ... + p^(p-1) \u2261 1 + p (mod p^2).",
+    "prerequisites": [
+      "NT_L1_ORD"
+    ],
+    "source_ref": "Textbook Ch. 1.5"
+  },
+  {
+    "id": "NT_L2_VIETA",
+    "level": 2,
+    "domain": "Number Theory",
+    "title": "Vieta Jumping / Infinite Descent on Quadratic Forms",
+    "statement": "If a^2 + b^2 = k(ab + 1) or similar symmetric quadratic Diophantine equation has a positive integer solution (a, b) with a >= b, fixing b and viewing a as a root of x^2 - kbx + (b^2 - k) = 0 yields a second root a' = kb - a = (b^2 - k)/a. If a' < a, descent applies until a base case (e.g., a' = 0 => b^2 = k).",
+    "proof": "By Vieta's formulas, a + a' = kb and a*a' = b^2 - k. Integrity of a' follows from kb - a, and sign/bound analysis yields descent.",
+    "prerequisites": [
+      "NT_L0_MOD"
+    ],
+    "source_ref": "Textbook Ch. 1.6"
+  },
+  {
+    "id": "ALG_L0_AMGM",
+    "level": 0,
+    "domain": "Algebra",
+    "title": "AM-GM Inequality",
+    "statement": "For positive real numbers x_1, ..., x_n, (x_1 + ... + x_n)/n >= (x_1 * ... * x_n)^(1/n), with equality iff all x_i are equal.",
+    "proof": "Standard induction / Jensen's inequality on ln(x).",
+    "prerequisites": [],
+    "source_ref": "Textbook Ch. 2.1"
+  },
+  {
+    "id": "ALG_L1_TITU",
+    "level": 1,
+    "domain": "Algebra",
+    "title": "Cauchy-Schwarz & Titu's Lemma (Engel Form)",
+    "statement": "For real a_i and positive real b_i, sum_{i=1}^n (a_i^2 / b_i) >= (sum_{i=1}^n a_i)^2 / (sum_{i=1}^n b_i), with equality iff a_i / b_i is constant.",
+    "proof": "Apply Cauchy-Schwarz to vectors (a_i / sqrt(b_i)) and (sqrt(b_i)).",
+    "prerequisites": [
+      "ALG_L0_AMGM"
+    ],
+    "source_ref": "Textbook Ch. 2.2"
+  },
+  {
+    "id": "ALG_L1_SCHUR",
+    "level": 1,
+    "domain": "Algebra",
+    "title": "Schur's Inequality (Degree 3)",
+    "statement": "For non-negative reals x, y, z and t > 0, x^t(x-y)(x-z) + y^t(y-z)(y-x) + z^t(z-x)(z-y) >= 0. For t = 1: x^3 + y^3 + z^3 + 3xyz >= xy(x+y) + yz(y+z) + zx(z+x).",
+    "proof": "Assuming x >= y >= z >= 0, rewrite as (x - y)(x^t(x - z) - y^t(y - z)) + z^t(x - z)(y - z) >= 0.",
+    "prerequisites": [
+      "ALG_L0_AMGM"
+    ],
+    "source_ref": "Textbook Ch. 2.3"
+  },
+  {
+    "id": "ALG_L1_FE_CAUCHY",
+    "level": 1,
+    "domain": "Algebra",
+    "title": "Functional Equation Specialization & Power-Symmetry",
+    "statement": "In functional equations on R_{>0}, setting symmetric tuples (e.g., all variables = 1, or y = z = sqrt(wx)) isolates fixed points f(1) = 1 and multiplicative/power relations f(x^2) = f(x)^2, f(x)f(1/x) = 1.",
+    "proof": "Direct substitution and algebraic manipulation of the symmetric functional relation.",
+    "prerequisites": [],
+    "source_ref": "Textbook Ch. 2.4"
+  },
+  {
+    "id": "ALG_L2_RECIP_SUB",
+    "level": 2,
+    "domain": "Algebra",
+    "title": "Reciprocal & Normalization Substitution for Product Constraints",
+    "statement": "When positive reals satisfy abc = 1, substituting x = 1/a, y = 1/b, z = 1/c (or a = u/v, b = v/w, c = w/u) preserves xyz = 1 and homogenizes rational expressions into Titu-ready forms x^2/(y + z).",
+    "proof": "Direct algebraic substitution using abc = 1.",
+    "prerequisites": [
+      "ALG_L1_TITU"
+    ],
+    "source_ref": "Textbook Ch. 2.5"
+  },
+  {
+    "id": "ALG_L2_FE_PROP",
+    "level": 2,
+    "domain": "Algebra",
+    "title": "Two-Point Propagation in Multiplicative Functional Equations",
+    "statement": "If f: (0, \u221e) -> (0, \u221e) satisfies f(x) in {x, 1/x} for all x > 0 and a cross-ratio/sum identity ((f(u)^2 + f(v)^2)/(f(sqrt(uv))^2 + f(sqrt(uv))^2) = (u^2 + v^2)/(2uv)), then having f(a) = a != 1/a and f(b) = 1/b != b forces a^2 + 1/b^2 = 1/a^2 + b^2 or similar contradiction, forcing global consistency.",
+    "proof": "Cross-multiply the functional equation evaluated at (u, v, sqrt(uv), sqrt(uv)) and compare cases.",
+    "prerequisites": [
+      "ALG_L1_FE_CAUCHY"
+    ],
+    "source_ref": "Textbook Ch. 2.6"
+  },
+  {
+    "id": "COMB_L0_PHP",
+    "level": 0,
+    "domain": "Combinatorics",
+    "title": "Pigeonhole Principle (PHP)",
+    "statement": "If N objects are placed into M boxes with N > kM, at least one box contains at least k + 1 objects.",
+    "proof": "If every box had <= k objects, total objects <= kM < N, contradiction.",
+    "prerequisites": [],
+    "source_ref": "Textbook Ch. 3.1"
+  },
+  {
+    "id": "COMB_L1_INV",
+    "level": 1,
+    "domain": "Combinatorics",
+    "title": "Invariants & Monovariants (Extremal Principle)",
+    "statement": "To prove a process terminates or a configuration is unreachable, construct a quantity I(state) that stays constant (invariant) or strictly decreases in a well-ordered set (monovariant).",
+    "proof": "By induction on steps and well-ordering of N.",
+    "prerequisites": [],
+    "source_ref": "Textbook Ch. 3.2"
+  },
+  {
+    "id": "COMB_L1_DBL_CNT",
+    "level": 1,
+    "domain": "Combinatorics",
+    "title": "Double Counting & Handshaking / Incidence Bounds",
+    "statement": "Counting pairs (x, y) in a bipartite relation R in two ways gives sum_x deg(x) = sum_y deg(y). Combined with Cauchy-Schwarz, sum_x C(deg(x), 2) >= |Y| * C(avg_deg, 2).",
+    "proof": "Sum indicator variables over rows and columns; apply Jensen/Cauchy-Schwarz.",
+    "prerequisites": [
+      "ALG_L1_TITU"
+    ],
+    "source_ref": "Textbook Ch. 3.3"
+  },
+  {
+    "id": "COMB_L2_WEIGHT_INV",
+    "level": 2,
+    "domain": "Combinatorics",
+    "title": "Exponential / Potential Weight Functions on Grids & Boards",
+    "statement": "Assigning exponentially decaying weights w(x, y) = 2^(-(x+y)) (or c^(x+y)) to board cells turns local splitting/moving operations into conserved or bounded sums, bounding reachable coordinates.",
+    "proof": "Verify sum of weights of children equals weight of parent: 2^(-(x+1)-y) + 2^(-x-(y+1)) = 2^(-(x+y)).",
+    "prerequisites": [
+      "COMB_L1_INV"
+    ],
+    "source_ref": "Textbook Ch. 3.4"
+  },
+  {
+    "id": "NT_L0_DIV",
+    "level": 0,
+    "domain": "Number Theory",
+    "title": "Euclidean Division & Bezout's Identity",
+    "statement": "For integers a, b != 0, there exist integers x, y with ax + by = gcd(a, b), and gcd(a, b) divides every linear combination.",
+    "proof": "Well-ordering on positive linear combinations.",
+    "prerequisites": [],
+    "source_ref": "Textbook Ch. 1.0"
+  },
+  {
+    "id": "NT_L1_CRT",
+    "level": 1,
+    "domain": "Number Theory",
+    "title": "Chinese Remainder Theorem (CRT)",
+    "statement": "If m_1, ..., m_k are pairwise coprime positive integers, the system x \u2261 a_i (mod m_i) has a unique solution modulo M = m_1 ... m_k.",
+    "proof": "Constructive via Bezout inverses.",
+    "prerequisites": [
+      "NT_L0_DIV"
+    ],
+    "source_ref": "Textbook Ch. 1.7"
+  },
+  {
+    "id": "NT_L1_WILSON",
+    "level": 1,
+    "domain": "Number Theory",
+    "title": "Wilson's Theorem",
+    "statement": "An integer p > 1 is prime if and only if (p - 1)! \u2261 -1 (mod p).",
+    "proof": "Pair each residue in {2, ..., p-2} with its modular inverse.",
+    "prerequisites": [
+      "NT_L0_MOD"
+    ],
+    "source_ref": "Textbook Ch. 1.8"
+  },
+  {
+    "id": "NT_L1_QR",
+    "level": 1,
+    "domain": "Number Theory",
+    "title": "Quadratic Reciprocity & Euler's Criterion",
+    "statement": "For odd prime p and p \u2224 a, a^((p-1)/2) \u2261 (a/p) (mod p). In particular, -1 is a quadratic residue mod p iff p \u2261 1 (mod 4).",
+    "proof": "Follows from primitive roots / pairing inverses.",
+    "prerequisites": [
+      "NT_L1_FLT"
+    ],
+    "source_ref": "Textbook Ch. 1.9"
+  },
+  {
+    "id": "NT_L1_LEGENDRE",
+    "level": 1,
+    "domain": "Number Theory",
+    "title": "Legendre's Formula (p-adic Valuation of n!)",
+    "statement": "For prime p and n >= 1, v_p(n!) = sum_{k >= 1} floor(n / p^k) = (n - s_p(n)) / (p - 1).",
+    "proof": "Count multiples of p^k in {1, ..., n}.",
+    "prerequisites": [
+      "NT_L0_MOD"
+    ],
+    "source_ref": "Textbook Ch. 1.10"
+  },
+  {
+    "id": "NT_L1_ZSIGMONDY",
+    "level": 1,
+    "domain": "Number Theory",
+    "title": "Zsigmondy's Theorem",
+    "statement": "For integers a > b >= 1 with gcd(a, b) = 1 and n >= 2, a^n - b^n has a prime factor not dividing a^k - b^k for any 1 <= k < n, except (a,b,n)=(2,1,6) or (a+b=2^m, n=2).",
+    "proof": "Cyclotomic polynomial \u03a6_n(a, b) divisibility + LTE.",
+    "prerequisites": [
+      "NT_L1_LTE",
+      "NT_L1_ORD"
+    ],
+    "source_ref": "Textbook Ch. 1.11"
+  },
+  {
+    "id": "NT_L1_PELL",
+    "level": 1,
+    "domain": "Number Theory",
+    "title": "Pell's Equation Structure",
+    "statement": "For non-square D > 0, x^2 - D y^2 = 1 has infinitely many positive integer solutions generated by powers of the fundamental solution (x_1 + y_1 sqrt(D))^n.",
+    "proof": "Dirichlet's approximation / continued fractions.",
+    "prerequisites": [
+      "NT_L0_DIV"
+    ],
+    "source_ref": "Textbook Ch. 1.12"
+  },
+  {
+    "id": "NT_L2_SOS",
+    "level": 2,
+    "domain": "Number Theory",
+    "title": "Sum of Two Squares (Fermat's Theorem)",
+    "statement": "A positive integer n is a sum of two squares iff every prime p \u2261 3 (mod 4) appears to an even power in n's factorization; also if p | a^2 + b^2 with p \u2261 3 (mod 4), then p | a and p | b.",
+    "proof": "Follows from (-1/p) = -1 for p \u2261 3 (mod 4).",
+    "prerequisites": [
+      "NT_L1_QR"
+    ],
+    "source_ref": "Textbook Ch. 1.13"
+  },
+  {
+    "id": "NT_L2_KUMMER",
+    "level": 2,
+    "domain": "Number Theory",
+    "title": "Kummer's Theorem on Binomial Coefficients",
+    "statement": "v_p(C(m + n, m)) equals the number of carries when adding m and n in base p.",
+    "proof": "Apply Legendre's formula to (m+n)!/(m!n!).",
+    "prerequisites": [
+      "NT_L1_LEGENDRE"
+    ],
+    "source_ref": "Textbook Ch. 1.14"
+  },
+  {
+    "id": "NT_L2_HENSEL",
+    "level": 2,
+    "domain": "Number Theory",
+    "title": "Hensel's Lemma / Lifting Roots mod p^k",
+    "statement": "If f(x) is a polynomial with integer coefficients, f(r) \u2261 0 (mod p^k), and p \u2224 f'(r), there is a unique lift r' \u2261 r (mod p^k) with f(r') \u2261 0 (mod p^(k+1)).",
+    "proof": "Taylor expansion of f(r + t p^k) mod p^(k+1).",
+    "prerequisites": [
+      "NT_L0_MOD"
+    ],
+    "source_ref": "Textbook Ch. 1.15"
+  },
+  {
+    "id": "NT_L2_DESCENT",
+    "level": 2,
+    "domain": "Number Theory",
+    "title": "Fermat's Method of Infinite Descent",
+    "statement": "To show no positive integer solution exists, assume a minimal solution (by some positive integer measure) and construct a strictly smaller positive solution.",
+    "proof": "Well-ordering principle on N.",
+    "prerequisites": [
+      "NT_L0_DIV"
+    ],
+    "source_ref": "Textbook Ch. 1.16"
+  },
+  {
+    "id": "ALG_L0_QM_AM_GM_HM",
+    "level": 0,
+    "domain": "Algebra",
+    "title": "Power Mean / QM-AM-GM-HM Chain",
+    "statement": "For positive reals x_1, ..., x_n: sqrt((sum x_i^2)/n) >= (sum x_i)/n >= (prod x_i)^(1/n) >= n / sum(1/x_i).",
+    "proof": "Follows from Jensen's inequality / Cauchy-Schwarz.",
+    "prerequisites": [
+      "ALG_L0_AMGM"
+    ],
+    "source_ref": "Textbook Ch. 2.0"
+  },
+  {
+    "id": "ALG_L1_HOLDER",
+    "level": 1,
+    "domain": "Algebra",
+    "title": "Holder's Inequality",
+    "statement": "For non-negative reals a_i, b_i, c_i and p, q, r > 0 with 1/p + 1/q + 1/r = 1: (sum a_i^p)^(1/p)(sum b_i^q)^(1/q)(sum c_i^r)^(1/r) >= sum a_i b_i c_i.",
+    "proof": "Weighted AM-GM after normalization.",
+    "prerequisites": [
+      "ALG_L0_AMGM"
+    ],
+    "source_ref": "Textbook Ch. 2.7"
+  },
+  {
+    "id": "ALG_L1_JENSEN",
+    "level": 1,
+    "domain": "Algebra",
+    "title": "Jensen's Inequality (Convexity)",
+    "statement": "If f is convex on an interval I and w_i >= 0 with sum w_i = 1, then sum w_i f(x_i) >= f(sum w_i x_i). Reversed for concave f.",
+    "proof": "Induction using tangent line / secant slope.",
+    "prerequisites": [
+      "ALG_L0_AMGM"
+    ],
+    "source_ref": "Textbook Ch. 2.8"
+  },
+  {
+    "id": "ALG_L1_KARAMATA",
+    "level": 1,
+    "domain": "Algebra",
+    "title": "Karamata's Majorization Inequality",
+    "statement": "If (a_1, ..., a_n) majorizes (b_1, ..., b_n) and f is convex, then sum f(a_i) >= sum f(b_i).",
+    "proof": "Abel summation / convexity of divided differences.",
+    "prerequisites": [
+      "ALG_L1_JENSEN"
+    ],
+    "source_ref": "Textbook Ch. 2.9"
+  },
+  {
+    "id": "ALG_L1_REARRANGEMENT",
+    "level": 1,
+    "domain": "Algebra",
+    "title": "Rearrangement & Chebyshev's Inequality",
+    "statement": "For similarly ordered sequences a_1 <= ... <= a_n and b_1 <= ... <= b_n, sum a_i b_i >= sum a_i b_{pi(i)}, and n sum a_i b_i >= (sum a_i)(sum b_i).",
+    "proof": "Pairwise swap argument.",
+    "prerequisites": [],
+    "source_ref": "Textbook Ch. 2.10"
+  },
+  {
+    "id": "ALG_L1_MUIRHEAD",
+    "level": 1,
+    "domain": "Algebra",
+    "title": "Muirhead's Inequality",
+    "statement": "If exponent vector alpha majorizes beta, then the symmetric sum [alpha] >= [beta] for all positive reals.",
+    "proof": "Follows from repeated AM-GM on pairs.",
+    "prerequisites": [
+      "ALG_L0_AMGM"
+    ],
+    "source_ref": "Textbook Ch. 2.11"
+  },
+  {
+    "id": "ALG_L1_POLY_ROOTS",
+    "level": 1,
+    "domain": "Algebra",
+    "title": "Polynomial Divisibility & Rational Root / Vieta",
+    "statement": "For integer polynomial P(x), (a - b) | (P(a) - P(b)) for all integers a != b. Also Vieta's formulas relate symmetric sums of roots to coefficients.",
+    "proof": "Expand P(a) - P(b) term by term.",
+    "prerequisites": [],
+    "source_ref": "Textbook Ch. 2.12"
+  },
+  {
+    "id": "ALG_L1_CAUCHY_FE",
+    "level": 1,
+    "domain": "Algebra",
+    "title": "Cauchy's Functional Equation",
+    "statement": "If f: R -> R satisfies f(x + y) = f(x) + f(y) and is bounded on an interval (or monotone, or continuous), then f(x) = cx.",
+    "proof": "Prove for Q by induction, then extend by density/boundedness.",
+    "prerequisites": [],
+    "source_ref": "Textbook Ch. 2.13"
+  },
+  {
+    "id": "ALG_L2_INJ_SURJ_FE",
+    "level": 2,
+    "domain": "Algebra",
+    "title": "Injectivity / Surjectivity & Involution in Functional Equations",
+    "statement": "Testing injectivity (f(a) = f(b) => a = b) or surjectivity (showing f(g(x)) = x + c) collapses functional equations to f(x) = x + c or f(f(x)) = x.",
+    "proof": "Substitute isolated terms to cancel f-evaluations.",
+    "prerequisites": [
+      "ALG_L1_FE_CAUCHY"
+    ],
+    "source_ref": "Textbook Ch. 2.14"
+  },
+  {
+    "id": "ALG_L2_TELESCOPE",
+    "level": 2,
+    "domain": "Algebra",
+    "title": "Telescoping & Difference Bounds in Sequences/Series",
+    "statement": "Bounding a_k by b_k - b_{k+1} (or monotone auxiliary sequence) collapses finite or infinite sums into boundary terms.",
+    "proof": "Sum b_k - b_{k+1} from k=1 to n.",
+    "prerequisites": [],
+    "source_ref": "Textbook Ch. 2.15"
+  },
+  {
+    "id": "ALG_L2_UV_SUBST",
+    "level": 2,
+    "domain": "Algebra",
+    "title": "Ravi / u-v-w & Tangent-Line Trick",
+    "statement": "Replacing constrained variables by unconstrained ones (e.g., x=u/v, y=v/w, z=w/u for xyz=1, or bounding f(x) >= ax + b at equality point) reduces constrained inequalities to unconstrained ones.",
+    "proof": "Local Taylor tangent at equality point.",
+    "prerequisites": [
+      "ALG_L1_JENSEN"
+    ],
+    "source_ref": "Textbook Ch. 2.16"
+  },
+  {
+    "id": "COMB_L0_INDUCT",
+    "level": 0,
+    "domain": "Combinatorics",
+    "title": "Strong & Structural Induction",
+    "statement": "If P(0) holds and (for all k < n, P(k)) => P(n), then P(n) holds for all n >= 0.",
+    "proof": "Well-ordering principle.",
+    "prerequisites": [],
+    "source_ref": "Textbook Ch. 3.0"
+  },
+  {
+    "id": "COMB_L1_EXTREMAL",
+    "level": 1,
+    "domain": "Combinatorics",
+    "title": "Extremal Principle",
+    "statement": "Among a finite or well-ordered set of configurations, choosing one that maximizes or minimizes a target parameter (e.g., max degree, min distance, max sum) forces local structural constraints.",
+    "proof": "Well-ordering / finiteness.",
+    "prerequisites": [],
+    "source_ref": "Textbook Ch. 3.5"
+  },
+  {
+    "id": "COMB_L1_TURAN_MANTEL",
+    "level": 1,
+    "domain": "Combinatorics",
+    "title": "Mantel's & Turan's Graph Theorems",
+    "statement": "A triangle-free graph on n vertices has at most floor(n^2 / 4) edges; a K_{r+1}-free graph has at most (1 - 1/r) n^2 / 2 edges.",
+    "proof": "Induction or double counting / Cauchy-Schwarz on degrees.",
+    "prerequisites": [
+      "COMB_L1_DBL_CNT"
+    ],
+    "source_ref": "Textbook Ch. 3.6"
+  },
+  {
+    "id": "COMB_L1_RAMSEY",
+    "level": 1,
+    "domain": "Combinatorics",
+    "title": "Ramsey's Theorem & Schur/Van der Waerden Basics",
+    "statement": "Every 2-coloring of K_N for N >= R(s, t) contains a monochromatic K_s or K_t; in particular R(3,3) = 6.",
+    "proof": "Induction via R(s, t) <= R(s-1, t) + R(s, t-1).",
+    "prerequisites": [
+      "COMB_L0_PHP"
+    ],
+    "source_ref": "Textbook Ch. 3.7"
+  },
+  {
+    "id": "COMB_L1_HALL",
+    "level": 1,
+    "domain": "Combinatorics",
+    "title": "Hall's Marriage Theorem",
+    "statement": "A bipartite graph (X, Y) has an X-saturating matching iff |N(S)| >= |S| for every subset S of X.",
+    "proof": "Induction / augmenting paths.",
+    "prerequisites": [
+      "COMB_L0_INDUCT"
+    ],
+    "source_ref": "Textbook Ch. 3.8"
+  },
+  {
+    "id": "COMB_L1_SPERNER_LYM",
+    "level": 1,
+    "domain": "Combinatorics",
+    "title": "Sperner's Theorem & LYM Inequality",
+    "statement": "An antichain F of subsets of [n] satisfies sum_{A in F} 1 / C(n, |A|) <= 1, hence |F| <= C(n, floor(n/2)).",
+    "proof": "Count maximal chains passing through each A in F.",
+    "prerequisites": [
+      "COMB_L1_DBL_CNT"
+    ],
+    "source_ref": "Textbook Ch. 3.9"
+  },
+  {
+    "id": "COMB_L1_INC_EXC",
+    "level": 1,
+    "domain": "Combinatorics",
+    "title": "Inclusion-Exclusion Principle",
+    "statement": "|Union A_i| = sum |A_i| - sum |A_i cap A_j| + ... + (-1)^(k-1) |A_1 cap ... cap A_k|.",
+    "proof": "Indicator function expansion.",
+    "prerequisites": [],
+    "source_ref": "Textbook Ch. 3.10"
+  },
+  {
+    "id": "COMB_L2_PARITY_COLOR",
+    "level": 2,
+    "domain": "Combinatorics",
+    "title": "Checkerboard Coloring & Modular Invariants",
+    "statement": "Coloring grid cells or states with k colors (mod k) creates an invariant/balance constraint on allowed moves (e.g., dominoes, knight moves, L-trominoes).",
+    "proof": "Assign residue weights mod k to coordinates.",
+    "prerequisites": [
+      "COMB_L1_INV"
+    ],
+    "source_ref": "Textbook Ch. 3.11"
+  },
+  {
+    "id": "COMB_L2_PROB_METHOD",
+    "level": 2,
+    "domain": "Combinatorics",
+    "title": "Probabilistic Method (Expectation & Linearity)",
+    "statement": "By linearity of expectation, E[sum X_i] = sum E[X_i]. If E[X] >= c (or <= c), there exists an outcome with X >= c (or <= c).",
+    "proof": "Pigeonhole over probability space.",
+    "prerequisites": [
+      "COMB_L0_PHP"
+    ],
+    "source_ref": "Textbook Ch. 3.12"
+  },
+  {
+    "id": "COMB_L2_GRAPH_CYCLES",
+    "level": 2,
+    "domain": "Combinatorics",
+    "title": "Eulerian Circuits, Spanning Trees & Acyclic Bounds",
+    "statement": "Every connected graph on n vertices has >= n - 1 edges; a graph with minimum degree >= 2 contains a cycle; a tournament always has a Hamiltonian path.",
+    "proof": "Extremal longest path / induction.",
+    "prerequisites": [
+      "COMB_L1_EXTREMAL"
+    ],
+    "source_ref": "Textbook Ch. 3.13"
+  }
+]

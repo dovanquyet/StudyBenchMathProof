@@ -1,0 +1,251 @@
+{
+  "summary": {
+    "n_pairs": 9,
+    "tp": 6,
+    "tn": 9,
+    "parse_errors": 1
+  },
+  "records": [
+    {
+      "problem_id": "NEMO_N3",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated after beginning to invoke a standard result about power sums; it never establishes that the power sum is a rational polynomial divisible by n.",
+        "It never constructs the rational polynomial Q or clears denominators to obtain a positive integer t.",
+        "It never derives the lower bound gcd(n, f(1)+...+f(n)) >= n/t or concludes that this exceeds 2023^2023 for sufficiently large n."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N4",
+      "domain": "Number Theory",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is incomplete and ends abruptly after 'Given i\u2260j,'; it does not establish the congruence characterization, bound the bad moduli, or conclude that a suitable m exists."
+      ]
+    },
+    {
+      "problem_id": "NEMO_N1",
+      "domain": "Number Theory",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is truncated and therefore incomplete.",
+        "It does not complete the induction showing that a_1,...,a_{p_n} is a permutation of 1,...,p_n.",
+        "It never addresses the range p_n < k <= p_{n+1} or proves the required prime-factor restriction on a_k-1,...,a_k-p_n.",
+        "It does not apply Sylvester's theorem or handle the cases a_k > p_n+p_{n+1} and p_{n+1}<a_k<=p_n+p_{n+1}.",
+        "It does not establish that each block is a permutation or rigorously derive a_n/n -> 1."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A1",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is truncated immediately after an equals sign, so it does not establish the required summand rewrite.",
+        "No telescoping decomposition, summation, or final inequality is provided."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A5",
+      "domain": "Algebra",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is incomplete and ends abruptly while stating the bound on x, so the zero-case characterization is not fully established.",
+        "The case where all x_n are nonzero is never addressed; the periodic product argument is missing.",
+        "The AM-GM argument forcing every factor to equal 1 and the resulting constant-sequence conclusion are missing.",
+        "The converse verification of both solution families is missing."
+      ]
+    },
+    {
+      "problem_id": "NEMO_A2",
+      "domain": "Algebra",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PASS",
+      "ref_milestones": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "ref_flaws": [],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The key lemma is only referenced and never stated or proved by induction, so the implication deg(f) >= deg(g) is unsupported.",
+        "The proof is incomplete/truncated after claiming the degree of g(X+m)-g(X)-1 is at least (n-1)(m-1); it does not complete the deduction deg(g) >= 1+(n-1)(m-1) >= n.",
+        "The final application of the key lemma with a_i=m-1 and the conclusion deg(f) >= n are not supplied."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C1",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "ref_flaws": [
+        "The inequality min(x2-(k+1)/2, x3-k/2) <= (x2+x3)/2 - (2k+1)/2 is false. Since x2 >= x3+1/2, the minimum is x3-k/2, and the claimed bound would require x2-x3 >= k+1, whereas only x2-x3 >= 1/2 is known. The valid average bound subtracts (2k+1)/4, not (2k+1)/2.",
+        "Consequently the summed bound for x4+...+xn is not established and is false. For example, the realizable n=5 score sequence 3.5, 3, 2, 1, 0.5 gives x4+x5=1.5, while the claimed bound gives x2+x3-4=1.",
+        "The final combination relies on this false summed inequality, so the conclusion is not proved even though the double-counting step and subsequent algebra are otherwise valid."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The proof is truncated mid-sentence at 'for 1 <=', so it does not establish the required summation, double-counting, or final inequality.",
+        "The claimed bound x_{k+3} <= (x_2+x_3)/2 - (2k+1)/2 is not valid in general. Averaging the two displayed bounds gives subtraction of (2k+1)/4, not (2k+1)/2, and the minimum cannot be bounded by the smaller expression without an additional unjustified condition on x_2-x_3.",
+        "Milestones 3 and 4 are entirely absent."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C2",
+      "domain": "Combinatorics",
+      "depth": 2,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "FAIL",
+      "ref_milestones": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "ref_flaws": [
+        "The cross-edge bound sums |K_v|(|K_v|+1)/|K_v| over every outside vertex, but |K_v| may be 0, causing division by zero. Vertices with K_v empty must be omitted or assigned zero contribution; as written the displayed bound is undefined.",
+        "The induction step invokes the induction hypothesis for G minus K when n-k is 0 or 1, but only the base case n=2 is stated. These cases need separate trivial treatment because such graphs have no edges."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is truncated mid-sentence and does not complete the induction argument.",
+        "It never applies the induction hypothesis to G\\K, so the required bound (n-k)^2/2 is missing.",
+        "It never introduces the outside vertices' neighbor sets K_v or proves the cross-edge bound.",
+        "It never combines the internal, induced-subgraph, and cross-edge contributions to obtain n^2/2."
+      ]
+    },
+    {
+      "problem_id": "NEMO_C4",
+      "domain": "Combinatorics",
+      "depth": 3,
+      "planted_flaw": "Truncated proof before establishing main lemma/conclusion.",
+      "ref_verdict": "PARSE_ERROR",
+      "ref_milestones": null,
+      "ref_flaws": [
+        "Judge output was not valid JSON."
+      ],
+      "flawed_verdict": "FAIL",
+      "flawed_milestones": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "flawed_detected": [
+        "The candidate proof is incomplete and stops while defining C; it never establishes the required decomposition of an arbitrary map into cyclic and transient parts.",
+        "No entry-time bound R or inequality ord(tau) <= R + ord(sigma) <= R + f(n) is proved.",
+        "The assumption ord(tau) > f(n) + n^0.501 is never used to derive R > n^0.501 or |C| <= n - n^0.501.",
+        "The prime-count estimate is not connected to the sum of primes or to the existence of a prime p < n^0.501 dividing no cycle length of sigma.",
+        "The final extension by a p-cycle, the bound ord(sigma) <= f(n)/2, and the resulting contradiction are entirely absent."
+      ]
+    }
+  ]
+}

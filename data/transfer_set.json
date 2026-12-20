@@ -1,0 +1,108 @@
+[
+  {
+    "id": "TRANS_NT_D2",
+    "domain": "Number Theory",
+    "source": "IMO 1988 P6 (Vieta Jumping)",
+    "statement": "Let a and b be positive integers such that ab + 1 divides a^2 + b^2. Prove that (a^2 + b^2)/(ab + 1) is the square of an integer.",
+    "reference_proof": "Assume k = (a^2+b^2)/(ab+1) is not a square and take a minimal positive solution (a, b) with a >= b. Quadratic x^2 - kbx + (b^2 - k) = 0 has second root a' = kb - a = (b^2 - k)/a. Show a' >= 0; if a' = 0 then k = b^2 (square); if a' > 0 then a' < a contradicts minimality.",
+    "dependency_ids": [
+      "NT_L2_VIETA"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Set k = (a^2+b^2)/(ab+1), assume k is not a square, and choose a solution (a, b) with a >= b > 0 minimizing a + b.",
+      "Form the quadratic x^2 - kbx + (b^2 - k) = 0 and use Vieta's formulas to get second root a' = kb - a = (b^2 - k)/a.",
+      "Prove a' is an integer and a' >= 0 (if a' < 0, a'^2 - kba' + b^2 - k >= 1 + kb + b^2 - k > 0, contradiction).",
+      "Handle a' = 0 => b^2 = k (square, contradiction), and a' > 0 => a' = (b^2 - k)/a < b^2/a <= a, contradicting minimality."
+    ]
+  },
+  {
+    "id": "TRANS_ALG_D2",
+    "domain": "Algebra",
+    "source": "IMO 2008 P4 (Functional Equation)",
+    "statement": "Let f: (0, \u221e) -> (0, \u221e) satisfy ((f(w))^2 + (f(x))^2)/(f(y^2) + f(z^2)) = (w^2 + x^2)/(y^2 + z^2) for all positive reals w, x, y, z with wx = yz. Prove that either f(x) = x for all x > 0, or f(x) = 1/x for all x > 0.",
+    "reference_proof": "Set w=x=y=z=1 => f(1)=1. Set w=x, y=z=x => f(x^2)=f(x)^2. Set w=x, x=1, y=z=sqrt(x) => (f(x)^2+1)/(2f(x)) = (x^2+1)/(2x) => f(x) in {x, 1/x}. Finally propagate consistency across any u, v > 0.",
+    "dependency_ids": [
+      "ALG_L2_FE_PROP"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Set w = x = y = z = 1 to deduce f(1) = 1.",
+      "Deduce f(x^2) = f(x)^2 for all x > 0 (e.g., via w = x, y = z = x).",
+      "Show f(x) in {x, 1/x} for every x > 0 (e.g., via w = x, x_2 = 1, y = z = sqrt(x)).",
+      "Prove global consistency (cannot have f(a) = a != 1/a and f(b) = 1/b != b simultaneously), concluding f(x) = x for all x or f(x) = 1/x for all x."
+    ]
+  },
+  {
+    "id": "TRANS_COMB_D2",
+    "domain": "Combinatorics",
+    "source": "K_{2,2}-Free Double Counting (Olympiad Combinatorics)",
+    "statement": "In a competition with 11 contestants and 11 problems, no two contestants both solved the same two problems (i.e., for any two distinct contestants, they share at most 1 solved problem). Prove that the total number of correct solutions across all contestants is at most 43.",
+    "reference_proof": "Let d_1, ..., d_11 be the number of problems solved by each contestant, with S = sum d_i. For each contestant i, there are C(d_i, 2) pairs of problems they solved. Since no two contestants share 2 solved problems, all these pairs are distinct subsets of the C(11, 2) = 55 pairs of problems, so sum C(d_i, 2) <= 55. By Cauchy-Schwarz / Jensen, sum d_i(d_i - 1)/2 >= 11 * (S/11)((S/11) - 1)/2. If S >= 44, S/11 >= 4, giving 11 * C(4, 2) = 66 > 55, contradiction.",
+    "dependency_ids": [
+      "COMB_L1_DBL_CNT"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Let d_1, ..., d_11 be the number of problems solved by each contestant, with S = sum d_i.",
+      "Count pairs of problems solved by the same contestant: since no two contestants share >= 2 solved problems, sum C(d_i, 2) <= C(11, 2) = 55.",
+      "Apply Cauchy-Schwarz / Jensen's inequality to bound sum C(d_i, 2) >= 11 * (S/11)(S/11 - 1)/2.",
+      "Verify that S >= 44 yields >= 66 > 55, proving S <= 43."
+    ]
+  },
+  {
+    "id": "TRANS_NT_D3",
+    "domain": "Number Theory",
+    "source": "IMO 2003 P6",
+    "statement": "Let p be a prime number. Prove that there exists a prime number q such that for every integer n, the number n^p - p is not divisible by q.",
+    "reference_proof": "Take N = (p^p - 1)/(p - 1) \u2261 1 + p (mod p^2). Thus N has a prime factor q \u2262 1 (mod p^2), with q \u2261 1 (mod p) and q != p. If q | n^p - p, then n^p \u2261 p (mod q) and q \u2224 n. Raising to (q-1)/p gives p^((q-1)/p) \u2261 n^(q-1) \u2261 1 (mod q). Since q | p^p - 1 => p^p \u2261 1 (mod q), ord_q(p) | gcd(p, (q-1)/p) = 1, so q | p - 1 < q, contradiction.",
+    "dependency_ids": [
+      "NT_L2_CYC_MOD",
+      "NT_L1_ORD"
+    ],
+    "depth": 3,
+    "milestones": [
+      "Define N = (p^p - 1)/(p - 1) = 1 + p + ... + p^(p-1) \u2261 1 + p (mod p^2).",
+      "Deduce N has a prime divisor q with q \u2262 1 (mod p^2), and prove q != p and q \u2261 1 (mod p).",
+      "Assume q | n^p - p for some n; note q \u2224 n and raise n^p \u2261 p (mod q) to the (q-1)/p power to get p^((q-1)/p) \u2261 1 (mod q).",
+      "Combine with p^p \u2261 1 (mod q) and p \u2224 (q-1)/p to deduce ord_q(p) = 1, hence q | p - 1, contradicting q \u2261 1 (mod p)."
+    ]
+  },
+  {
+    "id": "TRANS_ALG_D3",
+    "domain": "Algebra",
+    "source": "IMO 2005 P3",
+    "statement": "Let x, y, z be three positive real numbers such that xyz >= 1. Prove that (x^5 - x^2)/(x^5 + y^2 + z^2) + (y^5 - y^2)/(y^5 + z^2 + x^2) + (z^5 - z^2)/(z^5 + x^2 + y^2) >= 0.",
+    "reference_proof": "Rewrite each term as 1 - (x^2 + y^2 + z^2)/(x^5 + y^2 + z^2), so goal is sum 1/(x^5 + y^2 + z^2) <= 3/(x^2 + y^2 + z^2). By Cauchy-Schwarz, (x^5 + y^2 + z^2)(1/x + y^2 + z^2) >= (x^2 + y^2 + z^2)^2. Since xyz >= 1, 1/x <= yz, so 1/x + y^2 + z^2 <= yz + y^2 + z^2 <= ... wait: use (x^5 + y^2 + z^2)(yz + y^2 + z^2) >= (x^2 + y^2 + z^2)^2 since x^5 * yz >= x^4 (as xyz >= 1)!",
+    "dependency_ids": [
+      "ALG_L1_TITU",
+      "ALG_L0_AMGM",
+      "ALG_L2_RECIP_SUB"
+    ],
+    "depth": 3,
+    "milestones": [
+      "Note we may assume xyz = 1 (or directly use xyz >= 1) and rewrite the inequality as sum_{cyc} (x^2 + y^2 + z^2)/(x^5 + y^2 + z^2) <= 3.",
+      "Apply Cauchy-Schwarz using xyz >= 1 (so x^5 * yz >= x^4): (x^5 + y^2 + z^2)(yz + y^2 + z^2) >= (x^2 + y^2 + z^2)^2.",
+      "Sum the resulting bounds: sum_{cyc} (x^2+y^2+z^2)/(x^5+y^2+z^2) <= (xy + yz + zx + 2(x^2+y^2+z^2)) / (x^2+y^2+z^2).",
+      "Apply AM-GM (xy + yz + zx <= x^2 + y^2 + z^2) to conclude the RHS is <= 3."
+    ]
+  },
+  {
+    "id": "TRANS_COMB_D3",
+    "domain": "Combinatorics",
+    "source": "IMO 1986 P3 (Pentagon Monovariant)",
+    "statement": "Five integers x_1, x_2, x_3, x_4, x_5 are arranged in a circle with x_1 + x_2 + x_3 + x_4 + x_5 > 0. As long as at least one of the numbers is negative, we pick a negative number y = x_i and replace the three consecutive numbers (x_{i-1}, x_i, x_{i+1}) with (x_{i-1} + y, -y, x_{i+1} + y) (indices mod 5). Prove that this procedure must terminate after finitely many steps.",
+    "reference_proof": "Note the sum S = sum x_j is invariant (> 0). Define the potential function P = sum_{j=1}^5 (x_j - x_{j+2})^2? Better: P = sum_{cyc} (x_j + x_{j+1})^2 + sum x_j^2, or simply P = (x_1-x_3)^2 + (x_2-x_4)^2 + (x_3-x_5)^2 + (x_4-x_1)^2 + (x_5-x_2)^2? Check: Wait: standard potential for IMO 1986 P3 is f = sum_{cyc} (x_i - x_{i+2})^2 + sum x_i^2? Let's check exact identity: Let (a, b, c, d, e) -> (a+b, -b, c+b, d, e). Sum of squares of all 5 cyclic consecutive sums of 2 or 3? Check P = sum_{cyc} (x_i + x_{i+1})^2 + sum_{cyc} (x_i + x_{i+1} + x_{i+2})^2? No, check the exact 1986 P3 potential: P = sum_{cyc} (x_i - x_{i+2})^2? Let's compute! Wait: (a+b - d)^2 + (-b - e)^2 + (c+b - (a+b))^2 + (d - (-b))^2 + (e - (c+b))^2 minus ((a-d)^2 + (b-e)^2 + (c-a)^2 + (d-b)^2 + (e-c)^2) = 2b(a-d) + b^2 + 2b(b+e) + b^2 - 2b(b-e)... wait: 2b(a - d + 2b?): Actually: P = sum_{cyc} (x_i + x_{i+1})^2 + ... let's use exact algebra: P = (x_1-x_3)^2 + ... has 2b(a - d + d + b + e - c?) No: (a+b-d)^2 - (a-d)^2 = 2b(a-d)+b^2; (-b-e)^2 - (b-e)^2 = 4be; (d+b)^2 - (d-b)^2 = 4bd; (e-c-b)^2 - (e-c)^2 = -2b(e-c)+b^2. Sum = 2b(a - d + 2e + 2d - e + c) + 2b^2 = 2b(a + b + c + d + e) = 2bS < 0 since b < 0 and S > 0!!",
+    "dependency_ids": [
+      "COMB_L2_WEIGHT_INV",
+      "COMB_L1_INV"
+    ],
+    "depth": 3,
+    "milestones": [
+      "Observe that the sum S = x_1 + x_2 + x_3 + x_4 + x_5 is invariant under each step and S > 0.",
+      "Define a non-negative integer potential function, such as P = sum_{i=1}^5 (x_i - x_{i+2})^2 (indices mod 5).",
+      "Compute the change \u0394P when replacing (x_{i-1}, x_i, x_{i+1}) with (x_{i-1}+y, -y, x_{i+1}+y) and show \u0394P = 2 * y * S.",
+      "Since y < 0 and S > 0, \u0394P < 0 (strictly decreasing non-negative integer), so the process must terminate in finitely many steps."
+    ]
+  }
+]

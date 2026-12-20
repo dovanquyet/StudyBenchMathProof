@@ -1,0 +1,101 @@
+[
+  {
+    "id": "APP_NT_1",
+    "domain": "Number Theory",
+    "source": "Textbook App 1.1",
+    "statement": "Let p be an odd prime and let a, b be integers such that p | (a - b) and p \u2224 a. Prove that if p^k | (a^n - b^n) for some positive integer k, and p \u2224 n, then p^k | (a - b).",
+    "reference_proof": "By LTE, v_p(a^n - b^n) = v_p(a - b) + v_p(n). Since p \u2224 n, v_p(n) = 0, so v_p(a - b) = v_p(a^n - b^n) >= k.",
+    "dependency_ids": [
+      "NT_L1_LTE"
+    ],
+    "depth": 1,
+    "milestones": [
+      "Verify LTE conditions: p is odd, p | (a - b), and p \u2224 a, p \u2224 b (since a \u2261 b mod p).",
+      "Apply LTE to obtain v_p(a^n - b^n) = v_p(a - b) + v_p(n).",
+      "Use p \u2224 n => v_p(n) = 0 to conclude v_p(a - b) >= k, i.e., p^k | (a - b)."
+    ]
+  },
+  {
+    "id": "APP_NT_2",
+    "domain": "Number Theory",
+    "source": "Textbook App 1.2",
+    "statement": "Let p be an odd prime. Prove that every prime divisor q of 2^p - 1 satisfies q \u2261 1 (mod 2p).",
+    "reference_proof": "q | 2^p - 1 => 2^p \u2261 1 (mod q). Since q != 2 and p is prime, ord_q(2) = p | q - 1. As q is odd, 2 | q - 1, so 2p | q - 1.",
+    "dependency_ids": [
+      "NT_L1_ORD"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Show q is odd (since 2^p - 1 is odd) and 2^p \u2261 1 (mod q).",
+      "Deduce ord_q(2) | p; since 2 \u2262 1 (mod q), ord_q(2) = p.",
+      "Apply Fermat's Little Theorem / order divisibility to get p | q - 1, and since q is odd, 2p | q - 1."
+    ]
+  },
+  {
+    "id": "APP_ALG_1",
+    "domain": "Algebra",
+    "source": "Textbook App 2.1",
+    "statement": "Let a, b, c be positive real numbers such that abc = 1. Prove that 1/(a^3(b+c)) + 1/(b^3(c+a)) + 1/(c^3(a+b)) >= 3/2.",
+    "reference_proof": "Substitute x=1/a, y=1/b, z=1/c (xyz=1) to get sum x^2/(y+z) >= (x+y+z)/2 >= 3/2.",
+    "dependency_ids": [
+      "ALG_L2_RECIP_SUB",
+      "ALG_L0_AMGM"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Substitute x = 1/a, y = 1/b, z = 1/c with xyz = 1 to rewrite LHS as sum_{cyc} x^2/(y+z).",
+      "Apply Titu's Lemma to bound LHS >= (x + y + z)/2.",
+      "Apply AM-GM with xyz = 1 to show x + y + z >= 3, concluding LHS >= 3/2."
+    ]
+  },
+  {
+    "id": "APP_ALG_2",
+    "domain": "Algebra",
+    "source": "Textbook App 2.2",
+    "statement": "Let a, b, c be positive real numbers with a + b + c = 3. Prove that a^2 + b^2 + c^2 + abc >= 4.",
+    "reference_proof": "If we homogenize or use Schur's inequality: 9(a^2+b^2+c^2+abc) >= ... Wait: by Schur t=1, sum a^3 + 3abc >= sum ab(a+b). Multiply by 3=a+b+c or use pqr / Schur: (a+b+c)^3 + 9abc >= 4(a+b+c)(ab+bc+ca) => 27 + 9abc >= 12(ab+bc+ca) => 9 + 3abc >= 4(ab+bc+ca). Since 2(ab+bc+ca) = 9 - (a^2+b^2+c^2), 9 + 3abc >= 18 - 2(a^2+b^2+c^2) => 2(a^2+b^2+c^2) + 3abc >= 9. Wait: if a^2+b^2+c^2 >= 3, wait: 2(a^2+b^2+c^2) + 3abc >= 9 doesn't directly give a^2+b^2+c^2+abc>=4 unless combined with a^2+b^2+c^2 >= 3: adding 1*(a^2+b^2+c^2 >= 3) gives 3(a^2+b^2+c^2) + 3abc >= 12 => a^2+b^2+c^2+abc >= 4!",
+    "dependency_ids": [
+      "ALG_L1_SCHUR",
+      "ALG_L1_TITU"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Apply Schur's inequality (degree 3): (a+b+c)^3 + 9abc >= 4(a+b+c)(ab+bc+ca), which with a+b+c=3 gives 9 + 3abc >= 4(ab+bc+ca).",
+      "Substitute 2(ab+bc+ca) = 9 - (a^2+b^2+c^2) to obtain 2(a^2+b^2+c^2) + 3abc >= 9.",
+      "Combine with a^2+b^2+c^2 >= (a+b+c)^2/3 = 3 (Cauchy-Schwarz) to conclude 3(a^2+b^2+c^2+abc) >= 12, hence >= 4."
+    ]
+  },
+  {
+    "id": "APP_COMB_1",
+    "domain": "Combinatorics",
+    "source": "Textbook App 3.1",
+    "statement": "Each cell of a 3 x 7 grid is colored either red or blue. Prove that there exist two rows and two columns whose 4 intersection cells all have the same color.",
+    "reference_proof": "Each column has 3 cells and 2 colors, so by PHP at least 2 cells in each column share a color (majority color). Among 7 columns, at least 4 share the same majority color (say red). In each of those 4 columns, there is a pair of rows with red cells; there are only C(3,2)=3 pairs of rows, so by PHP two of the 4 columns have red in the same 2 rows.",
+    "dependency_ids": [
+      "COMB_L0_PHP",
+      "COMB_L1_DBL_CNT"
+    ],
+    "depth": 2,
+    "milestones": [
+      "In each of the 7 columns (3 cells, 2 colors), apply PHP to find at least 2 cells of the same majority color.",
+      "Apply PHP across the 7 columns to get at least 4 columns with the same majority color (e.g., red).",
+      "Note there are C(3,2) = 3 pairs of rows; by PHP among 4 columns, at least 2 columns have red in the same pair of rows, forming a monochromatic rectangle."
+    ]
+  },
+  {
+    "id": "APP_COMB_2",
+    "domain": "Combinatorics",
+    "source": "Textbook App 3.2",
+    "statement": "Let S be a set of 10 distinct integers chosen from {1, 2, ..., 100}. Prove that there exist two disjoint non-empty subsets of S with the same sum.",
+    "reference_proof": "Total non-empty subsets = 2^10 - 1 = 1023. Maximum possible sum <= 91 + ... + 100 = 955 < 1023. By PHP two subsets have the same sum; removing common elements leaves disjoint non-empty subsets with equal sum.",
+    "dependency_ids": [
+      "COMB_L0_PHP"
+    ],
+    "depth": 1,
+    "milestones": [
+      "Count the number of non-empty subsets of S: 2^10 - 1 = 1023.",
+      "Bound the maximum possible subset sum: at most 91 + 92 + ... + 100 = 955 < 1023.",
+      "Apply Pigeonhole Principle to get two distinct subsets with equal sum, and remove their intersection to obtain disjoint non-empty subsets."
+    ]
+  }
+]

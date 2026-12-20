@@ -1,0 +1,358 @@
+[
+  {
+    "id": "NUMINA_41",
+    "source": "NuminaMath-olympiads",
+    "domain": "Number Theory",
+    "statement": "Let \\( a_0, a_1, \\ldots \\) be a sequence of positive integers, and let \\( (b_n) \\) be the sequence defined by \\( b_n = \\operatorname{gcd}(a_n, a_{n+1}) \\) for all \\( n \\geq 0 \\). Show that it is possible to choose the sequence \\( (a_n) \\) such that every nonzero natural number is equal to exactly one of the terms \\( a_0, b_0, a_1, b_1, \\ldots \\).",
+    "reference_proof": "To construct a sequence \\( \\left(a_n\\right) \\) such that every positive integer appears exactly once in the combined sequences \\( a_0, b_0, a_1, b_1, \\ldots \\), let us start with initial terms:\n\n1. Set \\( a_0 = 2 \\) and \\( a_1 = 9 \\).\n   \n   Thus, we have\n   \\[\n   b_0 = \\mathrm{gcd}(a_0, a_1) = \\mathrm{gcd}(2, 9) = 1.\n   \\]\n\n2. Suppose \\( a_0, \\ldots, a_n \\) and \\( b_0, \\ldots, b_{n-1} \\) are already constructed such that each term in the combined sequences \\( a \\) and \\( b \\) is distinct.\n\n3. Let \\( d \\) be a divisor of \\( a_n \\) that does not appear in any of the sequences \\( a \\) and \\( b \\) up to \\( a_n \\) and \\( b_{n-1} \\).\n  \n4. Let \\( x \\) be the smallest positive integer that does not appear in any of the sequences \\( a \\) and \\( b \\).\n\n5. To ensure \\( x \\) appears as \\( b_{n+2} \\), we follow the following constructions:\n   \n   1. Represent the prime factorization: \n      \\[\n      d = \\prod p_i^{c_i}, \\quad a_n = \\prod p_i^{e_i}, \\quad \\text{and} \\quad x = \\prod p_i^{f_i}.\n      \\]\n   \n   2. A situation may arise where \\( e_i > c_i \\). Hence, ensure \\( f_i \\leq c_i \\).\n   \n   3. Select new primes \\( p_{j_1} \\) and \\( p_{j_2} \\) such that \\( p_{j_1} \\) and \\( p_{j_2} \\) are not dividers of any terms in \\( a \\) and \\( b \\).\n\n6. Construct:\n   \\[\n   \\begin{array}{cccccc}\n   a_{n} & & a_{n+1} & & a_{n+2} & \\\\\n   & b_{n} & & b_{n+1} & & a_{n+3} \\\\\n   & & b_{n+2} &\n   \\end{array}\n   \\]\n   \n7. Choose \\( \\varepsilon_i = 0 \\) for all \\( i \\neq j_{1}, j_{2} \\); use a very large prime \\( q \\) to ensure a unique prime divisor for the next terms.\n\n8. Ensure that:\n   \\[\n   a_{n+3} = q \\cdot \\text{(some value ensuring unique new prime factors)}\n   \\]\n\nFollowing these steps ensures that every positive integer appears exactly once in the sequences \\( \\left(a_n\\right) \\) and \\( \\left(b_n\\right) \\). This concludes the construction algorithm and verification.\n\n\\[\n\\boxed{}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L0_INDUCT",
+      "NT_L0_MOD",
+      "COMB_L1_INV"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Initialize a0=2 and a1=9, giving b0=gcd(2,9)=1, so the initial combined terms are distinct.",
+      "Assume a0 through an and b0 through b_{n-1} have been constructed with all combined terms distinct; choose an unused divisor d of an and the smallest positive integer x not yet appearing.",
+      "Use prime factorizations of d, an, and x, enforce the needed exponent condition f_i <= c_i, and choose fresh primes so the next block of a-terms produces prescribed new gcd terms, including b_{n+2}=x, without repetition.",
+      "Choose a_{n+3} with a fresh large prime factor to preserve an unused divisor for the next inductive step; choosing the smallest missing x ensures every positive integer eventually appears exactly once."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_152",
+    "source": "NuminaMath-olympiads",
+    "domain": "Number Theory",
+    "statement": "The sequence $\\left\\{a_{n}\\right\\}$ is defined as follows: $a_{1}=\\frac{1}{2}$, and $a_{n+1}=\\frac{a_{n}^{2}}{a_{n}^{2}-a_{n}+1}$ for $n=1,2,\\ldots$. Prove that for every positive integer $n$, the inequality $a_{1}+a_{2}+\\cdots+a_{n}<1$ holds.",
+    "reference_proof": "To prove that for every positive integer \\( n \\), we have \\( a_{1} + a_{2} + \\cdots + a_{n} < 1 \\).\n\n1. **Initialization**: Given the sequence \\(\\{a_n\\}\\) defined by:\n   \\[\n   a_1 = \\frac{1}{2}\n   \\]\n   and\n   \\[\n   a_{n+1} = \\frac{a_n^2}{a_n^2 - a_n + 1}, \\quad n=1,2,\\ldots\n   \\]\n\n2. **Positivity of \\(a_n\\)**: Observe that for any \\( a_n \\):\n   \\[\n   a_n^2 - a_n + 1 = \\left(a_n - \\frac{1}{2}\\right)^2 + \\frac{3}{4} > 0\n   \\]\n   This inequality shows that \\( a_n^2 - a_n + 1 \\) is always positive, ensuring that \\( a_n > 0 \\) for all \\( n \\in \\mathbb{N}_+ \\).\n\n3. **Monotonicity**: Next, we show that \\( a_{n+1} \\leq a_n \\):\n   \\[\n   a_{n+1} = \\frac{a_n^2}{a_n^2 - a_n + 1}\n   \\]\n   Since \\( a_n^2 - a_n + 1 \\ge a_n \\) (considering \\( 1 - a_n \\ge 0 \\) as \\( 0 < a_n \\le 1 \\)), we have:\n   \\[\n   a_{n+1} \\le \\frac{a_n^2}{a_n} = a_n\n   \\]\n\n4. **Transformation and Bound**:\n   Consider the recursive expression:\n   \\[\n   a_n = \\frac{a_{n-1}^2}{a_{n-1}^2 - a_{n-1} + 1}\n   \\]\n   We aim to show the relation over multiple steps, breakdown the recursion as:\n   \\[\n   a_n < -a_{n-1} + \\frac{1}{-\\frac{1}{a_{n-1}} + \\frac{1}{a_{n-1}^2}} = -a_{n-1} - a_{n-2} + \\frac{1}{-\\frac{1}{a_{n-3}} + \\frac{1}{a_{n-3}^2}} = \\cdots\n   \\]\n   Ultimately, we express:\n   \\[\n   a_n < 1 - (a_{n-1} + a_{n-2} + \\cdots + a_1)\n   \\]\n\n5. **Summation Bound**: Notice the telescoping structure in the inequalities:\n   \\[\n   a_n < 1 - \\sum_{i=1}^{n-1} a_i\n   \\]\n   Adding \\(a_1\\) to both sides:\n   \\[\n   a_1 + a_n < 1 - \\sum_{i=2}^{n-1} a_i\n   \\]\n   If \\(a_2\\) is added sequentially with proper comparisons and this is consistent when summing up a finite elements, clearly maintaining:\n   \\[\n   a_1 + a_2 + \\cdots + a_n < 1 \n   \\]\n\n### Conclusion:\n\\[\n\\boxed{a_{1} + a_{2} + \\cdots + a_{n} < 1}\n\\] for all \\( n = 1, 2, \\ldots \\)",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "ALG_L2_RECIP_SUB",
+      "ALG_L2_TELESCOPE"
+    ],
+    "depth": 2,
+    "milestones": [
+      "The denominator a_n^2 - a_n + 1 is always positive, so all terms a_n are positive and the recurrence is well-defined.",
+      "The recurrence implies a_{n+1} <= a_n, establishing monotonicity and keeping the terms in (0, 1/2].",
+      "A reciprocal substitution transforms the recurrence into a multiplicative relation suitable for a telescoping difference.",
+      "The resulting telescoping bound gives a_1 + a_2 + ... + a_n < 1 for every positive integer n."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_156",
+    "source": "NuminaMath-olympiads",
+    "domain": "Number Theory",
+    "statement": "If the integer \\( n \\) is neither a multiple of 2 nor a multiple of 5, prove that \\( n \\) must be able to divide a number composed entirely of the digit 1.",
+    "reference_proof": "1. **Understanding the Problem:**\n   - We need to prove that if an integer \\( n \\) is neither a multiple of 2 nor a multiple of 5, then \\( n \\) must divide some number that consists entirely of the digit 1.\n\n2. **Formulation of the Sequence of Numbers:**\n   - Consider the sequence of numbers given by 1, 11, 111, ..., which can be written in general form as:\n     \\[\n     1, 11, 111, \\ldots, \\underbrace{111 \\ldots 1}_{k \\text{ digits}}\n     \\]\n   - Each of these numbers can be represented as:\n     \\[\n     \\underbrace{111 \\ldots 1}_{k \\text{ digits}} = \\frac{10^k - 1}{9}\n     \\]\n\n3. **Pigeonhole Principle Application:**\n   - Since \\( n \\) is not a multiple of 2 or 5, it is coprime with 10.\n   - Consider the following \\( n \\) numbers:\n     \\[\n     1, 11, 111, \\ldots, \\underbrace{111 \\ldots 1}_{n \\text{ digits}}\n     \\]\n   - We take these numbers modulo \\( n \\):\n     \\[\n     1 \\mod n, 11 \\mod n, 111 \\mod n, \\ldots, \\underbrace{111 \\ldots 1}_{n \\text{ digits}} \\mod n\n     \\]\n   - There are \\( n \\) remainders when divided by \\( n \\), and since there are \\( n+1 \\) numbers, by the pigeonhole principle, at least two of these remainders must be the same.\n\n4. **Consequence of Repeating Remainders:**\n   - Suppose \\( \\underbrace{111 \\ldots 1}_{i \\text{ digits}} \\equiv R_1 \\mod n \\) and \\( \\underbrace{111 \\ldots 1}_{j \\text{ digits}} \\equiv R_2 \\mod n \\), where \\( 1 \\leq i < j \\leq n \\).\n   - By the pigeonhole principle, there exist \\( i \\) and \\( j \\) such that:\n     \\[\n     \\underbrace{111 \\ldots 1}_{j \\text{ digits}} - \\underbrace{111 \\ldots 1}_{i \\text{ digits}} = \\underbrace{111 \\ldots 0 \\ldots 1}_{j-i \\text{ digits}}\n     \\]\n     - Let's denote this number as \\( N = \\underbrace{111 \\ldots 1}_{j \\text{ digits}} - \\underbrace{111 \\ldots 1}_{i \\text{ digits}} \\)\n\n5. **Conclusion:**\n   - This difference \\( N \\equiv 0 \\mod n \\), meaning \\( n \\mid N \\).\n   - Hence \\( N \\) is a number consisting of all ones, divided by \\( n \\).\n\n### Conclusion:\n\\[\n\\boxed{n}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L0_PHP",
+      "NT_L0_MOD"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Since n is divisible by neither 2 nor 5, gcd(n,10)=1.",
+      "Consider repunits R_k=(10^k-1)/9 modulo n and apply the pigeonhole principle to obtain i<j with R_i \u2261 R_j (mod n).",
+      "Then n divides R_j-R_i=10^i R_{j-i}.",
+      "Because gcd(n,10)=1, cancel 10^i to conclude n divides the repunit R_{j-i}."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_229",
+    "source": "NuminaMath-aops_forum",
+    "domain": "Number Theory",
+    "statement": "For all positive integer  $n$ , define  $f_n(x)$  such that  $f_n(x) = \\sum_{k=1}^n{|x - k|}$ .\nDetermine all solution from the inequality  $f_n(x) < 41$  for all positive  $2$ -digit integers  $n$  (in decimal notation).",
+    "reference_proof": "To solve the problem, we need to analyze the function \\( f_n(x) = \\sum_{k=1}^n |x - k| \\) and determine the values of \\( x \\) for which \\( f_n(x) < 41 \\) for all positive 2-digit integers \\( n \\).\n\n1. **Understanding the Function \\( f_n(x) \\)**:\n   - The function \\( f_n(x) \\) is a sum of absolute values, which is piecewise linear with changes in slope at each integer \\( k \\) from 1 to \\( n \\).\n   - The function is symmetric about \\( x = \\frac{n+1}{2} \\).\n\n2. **Case 1: \\( n = 2m + 1 \\) (Odd \\( n \\))**:\n   - For odd \\( n \\), the minimum value of \\( f_n(x) \\) occurs at \\( x = m + 1 \\), where \\( m = \\frac{n-1}{2} \\).\n   - The minimum value is:\n     \\[\n     f_{2m+1}(m+1) = \\sum_{k=1}^{2m+1} |m+1 - k| = \\sum_{k=1}^m (m+1 - k) + \\sum_{k=m+2}^{2m+1} (k - m - 1)\n     \\]\n     \\[\n     = m(m+1)\n     \\]\n   - For \\( f_{2m+1}(x) < 41 \\), we need \\( m(m+1) < 41 \\). Solving for \\( m \\):\n     \\[\n     m^2 + m - 41 < 0\n     \\]\n     The roots of the quadratic equation \\( m^2 + m - 41 = 0 \\) are:\n     \\[\n     m = \\frac{-1 \\pm \\sqrt{1 + 4 \\cdot 41}}{2} = \\frac{-1 \\pm \\sqrt{165}}{2}\n     \\]\n     Approximating \\( \\sqrt{165} \\approx 12.845 \\):\n     \\[\n     m \\approx \\frac{-1 + 12.845}{2} \\approx 5.922 \\quad \\text{and} \\quad m \\approx \\frac{-1 - 12.845}{2} \\approx -6.922\n     \\]\n     Since \\( m \\) must be a positive integer, \\( m \\leq 5 \\).\n\n   - For \\( m = 5 \\), \\( n = 2m + 1 = 11 \\):\n     \\[\n     f_{11}(x) = \\sum_{k=1}^{11} |x - k|\n     \\]\n     We need to find the range of \\( x \\) such that \\( f_{11}(x) < 41 \\).\n\n     - For \\( x \\in [6, 7] \\):\n       \\[\n       f_{11}(x) = x + 24 \\quad \\text{(values in } [30, 31])\n       \\]\n     - For \\( x \\in [7, 8] \\):\n       \\[\n       f_{11}(x) = 3x + 10 \\quad \\text{(values in } [31, 34])\n       \\]\n     - For \\( x \\in [8, 9] \\):\n       \\[\n       f_{11}(x) = 5x - 6 \\quad \\text{(values in } [34, 39])\n       \\]\n     - For \\( x \\in [9, 10] \\):\n       \\[\n       f_{11}(x) = 7x - 24 \\quad \\text{(values in } [39, 46])\n       \\]\n\n     Therefore, \\( x \\) must satisfy:\n     \\[\n     x < \\frac{65}{7} \\quad \\text{and} \\quad x > \\frac{19}{7}\n     \\]\n     \\[\n     x \\in \\left( \\frac{19}{7}, \\frac{65}{7} \\right)\n     \\]\n\n     Thus, the solution for \\( n = 11 \\) is:\n     \\[\n     \\boxed{\\text{S1 : } n = 11 \\text{ and } x \\in \\left( \\frac{19}{7}, \\frac{65}{7} \\right)}\n     \\]\n\n3. **Case 2: \\( n = 2m \\) (Even \\( n \\))**:\n   - For even \\( n \\), the minimum value of \\( f_n(x) \\) occurs at \\( x = m \\) or \\( x = m + 1 \\), where \\( m = \\frac{n}{2} \\).\n   - The minimum value is:\n     \\[\n     f_{2m}(m) = f_{2m}(m+1) = \\sum_{k=1}^{2m} |m - k| = m^2\n     \\]\n   - For \\( f_{2m}(x) < 41 \\), we need \\( m^2 < 41 \\). Solving for \\( m \\):\n     \\[\n     m < \\sqrt{41} \\approx 6.4\n     \\]\n     Since \\( m \\) must be a positive integer, \\( m \\leq 6 \\).\n\n   - For \\( m = 5 \\), \\( n = 10 \\):\n     \\[\n     f_{10}(x) = \\sum_{k=1}^{10} |x - k|\n     \\]\n     We need to find the range of \\( x \\) such that \\( f_{10}(x) < 41 \\).\n\n     - For \\( x \\in [5, 6] \\):\n       \\[\n       f_{10}(x) = 25\n       \\]\n     - For \\( x \\in [6, 7] \\):\n       \\[\n       f_{10}(x) = 2x + 13 \\quad \\text{(values in } [25, 27])\n       \\]\n     - For \\( x \\in [7, 8] \\):\n       \\[\n       f_{10}(x) = 4x - 1 \\quad \\text{(values in } [27, 31])\n       \\]\n     - For \\( x \\in [8, 9] \\):\n       \\[\n       f_{10}(x) = 6x - 17 \\quad \\text{(values in } [31, 37])\n       \\]\n     - For \\( x \\in [9, 10] \\):\n       \\[\n       f_{10}(x) = 8x - 35 \\quad \\text{(values in } [37, 45])\n       \\]\n\n     Therefore, \\( x \\) must satisfy:\n     \\[\n     x < \\frac{19}{2} \\quad \\text{and} \\quad x > \\frac{3}{2}\n     \\]\n     \\[\n     x \\in \\left( \\frac{3}{2}, \\frac{19}{2} \\right)\n     \\]\n\n     Thus, the solution for \\( n = 10 \\) is:\n     \\[\n     \\boxed{\\text{S2 : } n = 10 \\text{ and } x \\in \\left( \\frac{3}{2}, \\frac{19}{2} \\right)}\n     \\]\n\n   - For \\( m = 6 \\), \\( n = 12 \\):\n     \\[\n     f_{12}(x) = \\sum_{k=1}^{12} |x - k|\n     \\]\n     We need to find the range of \\( x \\) such that \\( f_{12}(x) < 41 \\).\n\n     - For \\( x \\in [6, 7] \\):\n       \\[\n       f_{12}(x) = 36\n       \\]\n     - For \\( x \\in [7, 8] \\):\n       \\[\n       f_{12}(x) = 2x + 22 \\quad \\text{(values in } [36, 38])\n       \\]\n     - For \\( x \\in [8, 9] \\):\n       \\[\n       f_{12}(x) = 4x + 6 \\quad \\text{(values in } [38, 42])\n       \\]\n\n     Therefore, \\( x \\) must satisfy:\n     \\[\n     x < \\frac{35}{4} \\quad \\text{and} \\quad x > \\frac{17}{4}\n     \\]\n     \\[\n     x \\in \\left( \\frac{17}{4}, \\frac{35}{4} \\right)\n     \\]\n\n     Thus, the solution for \\( n = 12 \\) is:\n     \\[\n     \\boxed{\\text{S3 : } n = 12 \\text{ and } x \\in \\left( \\frac{17}{4}, \\frac{35}{4} \\right)}\n     \\]",
+    "tier_hint": "mixed",
+    "dependency_ids": [
+      "ALG_L1_JENSEN",
+      "ALG_L2_TELESCOPE"
+    ],
+    "depth": 2,
+    "milestones": [
+      "f_n is piecewise linear and symmetric about (n+1)/2, with its minimum at the median: m+1 for n=2m+1 and m or m+1 for n=2m.",
+      "For odd n=2m+1, the minimum is m(m+1); m(m+1)<41 forces m<=5, so among two-digit odd n only n=11 remains, and piecewise-linear analysis gives x in (19/7,65/7).",
+      "For even n=2m, the minimum is m^2; m^2<41 forces m<=6, so the two-digit even candidates are n=10 and n=12.",
+      "For each remaining candidate n, solve the linear inequalities on the relevant unit intervals to obtain the admissible x intervals; the excerpt shows this for n=11 and begins the n=10 case."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_349",
+    "source": "NuminaMath-olympiads",
+    "domain": "Number Theory",
+    "statement": "Let \\( f(m, n) \\) satisfy the condition\n$$\nf(m, n) \\leq f(m, n-1) + f(m-1, n),\n$$\nwhere \\( m \\) and \\( n \\) are positive integers, \\( m, n \\geq 2 \\), \nand \n$$\nf(1, n) = f(m, 1) = 1.\n$$\nProve that \\( f(m, n) \\leq C_{m+n} \\).",
+    "reference_proof": "We are given the following conditions for the function \\( f(m, n) \\):\n\n\\[ f(m, n) \\leqslant f(m, n-1) + f(m-1, n), \\]\nwhere \\( m \\) and \\( n \\) are positive integers with \\( m, n \\geq 2 \\).\n\nAdditionally, we have the initial conditions:\n\\[ f(1, n) = f(m, 1) = 1 \\text{ for all positive integers } n \\text{ and } m. \\]\n\nWe aim to prove that \\( f(m, n) \\leqslant C_{m+n} \\), where \\( C_{m+n} \\) is a binomial coefficient.\n\n#### Base Case:\nFor \\( m = 1 \\):\n\\[ f(1, n) = 1 = C_{n+1-1}^{n-1} = \\frac{(n+n-1)!}{(n-1)! (n)!} = 1. \\]\n\nFor \\( n = 1 \\):\n\\[ f(m, 1) = 1 = C_{m+1-1}^{m-1} = \\frac{(m+m-1)!}{(m-1)! (m)!} = 1. \\]\n\nSo, the base cases \\( f(1, n) \\leq C_{n+1} \\) and \\( f(m, 1) \\leq C_{m+1} \\) hold true.\n\n#### Induction Hypothesis:\nAssume that for some \\( m \\geq 2 \\) and \\( n \\geq 2 \\), \\( f(m, n) \\leq C_{m+n} \\) holds true for all smaller values.\n\n#### Induction Step:\nWe need to show that \\( f(m+1, n+1) \\leq C_{m+n+1} \\).\n\nUsing the given inequality:\n\\[ f(m+1, n+1) \\leq f(m+1, n) + f(m, n+1). \\]\n\nBy the induction hypothesis, we have:\n\\[ f(m+1, n) \\leq C_{m+n}^{m}, \\]\n\\[ f(m, n+1) \\leq C_{m+n}^{m-1}. \\]\n\nThus:\n\\[ f(m+1, n+1) \\leq C_{m+n}^{m} + C_{m+n}^{m-1}. \\]\n\nUsing the property of binomial coefficients:\n\\[ C_{m+n}^{m} + C_{m+n}^{m-1} = C_{m+n+1}^{m}. \\]\n\nTherefore:\n\\[ f(m+1, n+1) \\leq C_{m+n+1}. \\]\n\nThis completes the induction step and hence the proof by induction.\n\n#### Conclusion\nHence, we have shown that \\( f(m, n) \\leqslant C_{m+n} \\).\n\n\\(\\blacksquare\\)",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L0_INDUCT"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Verify the boundary conditions f(1,n)=1 and f(m,1)=1 satisfy the claimed binomial upper bound.",
+      "Assume inductively that the binomial bound holds for all smaller pairs (m,n).",
+      "Apply the recurrence to obtain f(m+1,n+1) \u2264 f(m+1,n)+f(m,n+1).",
+      "Use the Pascal identity for binomial coefficients to combine the two inductive bounds and conclude the desired bound."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_375",
+    "source": "NuminaMath-olympiads",
+    "domain": "Number Theory",
+    "statement": "Show that for every positive integer \\( n \\), there exists a nonzero multiple of \\( n \\) that has at most \\( n \\) digits, all of which are either 0 or 1.",
+    "reference_proof": "1. **Select the Objects and Define the Problem:**\n\n   Consider the sequence of numbers:\n   \\[\n   a_0 = 0, \\quad a_1 = 1, \\quad a_2 = 11, \\quad a_3 = 111, \\quad \\ldots, \\quad a_n = \\underbrace{111 \\ldots 1}_{n \\text{ ones}}\n   \\]\n   These numbers \\(a_i\\) are represented with digits that are either 0 or 1. Specifically, \\(a_i\\) consists of \\(i\\) digits, all being 1.\n\n2. **Counting the Objects and Remainders:**\n   \n   We have \\(n+1\\) objects \\(a_0, a_1, \\ldots, a_n\\). The possible remainders when any number is divided by \\(n\\) are \\(0, 1, 2, \\ldots, n-1\\), thus there are \\(n\\) distinct possible remainders.\n\n3. **Pigeonhole Principle Application:**\n\n   Since we have \\(n+1\\) objects but only \\(n\\) possible remainders, by the Pigeonhole Principle, at least two of these \\(a_i\\) numbers must have the same remainder when divided by \\(n\\).\n\n4. **Equation Setup and Difference Calculation:**\n\n   Suppose \\(a_i\\) and \\(a_j\\) (where \\(i > j\\)) have the same remainder when divided by \\(n\\). This can be written as:\n   \\[\n   a_i = nq_i + r \\quad \\text{and} \\quad a_j = nq_j + r\n   \\]\n   where \\(r\\) is the remainder, and \\(q_i\\), \\(q_j\\) are the quotient integers.\n\n   Their difference is thus:\n   \\[\n   a_i - a_j = (nq_i + r) - (nq_j + r) = n(q_i - q_j)\n   \\]\n   Hence, \\(a_i - a_j\\) is divisible by \\(n\\).\n\n5. **Constructing the Difference:**\n\n   The difference \\(a_i - a_j\\) can be explicitly written with \\(i-j\\) ones followed by \\(j\\) zeros (since \\(a_i = \\underbrace{111 \\ldots 11}_{i \\text{ ones}}\\) and \\(a_j = \\underbrace{111 \\ldots 11}_{j \\text{ ones}}\\)).\n   \\[\n   a_i - a_j = \\underbrace{111 \\ldots 1}_{i \\text{ ones}} - \\underbrace{111 \\ldots 1}_{j \\text{ ones}} = \\underbrace{111 \\ldots 1}_{i-j \\text{ ones}} \\underbrace{000 \\ldots 0}_{j \\text{ zeros}}\n   \\]\n\n6. **Conclusion:**\n\n   The number \\(\\underbrace{111 \\ldots 1}_{i-j \\text{ ones}} \\underbrace{000 \\ldots 0}_{j \\text{ zeros}}\\) is a multiple of \\(n\\) composed of at most \\(n\\) digits, all of which are 0 or 1, thereby satisfying the required conditions.\n\n   \\[\n   \\boxed{a_i - a_j}\n   \\]\n\n   Hence, for any integer \\(n > 0\\), there exists a non-zero multiple of \\(n\\) with at most \\(n\\) digits, composed only of the digits 0 and 1.",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L0_PHP",
+      "NT_L0_MOD"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Consider the n+1 repunit numbers a_0=0, a_1=1, ..., a_n consisting of up to n ones.",
+      "By the Pigeonhole Principle, two of these n+1 numbers have the same remainder modulo n.",
+      "If i>j and a_i \u2261 a_j (mod n), then n divides a_i-a_j.",
+      "The difference a_i-a_j has i-j ones followed by j zeros, is nonzero, has at most n digits, and uses only digits 0 and 1."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_11",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Let \\( a, b, c \\) be positive real numbers. Prove that\n\n$$\n\\frac{1}{a(1+b)}+\\frac{1}{b(1+c)}+\\frac{1}{c(1+a)} \\geq \\frac{3}{1+abc},\n$$\n\nand that equality occurs if and only if \\( a = b = c = 1 \\).",
+    "reference_proof": "1. Consider the given inequality:\n\n\\[\n\\frac{1}{a(1+b)}+ \\frac{1}{b(1+c)}+ \\frac{1}{c(1+a)} \\geq \\frac{3}{1 + abc}\n\\]\n\nTo simplify, we add \\( \\frac{3}{1 + abc} \\) to both sides. The new inequality becomes:\n\n\\[\n\\frac{1}{a(1+b)} + \\frac{1}{b(1+c)} + \\frac{1}{c(1+a)} + \\frac{3}{1 + abc} \\geq \\frac{6}{1 + abc}\n\\]\n\n2. Let's analyze each term with an added \\( \\frac{1}{1 + abc} \\):\n\n\\[\n\\frac{1}{a(1+b)} + \\frac{1}{1 + abc}, \\quad \\frac{1}{b(1+c)} + \\frac{1}{1 + abc}, \\quad \\frac{1}{c(1+a)} + \\frac{1}{1 + abc}\n\\]\n\nWe can rewrite them as follows:\n\n\\[\n\\begin{aligned}\n\\frac{1}{a(1+b)} + \\frac{1}{1 + abc} &= \\frac{1}{1 + abc} \\left( \\frac{1 + abc}{a(1+b)} + 1 \\right), \\\\\n\\frac{1}{b(1+c)} + \\frac{1}{1 + abc} &= \\frac{1}{1 + abc} \\left( \\frac{1 + abc}{b(1+c)} + 1 \\right), \\\\\n\\frac{1}{c(1+a)} + \\frac{1}{1 + abc} &= \\frac{1}{1 + abc} \\left( \\frac{1 + abc}{c(1+a)} + 1 \\right).\n\\end{aligned}\n\\]\n\n3. Simplifying inside the parentheses:\n\n\\[\n\\begin{aligned}\n\\frac{1 + abc}{a(1+b)} + 1 &= \\frac{1 + abc + a(1+b)}{a(1+b)} = \\frac{1 + abc + a + ab}{a(1+b)} = \\frac{1 + a + ab + abc}{a(1+b)}, \\\\\n\\frac{1 + abc}{b(1+c)} + 1 &= \\frac{1 + abc + b(1+c)}{b(1+c)} = \\frac{1 + abc + b + bc}{b(1+c)} = \\frac{1 + b + bc + abc}{b(1+c)}, \\\\\n\\frac{1 + abc}{c(1+a)} + 1 &= \\frac{1 + abc + c(1+a)}{c(1+a)} = \\frac{1 + abc + c + ac}{c(1+a)} = \\frac{1 + c + ac + abc}{c(1+a)}.\n\\end{aligned}\n\\]\n\n4. Combining the simplified terms, we get:\n\n\\[\n\\begin{aligned}\n\\frac{1}{a(1+b)} + \\frac{1}{1 + abc} &= \\frac{1}{1 + abc} \\left( \\frac{1 + a + ab + abc}{a(1+b)} \\right), \\\\\n\\frac{1}{b(1+c)} + \\frac{1}{1 + abc} &= \\frac{1}{1 + abc} \\left( \\frac{1 + b + bc + abc}{b(1+c)} \\right), \\\\\n\\frac{1}{c(1+a)} + \\frac{1}{1 + abc} &= \\frac{1}{1 + abc} \\left( \\frac{1 + c + ac + abc}{c(1+a)} \\right).\n\\end{aligned}\n\\]\n\n5. Adding these terms together:\n\n\\[\n\\begin{aligned}\n\\left( \\frac{1 + a + ab + abc}{a(1+b)} + \\frac{1 + b + bc + abc}{b(1+c)} + \\frac{1 + c + ac + abc}{c(1+a)} \\right) \\cdot \\frac{1}{1 + abc}\n\\end{aligned}\n\\]\n\nEach term inside the parentheses \\( \\frac{ 1 + x + xy + xyz}{x(1+y)} \\) paired as \\( x + \\frac{1}{x} \\). By AM-GM inequality, for any positive \\( x \\):\n\n\\[\nx + \\frac{1}{x} \\geq 2\n\\]\n\nTherefore, each addition results in at least 2, and since we have three such terms:\n\n\\[\n\\frac{1 + a + ab + abc}{a(1+b)} + \\frac{1 + b + bc + abc}{b(1+c)} + \\frac{1 + c + ac + abc}{c(1+a)} \\geq 6\n\\]\n\nThus, we have:\n\n\\[\n\\frac{6}{1 + abc}\n\\]\n\n6. From steps above, we conclude:\n\n\\[\n\\frac{1}{a(1+b)} + \\frac{1}{b(1+c)} + \\frac{1}{c(1+a)} + \\frac{3}{1 + abc} \\geq \\frac{6}{1 + abc}\n\\]\n\nThis demonstrates that:\n\n\\[\n\\boxed{\\frac{1}{a(1+b)} + \\frac{1}{b(1+c)} + \\frac{1}{c(1+a)} \\geq \\frac{3}{1 + abc}}\n\\]\n\nFinally, equality holds if and only if \\( a = b = c = 1 \\).",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "ALG_L0_AMGM",
+      "ALG_L2_RECIP_SUB"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Add 3/(1+abc) to both sides and reduce the target to proving that the sum of the three paired terms is at least 6/(1+abc).",
+      "Pair each original reciprocal term with 1/(1+abc), factor out 1/(1+abc), and rewrite the cyclic numerators as 1+a+ab+abc, 1+b+bc+abc, and 1+c+ac+abc over a(1+b), b(1+c), and c(1+a).",
+      "Apply AM-GM in the reciprocal-pair form x+1/x >= 2 to bound the three normalized cyclic expressions by a total of at least 6.",
+      "Divide by 1+abc to recover the required inequality, and impose equality in the AM-GM steps to obtain a=b=c=1."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_77",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Find all functions \\( f: \\mathbb{R} \\rightarrow \\mathbb{R} \\) that satisfy for all \\( x, y \\in \\mathbb{R} \\):\n\n\\[ \nf(y-f(x)) = f(x) - 2x + f(f(y)) \n\\]",
+    "reference_proof": "Nous voulons trouver toutes les fonctions \\( f: \\mathbb{R} \\rightarrow \\mathbb{R} \\) qui satisfont l'\u00e9quation fonctionnelle suivante pour tous \\( x, y \\in \\mathbb{R} \\):\n\n\\[\nf(y - f(x)) = f(x) - 2x + f(f(y))\n\\]\n\n1. **Injectivit\u00e9 de \\( f \\)**:\n    \n    Pour prouver que \\( f \\) est injective, supposons que \\( f(a) = f(b) \\). Nous allons montrer que cela implique \\( a = b \\).\n\n    \u00c9crivons l'\u00e9quation fonctionnelle pour \\( x = a \\) et \\( x = b \\):\n\n    \\[\n    f(y - f(a)) = f(a) - 2a + f(f(y))\n    \\]\n\n    \\[\n    f(y - f(b)) = f(b) - 2b + f(f(y))\n    \\]\n\n    Puisque \\( f(a) = f(b) \\), nous avons:\n\n    \\[\n    f(y - f(a)) = f(a) - 2a + f(f(y)) = f(b) - 2b + f(f(y)) = f(y - f(b))\n    \\]\n\n    En comparant les deux \u00e9quations, nous obtenons:\n\n    \\[\n    f(a) - 2a = f(b) - 2b\n    \\]\n\n    Donc,\n\n    \\[\n    2a = 2b \\quad \\Rightarrow \\quad a = b\n    \\]\n\n    Donc, \\( f \\) est injective.\n\n2. **\u00c9tablir \\( f(0) = 0 \\)**:\n\n    Supposons \\( x = 0 \\) et \\( y = f(0) \\) dans l'\u00e9quation fonctionnelle:\n\n    \\[\n    f(f(0) - f(0)) = f(0) - 2 \\cdot 0 + f(f(f(0)))\n    \\]\n\n    Simplifions cette expression:\n\n    \\[\n    f(0) = f(0) + f(f(f(0)))\n    \\]\n\n    \\[\n    f(f(f(0))) = 0\n    \\]\n\n    Prenons maintenant \\( x = f(f(0)) \\) et \\( y = 0 \\):\n\n    \\[\n    f(0 - f(f(f(0)))) = f(f(f(0))) - 2f(f(0)) + f(f(0))\n    \\]\n\n    Nous savons que \\( f(f(f(0))) = 0 \\), donc ceci se simplifie \u00e0:\n\n    \\[\n    f(0) = 0 - 2f(f(0)) + f(f(0))\n    \\]\n\n    \\[\n    f(f(0)) = -2f(f(0))\n    \\]\n\n    \\[\n    3f(f(0)) = 0 \\quad \\Rightarrow \\quad f(f(0)) = 0\n    \\]\n\n    Appliquons \\( f \\) des deux c\u00f4t\u00e9s:\n\n    \\[\n    f(f(f(0))) = f(0)\n    \\]\n\n    Comme nous avions d\u00e9j\u00e0 \\( f(f(f(0))) = 0 \\), nous obtenons:\n\n    \\[\n    f(0) = 0\n    \\]\n\n3. **Prouver \\( f(y) = y \\)**:\n    \n    Suppl\u00e9ons \\( x = 0 \\) dans l'\u00e9quation initiale:\n\n    \\[\n    f(y - f(0)) = f(0) - 2 \\cdot 0 + f(f(y))\n    \\]\n\n    Puisque \\( f(0) = 0 \\):\n\n    \\[\n    f(y) = f(f(y))\n    \\]\n\n    Par injectivit\u00e9 de \\( f \\), cela signifie que:\n\n    \\[\n    y = f(y)\n    \\]\n\n    Nous devons v\u00e9rifier que \\( f(y) = y \\) est bien une solution de l'\u00e9quation fonctionnelle:\n\n    Rempla\u00e7ons \\( f(y) = y \\) dans l'\u00e9quation:\n\n    \\[\n    f(y - f(x)) = f(x) - 2x + f(f(y))\n    \\]\n\n    LHS:\n\n    \\[\n    f(y - x) = y - x\n    \\]\n\n    RHS:\n\n    \\[\n    x - 2x + y = y - x\n    \\]\n\n    Les deux c\u00f4t\u00e9s sont \u00e9gaux, donc \\( f(y) = y \\) satisfait bien l'\u00e9quation fonctionnelle.\n\n**Conclusion**:\nLes seules fonctions \\( f: \\mathbb{R} \\rightarrow \\mathbb{R} \\) qui satisfont l'\u00e9quation fonctionnelle donn\u00e9e sont les fonctions d'identit\u00e9.\n\n\\[\n\\boxed{f(y) = y}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "ALG_L2_INJ_SURJ_FE",
+      "ALG_L1_FE_CAUCHY"
+    ],
+    "depth": 2,
+    "milestones": [
+      "If f(a)=f(b), comparing the equation at x=a and x=b gives f(a)-2a=f(b)-2b, hence a=b; therefore f is injective.",
+      "Special substitutions x=0, y=f(0) and x=f(f(0)), y=0 yield f(f(f(0)))=0 and f(f(0))=0, which together imply f(0)=0.",
+      "Substituting x=0 and using f(0)=0 gives f(y)=f(f(y)); injectivity then implies f(y)=y for all y.",
+      "Verify that the identity function f(y)=y satisfies the original functional equation."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_91",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Consider the following figure:\n\n![Figure with nine fields to label](https://cdn.mathpix.com/cropped/2024_04_17_96cf05b4155531978f40g-3.jpg?height=399&width=1285&top_left_y=2319&top_left_x=385)\n\nWe seek to label the nine fields in the figure with the numbers 1, 2, .., 9, using each number exactly once. Furthermore, the sums of three or four numbers along the indicated straight connections should be equal.\n\n- Provide a labeling that satisfies these conditions.\n- Show that in all such labelings the same number appears in the topmost field.\n- How many such labelings exist in total? (Two labelings are different if they differ in at least one field.)",
+    "reference_proof": "1. Let's denote the numbers in the fields of the figure as follows:\n\n   ![Figure](https://cdn.mathpix.com/cropped/2024_04_17_96cf05b4155531978f40g-4.jpg?height=388&width=1282&top_left_y=654&top_left_x=387)\n\n2. If we denote the common value of the six sums by \\( s \\), we obtain the following equations from the problem statement:\n\n\\[\n\\begin{aligned}\n    a + b + f &= s, \\\\\n    a + c + g &= s, \\\\\n    a + d + h &= s, \\\\\n    a + e + i &= s, \\\\\n    b + c + d + e &= s, \\\\\n    f + g + h + i &= s.\n\\end{aligned}\n\\]\n\nFrom the fact that the sum of all the numbers, \\(1+2+\\ldots+9\\) is 45, we also have:\n\n\\[\na + b + c + d + e + f + g + h + i = 45.\n\\]\n\n3. Adding equations (1) through (4) and subtracting equations (5) and (6), we get:\n\n\\[\n(a + b + f) + (a + c + g) + (a + d + h) + (a + e + i) = 4a + b + c + d + e + f + g + h + i = 4a + 45,\n\\]\n\nSubstituting the total sum (45) of all numbers, we have:\n\n\\[\n4a + (a + b + c + d + e + f + g + h + i - a) = 4a + 45 - a = 3a + 45.\n\\]\n\nFrom equations (5) and (6):\n\n\\[\nb + c + d + e + f + g + h + i = s + s - s = 2s.\n\\]\n\nCombining these, we have:\n\n\\[\n3a + 45 = 2s.\n\\]\n\n4. Solving for \\(a\\):\n\n\\[\n3a = 2s - 45 \\Rightarrow a = \\frac{2s - 45}{3}.\n\\]\n\n5. Adding equations (5) and (6):\n\n\\[\n(b + c + d + e) + (f + g + h + i) = s + s = 2s.\n\\]\n\nUsing \\(a + s = 45\\), we express \\(s\\):\n\n\\[\na + s = 45 \\Rightarrow s = 45 - a.\n\\]\n\nSubstitute \\(s\\) back in our equation:\n\n\\[\n3a + 45 = 2(45 - a) \\Rightarrow 3a + 45 = 90 - 2a \\Rightarrow 5a = 45 \\Rightarrow a = 9.\n\\]\n\nThus, \\(s = 18\\). We confirm this by substituting \\(a\\):\n\n\\[\ns = 2 \\cdot 9 = 18.\n\\]\n\nThe equations now become:\n\n\\[\n\\begin{cases}\nb + f = 9, \\\\\nc + g = 9, \\\\\nd + h = 9, \\\\\ne + i = 9, \\\\\nb + c + d + e = 18, \\\\\nf + g + h + i = 18.\n\\end{cases}\n\\]\n\n6. From the above configuration, we see we need to form pairs \\(\\{b, f\\}, \\{c, g\\}, \\{d, h\\}, \\{e, i\\} = \\{1,8\\}, \\{2,7\\}, \\{3,6\\}, \\{4,5\\}\\):\n\nTry solutions \\(\\{b, f\\} = \\{1, 8\\}\\), \\(\\{c, g\\} = \\{2, 7\\}\\), \\(\\{d, h\\} = \\{3, 6\\}\\), \\(\\{e, i\\} = \\{4, 5\\}\\):\n\nChecking values within these pairs:\n\\[\n(b = 1, f = 8) \\text{ or } (b = 8, f = 1), \\\\\n(c = 2, g = 7) \\text{ or } (c = 7, g = 2), \\\\\n(d = 3, h = 6) \\text{ or } (d = 6, h = 3), \\\\\n(e = 4, i = 5) \\text{ or } (e = 5, i = 4).\n\\]\n\nVerifying combinations of pairs to satisfy \\( s = 18 \\):\n\n\\[\n\\{1,8\\}, \\{2,7\\}, \\{3,6\\}, \\{4,5\\}.\n\\]\n\nThis results in combinations:\n\n\\((a, b, c, d, e, f, g, h, i)\\):\n\\[\n= (9, 1, 7, 6, 4, 8, 2, 3, 5), \\\\\n= (9, 8, 2, 3, 5, 1, 7, 6, 4), \\\\\n\\]\n\nThis leads to the following labeling validations.\n\n![Possible solutions](https://cdn.mathpix.com/cropped/2024_04_17_96cf05b4155531978f40g-5.jpg?height=394&width=1282&top_left_y=106&top_left_x=387)\n\n7. Considering permutations of involved pairs and swaps:\n\n\\[\n(b, c, d, e)\\ \\frac{\\ \\ \\ \\ }{2}\\ and (f, g, h, i)\\ 24.\\ Number\\Total\\ labeling\\ options: 24 \\times 2.\n]\n\n### Conclusion:\n\\[\n{\\fcolorbox{black}{white}{\\mathbb{48}}\\ \n\\]\n.\n\n\\boxed{48}",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L1_INV",
+      "COMB_L1_DBL_CNT"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Exhibit a valid labeling, for example (a,b,c,d,e,f,g,h,i)=(9,1,7,6,4,8,2,3,5), for which all six indicated sums equal 18.",
+      "Use the total sum 45 and sum the six equations in two ways to obtain 4s=3a+45 and 2s=45-a, hence a=9 and s=18.",
+      "With a=9 and s=18, the four opposite pairs satisfy b+f=c+g=d+h=e+i=9, so the remaining numbers must be paired as {1,8}, {2,7}, {3,6}, {4,5}.",
+      "The condition b+c+d+e=18 allows exactly two orientation patterns among these four pairs; assigning the four pairs to the four arms gives 4!=24 choices, so the total is 24 times 2 = 48."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_116",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Find all real numbers \\( x, y, z \\) such that\n\n\\[ x + y + z = 3, \\quad x^2 + y^2 + z^2 = 3, \\quad x^3 + y^3 + z^3 = 3 \\]",
+    "reference_proof": "1. **Identify and Define the Given Conditions:**\n\n    We are given the following equations involving the real numbers $x, y,$ and $z$:\n\n    \\[\n    x + y + z = 3, \\quad x^{2} + y^{2} + z^{2} = 3, \\quad x^{3} + y^{3} + z^{3} = 3\n    \\]\n\n2. **Apply Newton's Sums:**\n\n    Use the relationships provided by Newton's sums on the sums of powers of roots of the polynomial whose roots are $x, y,$ and $z$. Let $S_n = x^n + y^n + z^n$. Newton's sums for polynomials give us:\n\n    \\[\n    S_1 - \\sigma_1 = 0\n    \\]\n    \\[\n    S_2 - \\sigma_1 S_1 + 2\\sigma_2 = 0\n    \\]\n    \\[\n    S_3 - \\sigma_1 S_2 + \\sigma_2 S_1 - 3\\sigma_3 = 0\n    \\]\n\n3. **Equate the Given Sums with Newton's Sums:**\n\n    For \\(S_1\\), \\(S_2\\), \\(S_3\\), we are provided:\n\n    \\[\n    S_1 = x + y + z = 3\n    \\]\n    \\[\n    S_2 = x^2 + y^2 + z^2 = 3\n    \\]\n    \\[\n    S_3 = x^3 + y^3 + z^3 = 3\n    \\]\n\n    Plugging in these values into the Newton's sums equations:\n\n    \\[\n    S_1 - \\sigma_1 = 0 \\implies 3 - \\sigma_1 = 0 \\implies \\sigma_1 = 3\n    \\]\n\n    \\[\n    S_2 - \\sigma_1 S_1 + 2\\sigma_2 = 0 \\implies 3 - 3 \\times 3 + 2\\sigma_2 = 0 \\implies 3 - 9 + 2\\sigma_2 = 0 \\implies 2\\sigma_2 = 6 \\implies \\sigma_2 = 3\n    \\]\n\n    \\[\n    S_3 - \\sigma_1 S_2 + \\sigma_2 S_1 - 3\\sigma_3 = 0 \\implies 3 - 3 \\times 3 + 3 \\times 3 - 3\\sigma_3 = 0 \\implies 3 - 9 + 9 - 3\\sigma_3 = 0 \\implies 3\\sigma_3 = 3 \\implies \\sigma_3 = 1\n    \\]\n\n4. **Construct the Polynomial and Factorize:**\n\n    The numbers $x, y, z$ are roots of the polynomial given by:\n\n    \\[\n    t^3 - \\sigma_1 t^2 + \\sigma_2 t - \\sigma_3 = 0 \\implies t^3 - 3t^2 + 3t - 1 = 0\n    \\]\n\n    Factorizing the polynomial, we notice:\n\n    \\[\n    t^3 - 3t^2 + 3t - 1 = (t - 1)^3 = 0\n    \\]\n\n5. **Solve for the Roots:**\n\n    By solving $(t - 1)^3 = 0$, we find:\n\n    \\[\n    t = 1\n    \\]\n\n    Therefore, all three roots are equal:\n\n    \\[\n    x = y = z = 1\n    \\]\n\n6. **Conclusion:**\n\n    The only real numbers $x, y,$ and $z$ that satisfy the given conditions are:\n\n    \\[\n    \\boxed{1}\n    \\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "ALG_L1_POLY_ROOTS",
+      "ALG_L0_QM_AM_GM_HM"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Apply Newton sums to S1=S2=S3=3 and obtain elementary symmetric sums sigma1=3, sigma2=3, sigma3=1.",
+      "Construct the cubic polynomial with roots x, y, z as t^3 - 3t^2 + 3t - 1.",
+      "Factor the cubic as (t - 1)^3 = 0.",
+      "Conclude that all three roots equal 1, so x=y=z=1."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_124",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Let \\( a, b, c \\) be given complex numbers, with \\( |a+b| = m \\) and \\( |a-b| = n \\). Given that \\( m \\cdot n \\neq 0 \\), prove that:\n$$\n\\max \\{|ac+b|, |a+bc|\\} \\geqslant \\frac{mn}{\\sqrt{m^2 + n^2}}\n$$",
+    "reference_proof": "Given that \\( a, b, c \\) are complex numbers with \\( |a+b|=m \\) and \\( |a-b|=n \\), and \\( mn \\neq 0 \\), we need to prove:\n\\[\n\\max \\{|ac+b|, |a+bc|\\} \\geq \\frac{mn}{\\sqrt{m^2+n^2}}\n\\]\n\n#### Proof Method 1:\n1. Considering the inequality:\n    \\[\n    \\max \\{|ac+b|, |a+bc|\\} \\geq \\frac{|b| \\cdot |ac+b| + |a| \\cdot |a+bc|}{|b| + |a|}\n    \\]\n2. By the properties of absolute values:\n    \\[\n    \\frac{|b| \\cdot |ac+b| + |a| \\cdot |a+bc|}{|b| + |a|} \\geq \\frac{|b(ac+b) - a(a+bc)|}{|a| + |b|}\n    \\]\n3. Simplifying the expression inside the modulus:\n    \\[\n    \\frac{|b(ac+b) - a(a+bc)|}{|a| + |b|} = \\frac{|b^2 - a^2|}{|a| + |b|}\n    \\]\n4. Further simplification gives:\n    \\[\n    \\frac{|b^2 - a^2|}{|a| + |b|} \\geq \\frac{|a+b| \\cdot |a-b|}{\\sqrt{2(|a|^2 + |b|^2)}}\n    \\]\n5. From \\( m^2 + n^2 = |a+b|^2 + |a-b|^2 = 2(|a|^2 + |b|^2) \\):\n    \\[\n    \\frac{|a+b| \\cdot |a-b|}{\\sqrt{2(|a|^2 + |b|^2)}} = \\frac{mn}{\\sqrt{m^2 + n^2}}\n    \\]\n6. Combining all the steps, we arrive at:\n    \\[\n    \\max \\{|ac+b|, |a+bc|\\} \\geq \\frac{mn}{\\sqrt{m^2 + n^2}}\n    \\] \nTherefore, the first proof is complete:\n\\[ \\boxed{\\max \\{|ac+b|, |a+bc|\\} \\geq \\frac{mn}{\\sqrt{m^2 + n^2}}} \\]\n\n#### Proof Method 2:\n1. Express \\( ac+b \\) and \\( a+bc \\) as:\n    \\[\n    ac + b = \\frac{1+c}{2}(a+b) - \\frac{1-c}{2}(a-b)\n    \\]\n    \\[\n    a + bc = \\frac{1+c}{2}(a+b) + \\frac{1-c}{2}(a-b)\n    \\]\n2. Let:\n    \\[\n    \\alpha = \\frac{1+c}{2}(a+b), \\quad \\beta = \\frac{1-c}{2}(a-b)\n    \\]\n3. Then:\n    \\[\n    |ac+b|^2 + |a+bc|^2 = |\\alpha - \\beta|^2 + |\\alpha + \\beta|^2 = 2(|\\alpha|^2 + |\\beta|^2)\n    \\]\n4. Therefore:\n    \\[\n    (\\max \\{|ac+b|, |a+bc|\\})^2 \\geq |\\alpha|^2 + |\\beta|^2 = \\left| \\frac{1+c}{2} \\right|^2 m^2 + \\left| \\frac{1-c}{2} \\right|^2 n^2\n    \\]\n5. To prove the inequality:\n    \\[\n    \\left| \\frac{1+c}{2} \\right|^2 m^2 + \\left| \\frac{1-c}{2} \\right|^2 n^2 \\geq \\frac{m^2 n^2}{m^2 + n^2}\n    \\]\n6. Reformulating it as:\n    \\[\n    \\left| \\frac{1+c}{2} \\right|^2 m^4 + \\left| \\frac{1-c}{2} \\right|^2 n^4 + \\left( \\left| \\frac{1+c}{2} \\right|^2 + \\left| \\frac{1-c}{2} \\right|^2 \\right) m^2 n^2 \\geq m^2 n^2\n    \\]\n7. Utilizing the identity:\n    \\[\n    \\left| \\frac{1+c}{2} \\right|^2 + \\left| \\frac{1-c}{2} \\right|^2 = \\frac{1-|c|^2}{2} + \\frac{1+|c|^2}{4} + \\frac{1-|c|^2}{4}\n    \\]\n8. Finally, it confirms:\n    \\[\n    2 \\left| \\frac{mn}{m^2 + n^2} \\right| = \\boxed{\\frac{mn}{\\sqrt{m^2 + n^2}}}\n    \\]\n\nThus, the second proof also yields the same conclusion:\n\\[ \\boxed{\\max \\{|ac+b|, |a+bc|\\} \\geq \\frac{mn}{\\sqrt{m^2 + n^2}}} \\]\n\n#### Proof Method 3:\nGiven:\n\\[\nm^2 = |a+b|^2 = (a+b)(\\overline{a+b}) = (a+b)(\\bar{a}+\\bar{b}) = |a|^2 + |b|^2 + a\\bar{b} + \\bar{a} b\n\\]\n\\[\nn^2 = |a-b|^2 = (a-b)(\\bar{a}-b) = (a-b)(\\bar{a}-\\bar{b})= |a|^2 + |b|^2 - a\\bar{b} - \\bar{a} b\n\\]\nFrom which we get:\n\\[\n|a|^2 + |b|^2 = \\frac{m^2 + n^2}{2}, \\quad a \\bar{b} + \\bar{a} b = \\frac{m^2 - n^2}{2}\n\\]\n\nIf we let:\n\\[\nc = x + yi, \\quad x, y \\in \\mathbf{R}\n\\]\n\nWe then find:\n\\[\n|ac+b|^2 + |a+bc|^2 = (ac+b)(\\overline{ac+b}) + (a+bc)(\\overline{a+bc})\n\\]\nExpanding and simplifying:\n\\[\n|ac+b|^2 + |a+bc|^2= |a|^2 |c|^2 + |b|^2 + a \\bar{b} c + \\bar{a} b \\bar{c} + |a|^2 + |b|^2 |c|^2 + \\bar{a} b c + a \\overline{a b c}\n\\]\n\nTherefore:\n\\[\n(x^2 + y^2 + 1) \\frac{m^2 + n^2}{2} + 2x \\frac{m^2 - n^2}{2} \\geq \\frac{m^2 + n^2}{2} \\left( x + \\frac{m^2 - n^2}{m^2 + n^2} \\right)^2 - \\frac{1}{2} \\frac{(m^2 - n^2)^2}{m^2 + n^2} = \\frac{2 m^2 n^2}{m^2 + n^2}\n\\]\n\nThus:\n\\[\n\\quad(\\max \\{ |ac+b|, |a+bc| \\})^2 \\geq \\frac{m^2 n^2}{m^2 + n^2}\n\\]\n\nSo, we have:\n\\[ \\boxed{\\max \\{|ac+b|, |a+bc|\\} \\geq \\frac{mn}{\\sqrt{m^2 + n^2}}} \\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "ALG_L1_TITU",
+      "ALG_L0_QM_AM_GM_HM"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Use the maximum bound to obtain max{|ac+b|, |a+bc|} >= (|b||ac+b| + |a||a+bc|)/(|a|+|b|).",
+      "Apply the triangle inequality and cancellation to get (|b||ac+b| + |a||a+bc|)/(|a|+|b|) >= |b^2-a^2|/(|a|+|b|) = |a+b||a-b|/(|a|+|b|).",
+      "Use Cauchy-Schwarz or QM-AM to bound |a|+|b| <= sqrt(2(|a|^2+|b|^2)).",
+      "Use the parallelogram identity m^2+n^2 = |a+b|^2+|a-b|^2 = 2(|a|^2+|b|^2), then substitute |a+b|=m and |a-b|=n to conclude the required lower bound."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_257",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Let \\( S_{n} \\) be the number of sequences \\((a_{1}, a_{2}, \\ldots, a_{n})\\), where \\( a_{i} \\in \\{0,1\\} \\), in which no six consecutive blocks are equal. Prove that \\( S_{m} \\rightarrow \\infty \\) as \\( n \\rightarrow \\infty \\).",
+    "reference_proof": "Let \\( S_n \\) denote the number of sequences \\( (a_1, a_2, \\ldots, a_n) \\) where \\( a_i \\in \\{0, 1\\} \\) and no six consecutive blocks are equal. To prove that \\( S_m \\to \\infty \\) as \\( n \\to \\infty \\), we will proceed with the following steps.\n\n1. **Introduction of Sequence Set \\( B_n \\) and Induction Basis**:\n   Define \\( B_n \\) as the set of sequences with the stated property, meaning \\( S_n = |B_n| \\). Our goal is to show that \\( S_n \\geq \\frac{1}{2} S_{n-1} \\) for every \\( n \\).\n   \n2. **Inductive Hypothesis**:\n   Assume for every \\( i \\leq n \\), \\( S_i \\geq \\frac{1}{2} S_{i-1} \\). Consequently, it follows that \\( S_i \\leq 2 S_{i-1} \\).\n\n3. **Constructing New Sequences**:\n   Consider the \\( 2 S_m \\) sequences obtained by appending 0 or 1 to any sequence from \\( B_n \\). For a given sequence, if it does not belong to \\( B_{n+1} \\), then for some \\( k \\geq 1 \\), it can be formed by extending a sequence from \\( B_{n+1-6k} \\) by a sequence of \\( k \\) terms repeated six times.\n\n4. **Counting Invalid Sequences**:\n   The number of such invalid sequences (repeating blocks) is \\( 2^k S_{n+1-6k} \\). Therefore, the number of sequences that do not satisfy the condition in \\( B_{n+1} \\) can be written as:\n   \\[\n   \\sum_{k \\geq 1} 2^k S_{n+1-6k}\n   \\]\n\n5. **Bounding Invalid Sequences**:\n   We want to show that this number is less than \\( \\frac{1}{2} S_n \\). Using the induction hypothesis \\( S_i \\leq 2 S_{i-1} \\), we get:\n   \\[\n   \\sum_{k \\geq 1} 2^k S_{n+1-6k} \\leq \\sum_{k \\geq 1} 2^k \\left( \\frac{2}{3} \\right)^{6k - 1} S_n\n   \\]\n   Now simplify the sum:\n   \\[\n   = S_n \\sum_{k \\geq 1} 2^k \\left( \\frac{2}{3} \\right)^{6k - 1}\n   \\]\n\n6. **Sum Simplification**:\n   Since \\( \\left( \\frac{2}{3} \\right)^6 = \\frac{64}{729} \\) and \\( \\left( \\frac{2}{3} \\right)^{-1} = \\frac{3}{2} \\), we have:\n   \\[\n   = S_n \\sum_{k \\geq 1} 2^k \\left( \\frac{64}{729} \\right)^k \\cdot \\frac{3}{2}\n   = S_n \\cdot \\frac{3}{2} \\sum_{k \\geq 1} \\left( \\frac{128}{729} \\right)^k\n   \\]\n   The geometric series sums to:\n   \\[\n   \\sum_{k \\geq 1} \\left( \\frac{128}{729} \\right)^k = \\frac{\\frac{128}{729}}{1 - \\frac{128}{729}} = \\frac{128}{601}\n   \\]\n   Therefore:\n   \\[\n   \\frac{3}{2} S_n \\cdot \\frac{128}{601} = \\frac{192}{601} S_n < \\frac{1}{2} S_n\n   \\]\n\n7. **Conclusion**:\n   Consequently, we have:\n   \\[\n   S_{n+1} \\geq 2 S_n - \\frac{1}{2} S_n = \\frac{3}{2} S_n\n   \\]\n   By induction, we conclude that:\n   \\[\n   S_n \\geq \\left( \\frac{3}{2} \\right)^m\n   \\]\n   This implies that \\( S_n \\to \\infty \\) as \\( n \\to \\infty \\).\n\n\\(\\blacksquare\\)",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L0_INDUCT",
+      "ALG_L2_TELESCOPE"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Define B_n and S_n=|B_n|, and set up an induction to prove a uniform growth bound such as S_{n+1} >= (3/2)S_n.",
+      "Among the 2S_n sequences obtained by appending 0 or 1 to a sequence in B_n, classify invalid extensions as those formed from B_{n+1-6k} by appending a k-term block repeated six times, giving the count sum_{k>=1} 2^k S_{n+1-6k}.",
+      "Use the inductive growth estimate to bound the invalid count by S_n * sum_{k>=1} 2^k(2/3)^{6k-1} = (192/601)S_n < (1/2)S_n.",
+      "Conclude S_{n+1} >= 2S_n - (1/2)S_n = (3/2)S_n, so S_n grows exponentially and tends to infinity."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_1005",
+    "source": "NuminaMath-olympiads",
+    "domain": "Combinatorics",
+    "statement": "In the diagram, a newly built city's roads form a neat grid. There are $n+1$ east-west roads and $m+1$ north-south roads. A person lives at point $A$ in the southwest corner and rides a bicycle to work at point $B$ in the northeast corner every day. To sightsee along the way, this person often changes their route, with the principle that no intersection can be passed through more than once during the trip. If the number of possible routes is denoted as $f(m, n)$, prove that $f(m, n) \\leqslant 2^{m n}$.",
+    "reference_proof": "To solve the problem, we need to show that the number of different routes from $A$ to $B$, denoted by $f(m, n)$, satisfies the inequality \\( f(m, n) \\leqslant 2^{mn} \\).\n\n1. **Identify Grid Divisions**: \n\n    The road system comprises $n+1$ east-west streets and $m+1$ north-south streets, which divide the city into \\( m \\times n \\) small rectangular blocks.\n\n2. **Route Definition**:\n\n    Each route from $A$ to $B$ can be described as a sequence of movements, where each movement is either east or north. Consequently, any such route will traverse a series of these \\( m \\times n \\) blocks, affecting certain junctions around these blocks.\n\n3. **Route Uniqueness**:\n\n    Since no route is allowed to pass through the same intersection more than once, each route effectively partitions the \\( m \\times n \\) blocks into two non-overlapping subsets.\n\n4. **Count the Possible Subsets**:\n\n   For \\( m \\) rows and \\( n \\) columns, there are \\( m \\times n \\) blocks in total. The number of ways to partition these \\( m \\times n \\) blocks into two non-overlapping subsets is \\( 2^{mn} \\). Each subset or possible state corresponds to a unique route from $A$ to $B$ since routes are not allowed to overlap as they cannot revisit any block or intersection.\n\n5. **Conclusion**:\n\n    Since the number of different ways to partition the \\( m \\times n \\) blocks into subsets gives an upper bound to the number of possible routes, we have:\n\n    \\[\n    f(m, n) \\leq 2^{m n}\n    \\]\n    \nThus, the inequality \\( f(m, n) \\leqslant 2^{mn} \\) is verified.\n\n\\(\\blacksquare\\)",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L1_INV"
+    ],
+    "depth": 2,
+    "milestones": [
+      "The grid is divided into m*n small rectangular blocks.",
+      "A route from A to B with no repeated intersection determines a partition of the m*n blocks into two disjoint subsets corresponding to the two sides of the route.",
+      "Distinct routes yield distinct block subsets, so the route is uniquely encoded by such a subset.",
+      "There are at most 2^(m*n) subsets of the m*n blocks, hence f(m,n) <= 2^(m*n)."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_1260",
+    "source": "NuminaMath-olympiads",
+    "domain": "Combinatorics",
+    "statement": "Show that every graph admits an acyclic orientation.",
+    "reference_proof": "Let's denote \\( G = (V, E) \\) as any graph with \\( n \\) vertices. We need to show that \\( G \\) admits an acyclic orientation.\n\n1. **Step 1: Number the vertices.**\n\n   Assign a unique label to each vertex of \\( G \\). Let \\( V = \\{v_1, v_2, \\ldots, v_n\\} \\) where \\( v_i \\) represents the vertex with label \\( i \\).\n\n2. **Step 2: Orient the edges.**\n   \n   For each edge \\( \\{v_i, v_j\\} \\in E \\), where \\( i < j \\), orient the edge from \\( v_i \\) to \\( v_j \\). This means we replace the undirected edge \\( \\{v_i, v_j\\} \\) with the directed edge \\( (v_i \\to v_j) \\).\n\n3. **Step 3: Verify the orientation is acyclic.**\n\n   To confirm the orientation is acyclic, suppose for the sake of contradiction that there exists a directed cycle in \\( G \\). A directed cycle would imply a sequence of edges \\( v_{i_1} \\to v_{i_2} \\to \\cdots \\to v_{i_k} \\to v_{i_1} \\) where \\( i_1 < i_2 < \\cdots < i_k \\) and \\( i_1 \\) must be both the smallest and the largest in the cycle, which is impossible.\n\n4. **Conclusion:**\n   \n   Since our assumption of a cycle led to a contradiction, the orientation is indeed acyclic.\n\n\\[\n\\boxed{\\text{The graph } G \\text{ admits an acyclic orientation by orienting each edge from the vertex with the smaller label to the vertex with the larger label}.}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L2_GRAPH_CYCLES",
+      "COMB_L1_INV"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Assign a distinct label or total ordering to every vertex of the graph.",
+      "Orient each edge from the endpoint with the smaller label to the endpoint with the larger label.",
+      "Along every directed path, vertex labels strictly increase.",
+      "A directed cycle would require the labels to strictly increase and return to the starting vertex, which is impossible; hence the orientation is acyclic."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_1399",
+    "source": "NuminaMath-olympiads",
+    "domain": "Combinatorics",
+    "statement": "Let $G$ be a graph. Show that it contains an independent set of vertices with a cardinality greater than or equal to\n\n$$\n\\sum_{v \\in V} \\frac{1}{1+d(v)}\n$$",
+    "reference_proof": "1. **Notation and Initial Claim**: Define \\( f(G) = \\sum_{v \\in G} \\frac{1}{1 + d(v)} \\), where \\( d(v) \\) is the degree of vertex \\( v \\).\n   \n2. **Base Case**: When the graph \\( G \\) has \\( n = 1 \\) vertices, it is clear that the graph itself is an independent set. Hence, the claim holds true.\n\n3. **Inductive Step**: Assume the statement is true for all graphs with \\( n - 1 \\) vertices. Now consider a graph \\( G \\) with \\( n \\) vertices.\n\n4. **Vertex of Minimum Degree**: Let \\( v_0 \\) be a vertex in \\( G \\) with the minimum degree \\( d \\). Let \\( v_1, v_2, \\ldots, v_d \\) be the neighbors of \\( v_0 \\).\n\n5. **Graph \\( G' \\)**: Consider the graph \\( G' \\) which is obtained by removing \\( v_0 \\) and its neighbors \\( v_1, \\ldots, v_d \\) from \\( G \\).\n\n6. **Case 1 - \\( G' \\) is Empty**:\n    - If \\( G' \\) is empty, then \\( d = n - 1 \\), which implies by minimality of \\( d \\), \\( G \\) is a complete graph.\n    - In this case, \\( f(G) = n \\times \\frac{1}{n} = 1 \\).\n\n7. **Case 2 - \\( G' \\) is Non-empty**:\n    - By the induction hypothesis, \\( G' \\) contains an independent set \\( I' \\) such that \\(|I'| \\geq f(G')\\).\n\n8. **Constructing Independent Set in \\( G \\)**: \n    - Form \\( I := I' \\cup \\{v_0\\} \\). Clearly, \\( I \\) is an independent set in \\( G \\) since \\( v_0 \\) has no neighbors in \\( I' \\).\n\n9. **Degree Consideration**:\n    - Let \\( d'(v) \\) be the degree of a vertex \\( v \\) in \\( G' \\).\n    - Clearly, \\( d'(v) \\leq d(v) \\) for all \\( v \\in G' \\).\n    - Moreover, \\( d(v_i) \\geq d \\) for all \\( v_i \\).\n\n10. **Function \\( f(G') \\)**:\n    \\[\n    f(G') = \\sum_{v \\in G'} \\frac{1}{1 + d'(v)} \\leq \\sum_{v \\in G'} \\frac{1}{1 + d(v)}\n    \\]\n    \\[\n    f(G') \\geq f(G) - \\sum_{i=0}^{d} \\frac{1}{1 + d} = f(G) - \\frac{1 + d}{1 + d} = f(G) - 1\n    \\]\n\n11. **Cardinality of Independent Set**:\n    - Thus, we have: \\(|I| = |I'| + 1 \\geq f(G') + 1 \\geq f(G)\\).\n\n12. **Conclusion**: We've shown that \\( G \\) contains an independent set with the required cardinality, which concludes the proof.\n\n\\[\n\\blacksquare\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L0_INDUCT",
+      "COMB_L1_EXTREMAL"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Establish the base case n=1 and assume the bound for all graphs with n-1 vertices.",
+      "Choose a minimum-degree vertex v0 of degree d and remove its closed neighborhood to obtain G'.",
+      "If G' is empty, then G is complete, f(G)=1, and an independent set of size 1 suffices.",
+      "If G' is nonempty, induction gives an independent set I' in G' with |I'| >= f(G'); then I' union {v0} is independent, and degree monotonicity plus d(v) >= d for removed vertices gives f(G') >= f(G)-1, so |I' union {v0}| >= f(G)."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_2709",
+    "source": "NuminaMath-olympiads",
+    "domain": "Combinatorics",
+    "statement": "A square on a chessboard is chosen. The sum of the squares of the distances from its center to the centers of all black squares is denoted as \\(a\\), and the sum of the squares of the distances from its center to the centers of all white squares is denoted as \\(b\\). Prove that \\(a = b\\).",
+    "reference_proof": "```markdown\n1. **Chessboard Breakdown:** \n   Consider an \\(8 \\times 8\\) chessboard, which consists of 64 cells (squares). Since we want to analyze the distances from the center of a chosen cell to the centers of all black and white cells, we will simplify our task by breaking the chessboard into 16 smaller \\(2 \\times 2\\) squares.\n\n2. **Formation of \\(2 \\times 2\\) Squares:**\n   Each \\(2 \\times 2\\) square contains 2 black cells and 2 white cells. Let us denote the chosen cell's center as \\((x, y)\\). For each \\(2 \\times 2\\) square, we represent the center positions of the black and white cells relative to the chosen cell's center \\((x, y)\\).\n\n3. **Position of Centers in Each \\(2 \\times 2\\) Square:**\n   In a \\(2 \\times 2\\) square, if we take the bottom-left corner of the smaller square as the origin \\((0,0)\\), the cells will be positioned as follows:\n   - Bottom-left (Black) : \\((0, 0)\\)\n   - Bottom-right (White) : \\((1, 0)\\)\n   - Top-left (White) : \\((0, 1)\\)\n   - Top-right (Black) : \\((1, 1)\\)\n\n4. **Calculating Distances to Centers:**\n   The distances from the chosen cell\u2019s center \\((x, y)\\) to the centers of all other cells in the \\(8 \\times 8\\) grid are what we need to consider. As the cells form regular patterns and the sum of these distances squared must be equal due to symmetry.\n\n5. **Analyzing Contribution from Each \\(2 \\times 2\\) Square:**\n   Each \\(2 \\times 2\\) square gives an equal contribution to the total sum of squared distances to black cells \\(a\\) and white cells \\(b\\). This situation arises because of the symmetrical arrangement of black and white cells within each \\(2 \\times 2\\) square. This symmetry ensures that all distance squared sums (from the center of any cell to the corresponding centers of black and white cells) are equal.\n\n6. **Summing Up Contributions:**\n   Since the chessboard is composed of 16 such \\(2 \\times 2\\) squares, and each square contributes equally to the sums \\(a\\) and \\(b\\), the total sum of squares of distances from the chosen cell to the centers of all black cells must be equal to the total sum of squares of distances to the centers of all white cells.\n\n### Conclusion:\nThus, we have demonstrated that \\(a = b\\). \n\\[\n\\boxed{a = b}\n\\]\n```",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L2_PARITY_COLOR"
+    ],
+    "depth": 1,
+    "milestones": [
+      "Partition the 8x8 chessboard into sixteen 2x2 blocks.",
+      "Each 2x2 block contains two black and two white cells in alternating diagonal positions.",
+      "For any chosen cell center, the sum of squared distances to the two black cells in a 2x2 block equals the sum to the two white cells by symmetry.",
+      "Summing the equal black-white contributions over all sixteen 2x2 blocks gives a = b."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_299",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Given $x$ and $y$ as positive real numbers such that $x \\leq y$, show that $\\frac{1}{y^{2}} \\leq \\frac{1}{x^{2}}",
+    "reference_proof": "1. **Given**: We have two positive real numbers \\(x\\) and \\(y\\) such that \\(x \\leq y\\).\n\n2. **Squaring both sides**: \n   \\[\n   x \\leq y \\implies x^2 \\leq y^2 \n   \\]\n   This step uses the fact that the function \\(f(z) = z^2\\) is monotonically increasing for non-negative real numbers.\n\n3. **Taking reciprocals**:\n   \\[\n   x^2 \\leq y^2 \\implies \\frac{1}{x^2} \\geq \\frac{1}{y^2}\n   \\]\n   Here, we use the property that the function \\(g(z) = \\frac{1}{z}\\) is monotonically decreasing for positive \\(z\\). Since \\(x^2\\) and \\(y^2\\) are positive, the inequality is reversed when we take reciprocals.\n\n4. **Conclusion**:\n   \\[\n   \\boxed{\\frac{1}{y^2} \\leq \\frac{1}{x^2}}\n   \\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "ALG_L2_RECIP_SUB"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Given x and y are positive real numbers with x <= y.",
+      "Since z^2 is increasing for nonnegative z, x <= y implies x^2 <= y^2.",
+      "Since 1/z is decreasing for positive z, x^2 <= y^2 implies 1/x^2 >= 1/y^2.",
+      "Rewrite the inequality as 1/y^2 <= 1/x^2."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_320",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "The real numbers \\( x_{1}, x_{2}, \\ldots, x_{1996} \\) have the following property: for any polynomial \\( W \\) of degree 2, at least three of the numbers \\( W(x_{1}), W(x_{2}), \\ldots, W(x_{1996}) \\) are equal. Prove that at least three of the numbers \\( x_{1}, x_{2}, \\ldots, x_{1996} \\) are equal.",
+    "reference_proof": "1. **Introduction of Variable $m$:**\n   Let us define \\( m \\) as the minimum of the given real numbers \\( x_1, x_2, \\ldots, x_{1996} \\):\n   \\[\n   m = \\min \\{x_1, x_2, \\ldots, x_{1996}\\}.\n   \\]\n\n2. **Consider a Specific Polynomial:**\n   Consider the polynomial \\( W(x) = (x - m)^2 \\).\n\n3. **Properties of the Polynomial:**\n   The polynomial \\( W(x) = (x - m)^2 \\) is a quadratic polynomial and has the following properties:\n   - Its degree is 2.\n   - It is strictly increasing for \\( x \\geq m \\) because its derivative \\( W'(x) = 2(x - m) \\) is positive for \\( x > m \\).\n\n4. **Implications of the Given Condition:**\n   According to the problem, at least three of the values \\( W(x_1), W(x_2), \\ldots, W(x_{1996}) \\) are equal for any polynomial of degree 2.\n\n5. **Application to the Specific Polynomial:**\n   Because \\( W(x) = (x - m)^2 \\) is strictly increasing for \\( x \\geq m \\), it means that if \\( W(x_i) = W(x_j) \\), we must have:\n   \\[\n   (x_i - m)^2 = (x_j - m)^2 \\implies x_i = x_j.\n   \\]\n   However, strict monotonicity implies that for \\( W(x) \\) over the range of possible values, \\( W(x_i) = W(x_j) \\) can occur only if \\( x_i = x_j \\).\n\n6. **Conclusion:**\n   Given that at least three of the values \\( W(x_1), W(x_2), \\ldots, W(x_{1996}) \\) are the same and considering the strict monotonicity, we conclude that at least three of the numbers \\( x_1, x_2, \\ldots, x_{1996} \\) must be equal.\n\n\\[\\boxed{\\text{Hence, at least three of the numbers }x_1, x_2, \\ldots, x_{1996} \\text{ are equal.}}\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L1_EXTREMAL"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Let m be the minimum of x_1,...,x_1996, so every x_i >= m.",
+      "Choose the degree-2 polynomial W(x)=(x-m)^2.",
+      "On [m, infinity), W is strictly increasing, so W(x_i)=W(x_j) implies x_i=x_j.",
+      "The hypothesis gives at least three equal W(x_i) values, hence at least three equal x_i values."
+    ],
+    "valid": true
+  }
+]

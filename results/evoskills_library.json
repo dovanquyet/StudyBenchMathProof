@@ -1,0 +1,174 @@
+{
+  "method": "EvoSkills",
+  "skills": [
+    {
+      "id": "modular_congruence_manipulation",
+      "domain": "Number Theory",
+      "trigger": "Problem asks to prove a divisibility statement or an equivalence of the form a \u2261 b (mod m), often after expanding, factoring, or raising to powers.",
+      "theorem_refs": [
+        "NT_L0_MOD"
+      ],
+      "proof_pattern": "1\ufe0f\u20e3 Rewrite the target statement as a congruence a \u2261 b (mod m). 2\ufe0f\u20e3 Use the definition m | (a\u2011b) to replace the statement with a divisibility condition. 3\ufe0f\u20e3 Apply the preservation properties: add, subtract or multiply both sides by the same integer, or replace a or b by any expression congruent to them modulo m. 4\ufe0f\u20e3 Reduce large terms (e.g., powers) by repeatedly applying the congruence (a \u2261 c (mod m) \u21d2 a^k \u2261 c^k (mod m)) until the difference becomes an obvious multiple of m.",
+      "pitfalls": "\u2022 Forgetting to check that the modulus m is positive. \u2022 Applying multiplication or division when the factor is not coprime to m (division is only valid if the factor has a multiplicative inverse modulo m). \u2022 Assuming a \u2261 b (mod m) implies a = b; the statement is only about remainders."
+    },
+    {
+      "id": "order_based_divisibility",
+      "domain": "Number Theory",
+      "trigger": "Problem involves the smallest exponent n with a^n \u2261 1 (mod m), asks for constraints on n, or asks to describe prime divisors of expressions like (a^p\u20111)/(a\u20111).",
+      "theorem_refs": [
+        "NT_L1_ORD",
+        "NT_L1_FLT",
+        "NT_L2_CYC_MOD"
+      ],
+      "proof_pattern": "1\ufe0f\u20e3 Verify gcd(a,m)=1 so the multiplicative order ord_m(a) is defined. 2\ufe0f\u20e3 Let d = ord_m(a); note that d | \u03c6(m) by the order theorem and, if m is prime, d | (p\u20111) by Fermat. 3\ufe0f\u20e3 Translate any condition \u201ca^k \u2261 1 (mod m)\u201d into the divisibility d | k; conversely, to force a^k \u2261 1, ensure k is a multiple of d. 4\ufe0f\u20e3 For prime\u2011factor questions, apply the cyclotomic result: any prime q dividing \u03a6_p(a) = (a^p\u20111)/(a\u20111) must satisfy q \u2261 1 (mod p); combine with order information (ord_q(a)=p) to locate such primes.",
+      "pitfalls": "\u2022 Using the order theorem without first confirming gcd(a,m)=1 (otherwise the order may not exist). \u2022 Forgetting that d divides \u03c6(m) but not necessarily equals \u03c6(m); assuming maximal order leads to over\u2011strong conclusions. \u2022 When applying the cyclotomic lemma, ensure p \u2224 (a\u20111); otherwise the congruence condition on q may fail."
+    },
+    {
+      "id": "apply_am_gm_to_symmetrize",
+      "domain": "Algebra",
+      "trigger": "An inequality involving a sum of positive terms compared to a product (or vice\u2011versa), often of the form \u03a3 x_i \u2265 k\u00b7(\u03a0 x_i)^{1/n} or needing to bound a product by a sum.",
+      "theorem_refs": [
+        "ALG_L0_AMGM"
+      ],
+      "proof_pattern": "1\ufe0f\u20e3 Recognize all variables are positive and rewrite the target expression as an average of n non\u2011negative terms. 2\ufe0f\u20e3 Apply the AM\u2011GM inequality to obtain (x\u2081+\u2026+x_n)/n \u2265 (x\u2081\u00b7\u2026\u00b7x_n)^{1/n}. 3\ufe0f\u20e3 Multiply both sides by n (or raise to a suitable power) to match the original inequality; if the statement is homogeneous, homogenize first by introducing a factor of (\u03a0 x_i)^{k/n}. 4\ufe0f\u20e3 Conclude the desired bound and note that equality holds only when all involved terms are equal, which often gives the equality case of the problem.",
+      "pitfalls": "\u2022 Forgetting the positivity requirement \u2013 AM\u2011GM fails for non\u2011positive numbers. \u2022 Applying AM\u2011GM to an unequal number of terms (e.g., mixing a term with its square) without first homogenizing. \u2022 Ignoring the need to match coefficients after applying AM\u2011GM, which can lead to a weaker inequality. \u2022 Overlooking that equality forces all terms to be equal; this can be used to test whether the bound is sharp."
+    },
+    {
+      "id": "titu_lemma_with_reciprocal_substitution",
+      "domain": "Algebra",
+      "trigger": "An inequality containing fractions of the form a\u00b2/(b+c) (or similar) under a multiplicative constraint such as abc = 1, or when the expression can be rewritten as \u03a3 (a_i)\u00b2 / (b_i).",
+      "theorem_refs": [
+        "ALG_L1_TITU",
+        "ALG_L2_RECIP_SUB"
+      ],
+      "proof_pattern": "1\ufe0f\u20e3 Use the product condition (e.g., abc = 1) to perform a reciprocal or cyclic substitution like a = x/y, b = y/z, c = z/x (or x = 1/a, etc.) so that each denominator becomes a sum of two new variables. 2\ufe0f\u20e3 Rewrite each term into the Engel form \u03a3 (x_i)\u00b2 / (y_i + z_i). 3\ufe0f\u20e3 Apply Titu's Lemma (Cauchy\u2011Schwarz Engel form) to obtain \u03a3 (x_i)\u00b2/(y_i+z_i) \u2265 (\u03a3 x_i)\u00b2 / \u03a3 (y_i+z_i). 4\ufe0f\u20e3 Simplify the right\u2011hand side using the substitution relations; often the denominator collapses to a multiple of \u03a3 x_i, yielding the desired bound. Equality follows when the ratios x_i/(y_i+z_i) are constant, which translates back to the original variables.",
+      "pitfalls": "\u2022 Substitution must keep all variables positive; using a = -x/y would invalidate the lemma. \u2022 Forgetting to adjust the denominator after substitution, leading to extra factors. \u2022 Applying Titu's Lemma when the numerators are not perfect squares; the lemma requires a_i\u00b2 form. \u2022 Ignoring the homogenization step; if the inequality is not homogeneous, the substitution may introduce mismatched degrees."
+    },
+    {
+      "id": "pigeonhole_principle_application",
+      "domain": "Combinatorics",
+      "trigger": "When a problem asks to show that some category (box, colour, residue class, etc.) must contain at least\u202fk\u202f+\u202f1 objects, and the numbers of objects (N) and categories (M) are given or can be bounded.",
+      "theorem_refs": [
+        "COMB_L0_PHP"
+      ],
+      "proof_pattern": "1. Identify the natural partition of the N objects into M disjoint boxes (e.g., by colour, remainder, position). 2. Compute or bound N and M, then check the inequality N > k\u00b7M. 3. Invoke the Pigeonhole Principle: because N exceeds k copies of each box, at least one box must receive k\u202f+\u202f1 objects. 4. Conclude the desired statement, optionally constructing the specific box if required.",
+      "pitfalls": [
+        "Treating N > k\u00b7M as N \u2265 k\u00b7M; the strict inequality is essential for guaranteeing k\u202f+\u202f1 objects.",
+        "Mis\u2011counting the number of boxes (M) \u2013 ensure categories are truly disjoint and exhaustive.",
+        "Overlooking that objects may be indistinguishable; the principle only needs a count, not distinctness.",
+        "Applying the principle when objects can be placed in multiple boxes simultaneously (overlap invalidates the simple PHP)."
+      ]
+    },
+    {
+      "id": "double_counting_handshaking",
+      "domain": "Combinatorics",
+      "trigger": "When a problem involves counting pairs (x,\u202fy) in a relation, edges in a graph, or incidences between two families, and you need a relationship between sums of degrees or an inequality such as \u03a3 C(deg(v),2) \u2265 \u2026",
+      "theorem_refs": [
+        "COMB_L1_DBL_CNT"
+      ],
+      "proof_pattern": "1. Define the bipartite relation R (or graph) and write the quantity to be counted in two ways: (a) as a sum over the first set (\u03a3_{x} deg(x)) and (b) as a sum over the second set (\u03a3_{y} deg(y)). 2. Equate the two expressions to obtain a basic identity. 3. If an inequality is required, apply Cauchy\u2011Schwarz or Jensen to the degree sequence, e.g., \u03a3 C(deg(x),2) \u2265 |Y|\u00b7C(average_deg,2). 4. Simplify to the desired bound or equality and interpret it in the original problem context.",
+      "pitfalls": [
+        "Counting ordered pairs when the problem concerns unordered pairs (or vice\u2011versa), leading to a factor\u20112 error.",
+        "Including loops or multiple edges without adjusting the degree definition.",
+        "Assuming all degrees are equal; the Cauchy\u2011Schwarz step requires careful handling of the average degree.",
+        "Neglecting that the relation must be well\u2011defined (each pair counted exactly once) before applying the handshaking identity."
+      ]
+    },
+    {
+      "id": "smallest_prime_factor_order_argument",
+      "domain": "Number Theory",
+      "trigger": "Problem asks to show that a positive integer n (usually with n\u22652) cannot divide an expression of the form a^n\u2011b, and the standard solution proceeds by examining the smallest prime divisor of n and using multiplicative order modulo that prime.",
+      "theorem_refs": [
+        "NT_L1_FLT",
+        "NT_L1_ORD",
+        "NT_L0_MOD"
+      ],
+      "proof_pattern": "1\ufe0f\u20e3 **Separate the even case** \u2013 if n is even, note that a^n\u2011b has opposite parity to n (e.g., 2^n\u20111 is odd) and conclude n\u2224(a^n\u2011b).\\\n2\ufe0f\u20e3 **Let p be the smallest prime divisor of n** (so p|n and for any prime q|n we have q\u2265p).\\\n3\ufe0f\u20e3 **Work modulo p** \u2013 because p|n we have a^n \u2261 a^{n\\bmod p}\\equiv a^0 \u2261 1 (mod p) when a and p are coprime; thus a^n \u2261 1 (mod p).\\\n4\ufe0f\u20e3 **Define the order** d = ord_p(a). By the Multiplicative Order Theorem, d is the least positive integer with a^d \u2261 1 (mod p) and d|\u03c6(p)=p\u20111.\\\n5\ufe0f\u20e3 **Use the congruence from step 3**: a^n \u2261 1 (mod p) \u21d2 d|n (order divisibility).\\\n6\ufe0f\u20e3 **Combine the two divisibilities**: d|p\u20111 and d|n. Since d\u2264p\u20111<p, the only way d can divide n is if d=1 (otherwise d would be a divisor of n smaller than p, contradicting the minimality of p).\\\n7\ufe0f\u20e3 **Derive the contradiction**: d=1 means a \u2261 1 (mod p), i.e., p divides a\u20111. For the typical statement a=2, this gives p|1, impossible. Hence the assumption that n|a^n\u2011b is false, so n\u2224a^n\u2011b.\\\n8\ufe0f\u20e3 **(Optional) Use gcd argument**: From minimality of p, any prime divisor of p\u20111 cannot divide n/p; therefore gcd(p\u20111, n/p)=1, which also forces d=1 when d|p\u20111 and d|n.",
+      "pitfalls": "\u2022 Forgetting to introduce the smallest prime factor p of n; using ord_n(a) instead of ord_p(a) loses the crucial bound d<p.\\\n\u2022 Assuming that d|n and d|\u03c6(n) with \u03c6(n)<n forces d=1; this is invalid because d may divide both without being 1 (e.g., 3|9 and 3|6).\\\n\u2022 Ignoring the parity argument for the even case, which is needed to handle n even separately.\\\n\u2022 Not using the minimality of p to argue that any divisor of p\u20111 cannot also divide n (otherwise a smaller prime factor would exist).\\\n\u2022 Overlooking the requirement gcd(a,p)=1 before invoking the order theorem; if a and p share a factor, the order is undefined."
+    },
+    {
+      "id": "apply_lte_to_power_differences",
+      "domain": "Number Theory",
+      "trigger": "Problem asks for the p\u2011adic valuation v_p(a^n - b^n) (or a similar expression) where p is a prime that divides a\u2011b, and the statement resembles v_p(a^n - b^n) = v_p(a-b) + v_p(n).",
+      "theorem_refs": [
+        "NT_L1_LTE"
+      ],
+      "proof_pattern": "1\ufe0f\u20e3 **Check the prime and the base numbers** \u2013 Identify an odd prime p (or p = 2 with the special hypothesis). Verify that p | (a - b) and that p \u2224 a, p \u2224 b.  \n2\ufe0f\u20e3 **Confirm the exponent condition** \u2013 Ensure n is a positive integer (no further restriction is needed for the odd\u2011prime case).  \n3\ufe0f\u20e3 **Apply LTE** \u2013 Use the Lifting\u2011the\u2011Exponent Lemma: \n   \\[ v_p(a^n - b^n) = v_p(a - b) + v_p(n). \\]\n   For p = 2, also check that 4 | (a - b) and that a, b are odd before applying the 2\u2011adic version.  \n4\ufe0f\u20e3 **Simplify the right\u2011hand side** \u2013 Compute v_p(a - b) (often this is 1 when a - b = p\u00b7k with p \u2224 k) and add v_p(n).  \n5\ufe0f\u20e3 **Conclude** \u2013 State the desired equality, e.g. \\( v_p((p+1)^n - 1) = v_p(p) + v_p(n) = 1 + v_p(n). \\)",
+      "pitfalls": [
+        "\u274c Forgetting to verify that p does not divide either a or b; if p | a or p | b the LTE formula does not hold.",
+        "\u274c Ignoring the special case p = 2: the lemma requires 4 | (a - b) and a, b odd; otherwise the 2\u2011adic exponent is different.",
+        "\u274c Assuming the formula works when p | (a + b) instead of p | (a - b). The hypothesis must be p | (a - b).",
+        "\u274c Overlooking that v_p(a - b) may be larger than 1; one must compute it correctly before adding v_p(n).",
+        "\u274c Applying LTE when n = 0 (the lemma needs n \u2265 1)."
+      ]
+    },
+    {
+      "id": "check_inequality_direction",
+      "domain": "Algebra",
+      "trigger": "When chaining several inequalities (e.g., AM\u2011GM, Cauchy\u2011Schwarz, or squaring both sides) make sure each transformation preserves the correct direction; especially avoid reversing the inequality when multiplying or squaring by expressions that are not guaranteed to be \u2264\u202f1.",
+      "theorem_refs": [],
+      "proof_pattern": "1\ufe0f\u20e3 Identify the sign of every factor that will be used to multiply, divide, or raise to a power. 2\ufe0f\u20e3 If the factor is positive, note whether it is \u2265\u202f1 or \u2264\u202f1. 3\ufe0f\u20e3 When multiplying both sides of an inequality by a positive factor, the direction stays the same; when the factor is \u2264\u202f1 the inequality may become weaker, but the direction never flips. 4\ufe0f\u20e3 When squaring both sides, first verify both sides are non\u2011negative; squaring preserves the direction for non\u2011negative numbers. 5\ufe0f\u20e3 After each step, write a short justification (e.g., \u201csince x+y+z>0, squaring preserves the inequality\u201d). 6\ufe0f\u20e3 Only after all intermediate steps are verified, combine them into the final chain.\n\n\u26a0\ufe0f Pitfalls:\n\u2022 Assuming a factor is \u2264\u202f1 without checking; this can turn a true inequality into a false reverse one (as in writing 3\u202f\u2265\u202fx+y+z when actually x+y+z\u202f\u2265\u202f3). \n\u2022 Squaring an expression that might be negative; the direction can change or the statement become meaningless. \n\u2022 Implicitly cancelling terms that could be zero, which invalidates the direction preservation. \n\u2022 Forgetting to state the positivity condition that justifies the step, leaving the proof incomplete."
+    },
+    {
+      "id": "prefix_sum_mod_n_pigeonhole",
+      "domain": "Combinatorics",
+      "trigger": "When a problem asks to prove that among any n integers there exists a non\u2011empty subset whose sum is divisible by n (or more generally, that some partial sum has a prescribed modular property).",
+      "theorem_refs": [
+        "COMB_L0_PHP"
+      ],
+      "proof_pattern": "1. **Introduce prefix sums**: For the given integers a\u2081,\u2026,a_n define S\u2080 = 0 and for each k = 1,\u2026,n set S_k = a\u2081 + a\u2082 + \u2026 + a_k.\n2. **Consider residues modulo n**: Compute the residues r_k = S_k mod n for k = 0,1,\u2026,n. There are n\u202f+\u202f1 residues but only n possible values {0,1,\u2026,n\u20111}.\n3. **Apply the Pigeonhole Principle**: By PHP, either (a) some r_k = 0 (which means S_k is itself divisible by n, giving a non\u2011empty subset {a\u2081,\u2026,a_k}); or (b) two distinct indices i < j have the same residue, r_i = r_j. In case (b) the difference S_j \u2013 S_i = a_{i+1}+\u2026+a_j is divisible by n, providing a non\u2011empty subset.\n4. **Conclude**: In either case a non\u2011empty subset of the original integers has sum divisible by n.\n5. **Optional verification**: Emphasise that S\u2080 = 0 must be defined; without it the counting argument yields only n residues for n numbers and the PHP cannot be invoked.",
+      "pitfalls": [
+        "Forgetting to define the initial prefix sum S\u2080 = 0, which reduces the count of residues to n and invalidates the pigeonhole step.",
+        "Assuming the residues are distinct without justification; the whole argument hinges on the possibility of a collision.",
+        "Mis\u2011identifying the subset: the subset is given by the *difference* of two prefix sums, not by the indices themselves.",
+        "Overlooking the case where a residue is 0; this already yields a valid subset and must be handled before looking for collisions.",
+        "Counting residues modulo n incorrectly (e.g., using 1\u2011based indexing for residues) which can lead to an off\u2011by\u2011one error in the PHP application."
+      ]
+    },
+    {
+      "id": "exponential_weight_invariant_grid",
+      "domain": "Combinatorics",
+      "trigger": "When a problem involves moving, splitting, or merging tokens on a lattice/board (e.g., pebble\u2011splitting, chip\u2011firing, sandpile) and you must show that a certain configuration cannot be reached, construct a quantity based on an exponentially decaying weight w(x,y)=c^{-(x+y)} (usually c=2) and use it as an invariant or monotone potential.",
+      "theorem_refs": [
+        "COMB_L2_WEIGHT_INV"
+      ],
+      "proof_pattern": "1. **Define the weight function**: For each cell (x,y) in the first quadrant set w(x,y)=c^{-(x+y)} with a fixed base c>1 (commonly c=2).  \n2. **Define the potential of a state**: I(state)=\\sum_{(x,y)} (number of pebbles at (x,y))\u00b7w(x,y).  \n3. **Show invariance (or monotonicity)**: Verify that the allowed move (remove one pebble at (x,y) and add two at (x+1,y) and (x,y+1)) leaves I unchanged: \n   \\[ w(x,y)=c^{-(x+y)} = c^{-(x+1+y)}+c^{-(x+y+1)} = w(x+1,y)+w(x,y+1) \\] because c^{-(x+y)} = c^{-(x+y)}(c^{-1}+c^{-1}) = c^{-(x+y)}\u00b72\u00b7c^{-1}=c^{-(x+y)} when c=2.  \n   For any other base c, choose c such that c^{-1}+c^{-1}=1 (i.e., c=2). Hence each move conserves I.  \n4. **Compute the initial potential**: With a single pebble at (0,0), I\u2080 = w(0,0)=1.  \n5. **Compute the potential of the target configuration**: If we could clear {(0,0),(1,0),(0,1)} we would need at least one pebble somewhere else (the process never destroys pebbles). The smallest possible extra weight comes from placing a pebble at the nearest cell not in the forbidden set, namely (1,1). Its weight is w(1,1)=c^{-2}=1/4.  \n   Hence any configuration that has zero pebbles on the three forbidden cells must have total weight at most 1 - w(0,0) - w(1,0) - w(0,1) + (possible weight elsewhere). Since w(0,0)+w(1,0)+w(0,1)=1+1/2+1/2=2, the total weight would be \u2264 I\u2080 - 2 + (extra weight). The extra weight is at most 1/4 (if the only remaining pebble is at (1,1)), giving a maximum possible I \u2264 1 - 2 + 1/4 = -3/4, which is impossible because I is non\u2011negative.  \n6. **Derive contradiction**: Because I is invariant and equals 1 initially, any reachable state must have I=1. No state with all three cells empty can have I=1, as shown in step\u202f5. Therefore the desired clearing is impossible.  \n7. **Optional refinement**: Sum the weights over all cells with x+y\u22652 to obtain a bound \\sum_{x+y\u22652} w(x,y)=\\sum_{k=2}^{\\infty} \\binom{k+1}{1} c^{-k}= (c^{-2})(1+2c^{-1}+3c^{-2}+\\dots) = c^{-2}/(1-c^{-1})^{2}. For c=2 this sum equals 1/4/(1/2)^2 = 1. Hence even if infinitely many pebbles appear beyond the forbidden region, the total extra weight cannot exceed 1, reinforcing the contradiction.",
+      "pitfalls": [
+        "Choosing a base c other than 2 without checking that the move preserves the weight; the equality w(x,y)=w(x+1,y)+w(x,y+1) holds only for c=2.",
+        "Forgetting to include *all* pebbles in the potential sum; omitting a pebble leads to an incorrect invariant value.",
+        "Assuming the weight sum converges without justification; one must verify that \\sum_{x,y} w(x,y) is finite (it is for c>1).",
+        "Mis\u2011computing the weight of the target configuration: remember that the three forbidden cells each contribute weight, and any remaining pebbles must be accounted for.",
+        "Treating the invariant as a strict decrease; in this problem the move is weight\u2011preserving, so the argument relies on equality, not monotonicity."
+      ]
+    },
+    {
+      "id": "pebble_splitting_weight_invariant",
+      "domain": "Combinatorics",
+      "trigger": "When a problem involves a pebble\u2011splitting (or chip\u2011firing) move on the integer lattice \u2013 remove one pebble at (x,y) and place two pebbles at (x+1,y) and (x,y+1) \u2013 and you must prove that a certain set of cells can never be emptied, construct an exponentially decaying weight function and use it as an invariant or bounded potential.",
+      "theorem_refs": [
+        "COMB_L2_WEIGHT_INV"
+      ],
+      "proof_pattern": "1. **Choose the weight function**: Set \\(w(x,y)=2^{-(x+y)}\\) for every cell \\((x,y)\\) in the first quadrant (any base \\(c>1\\) works, but \\(c=2\\) makes the move weight\u2011preserving).\\\n2. **Define the potential of a configuration**: \\[I(\\text{state})=\\sum_{(x,y)} \\bigl(\\text{# pebbles at }(x,y)\\bigr)\\cdot w(x,y).\\]  This sum is finite because \\(\\sum_{x,y}2^{-(x+y)}=\\bigl(\\sum_{k\\ge0}2^{-k}\\bigr)^2=4\\).\\\n3. **Show invariance of the move**: For any \\((x,y)\\),\\\n   \\[w(x,y)=2^{-(x+y)}=2^{-(x+1+y)}+2^{-(x+y+1)}=w(x+1,y)+w(x,y+1).\\]\\\n   Hence removing one pebble of weight \\(w(x,y)\\) and adding two pebbles of total weight \\(w(x+1,y)+w(x,y+1)\\) leaves \\(I\\) unchanged.  Therefore \\(I\\) is an invariant of the process.\n4. **Compute the initial potential**: The starting configuration has a single pebble at \\((0,0)\\), so \\(I_0=w(0,0)=1\\).\n5. **Bound the weight of any configuration that clears the forbidden cells**:\\\n   *The three cells to be cleared are \\((0,0),(1,0),(0,1)\\). Their weights are \\(1,\\;1/2,\\;1/2\\) respectively, totalling \\(2\\).*\n   If a configuration has **no** pebble on any of these three cells, the total weight contributed by those cells is \\(0\\).  All remaining pebbles must lie in cells with \\(x+y\\ge2\\).  The total weight that can be placed in the region \\(\\{(x,y):x+y\\ge2\\}\\) is\n   \\[\\sum_{k=2}^{\\infty}\\sum_{x+y=k}2^{-k}=\\sum_{k=2}^{\\infty}(k+1)2^{-k}=1.\\]  (This follows from the generating\u2011function identity \\(\\sum_{k\\ge0}(k+1)z^k=\\frac{1}{(1-z)^2}\\) with \\(z=1/2\\).)\n   Consequently any configuration that empties the three forbidden cells can have total potential at most \\(1\\).\n6. **Derive the contradiction**: The invariant forces \\(I=I_0=1\\) for every reachable configuration.  But step\u202f5 shows that a configuration with the three cells empty can have \\(I\\le 1\\) *and* would need to lose the weight \\(2\\) contributed by those cells.  The only way to compensate is to place pebbles elsewhere, whose total possible weight is at most \\(1\\).  Hence the maximal attainable potential after clearing the three cells is \\(1\\), which is strictly less than the required invariant value \\(1\\) **plus** the missing weight \\(2\\).  In other words, the invariant would have to drop from \\(1\\) to at most \\(1-2+1=0\\), impossible because the invariant never changes.  Therefore the configuration with all three cells empty cannot be reached.\n7. **Conclude**: The set \\{(0,0),(1,0),(0,1)\\} can never be cleared of pebbles.\n\n*(Optional refinement)*: If the problem asks for a stronger bound (e.g., show that any reachable configuration must contain at least one pebble among the three cells), the same invariant argument shows that the total weight contributed by those three cells is always at least \\(1\\), so at least one pebble must remain there.",
+      "pitfalls": [
+        "Choosing a base other than 2 without verifying the identity \\(w(x,y)=w(x+1,y)+w(x,y+1)\\); the equality holds only for \\(c=2\\).",
+        "Omitting pebbles that lie outside the forbidden region when computing the potential; every pebble must be counted.",
+        "Assuming the potential strictly decreases; in this splitting move the potential is *exactly* preserved, so the argument relies on equality, not monotonicity.",
+        "Neglecting to justify the convergence of the infinite weight sum; one must show \\(\\sum_{x,y}2^{-(x+y)}<\\infty\\).",
+        "Miscalculating the total weight of the region \\(x+y\\ge2\\); the correct value is \\(\\sum_{k=2}^{\\infty}(k+1)2^{-k}=1\\).",
+        "Forgetting that the process never destroys pebbles; the invariant argument only works because the number of pebbles can only increase, never decrease."
+      ]
+    }
+  ],
+  "history": [
+    {
+      "round": 1,
+      "train_pass_rate": 0.16666666666666666,
+      "num_skills": 11
+    },
+    {
+      "round": 2,
+      "train_pass_rate": 0.8333333333333334,
+      "num_skills": 12
+    }
+  ]
+}

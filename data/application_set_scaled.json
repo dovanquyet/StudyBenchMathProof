@@ -1,0 +1,476 @@
+[
+  {
+    "id": "NUMINA_417",
+    "source": "NuminaMath-olympiads",
+    "domain": "Number Theory",
+    "statement": "Prove that for any positive integer \\( n \\), the following inequality holds:\n\\[ \\lg n \\geqslant k \\lg 2 \\]\nwhere \\( k \\) is the number of distinct prime factors of \\( n \\).",
+    "reference_proof": "1. Suppose $n$ is an integer greater than 1, and let $p_1, p_2, \\ldots, p_k$ be the distinct prime factors of $n$. We can express $n$ in terms of its prime factors as follows:\n\n\\[\nn = p_1^{l_1} p_2^{l_2} \\cdots p_k^{l_k}, \\quad \\text{where } l_i \\geq 1 \\text{ for } i = 1, 2, \\ldots, k\n\\]\n\n2. Since each $p_i$ is a prime number and hence $p_i \\geq 2$ for all $i=1,2,\\ldots, k$, we have:\n\n\\[\nn = p_1^{l_1} p_2^{l_2} \\cdots p_k^{l_k} \\geq 2^{l_1} \\cdot 2^{l_2} \\cdots 2^{l_k}\n\\]\n\n3. By combining the exponents, the above inequality simplifies to:\n\n\\[\nn \\geq 2^{l_1 + l_2 + \\cdots + l_k}\n\\]\n\n4. Taking the base 2 logarithm on both sides of the inequality:\n\n\\[\n\\log_2 n \\geq \\log_2 \\left(2^{l_1 + l_2 + \\cdots + l_k}\\right)\n\\]\n\n5. Using the property of logarithms $\\log_b(a^c) = c\\cdot \\log_b(a)$, we obtain:\n\n\\[\n\\log_2 n \\geq l_1 + l_2 + \\cdots + l_k\n\\]\n\n6. Since each $l_i \\geq 1$ for $i=1,2,\\ldots, k$, we have:\n\n\\[\nl_1 + l_2 + \\cdots + l_k \\geq k\n\\]\n\n7. Therefore, substituting this lower bound into our inequality, we get:\n\n\\[\n\\log_2 n \\geq k\n\\]\n\n8. Using the change of base formula $\\log_2 n = \\frac{\\log n}{\\log 2}$, we can rewrite this as:\n\n\\[\n\\frac{\\log n}{\\log 2} \\geq k\n\\]\n\n9. Multiplying both sides by $\\log 2$, we obtain:\n\n\\[\n\\log n \\geq k \\log 2\n\\]\n\n### Conclusion:\n\n\\[\n\\boxed{\\log n \\geq k \\log 2}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "NT_L0_MOD"
+    ],
+    "depth": 1,
+    "milestones": [
+      "For n = 1, k = 0 and the inequality holds trivially; assume n > 1.",
+      "Write n = p_1^{l_1} ... p_k^{l_k}, where the p_i are distinct primes with p_i >= 2 and each l_i >= 1.",
+      "Since every p_i >= 2, n >= 2^{l_1 + ... + l_k} >= 2^k.",
+      "Taking logarithms gives log_2 n >= k, equivalently lg n >= k lg 2."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_421",
+    "source": "NuminaMath-olympiads",
+    "domain": "Number Theory",
+    "statement": "Let \\( m, n, k \\) be positive integers with \\( m \\geq n \\) and \\( 1 + 2 + \\ldots + n = mk \\). Prove that the numbers \\( 1, 2, \\ldots, n \\) can be divided into \\( k \\) groups in such a way that the sum of the numbers in each group equals \\( m \\).",
+    "reference_proof": "We are given positive integers \\(m\\), \\(n\\), and \\(k\\) with \\(m \\geq n\\), and the sum of the first \\(n\\) positive integers equals \\(mk\\).\n\nLet's recall that \n\n\\[\n1 + 2 + \\cdots + n = \\frac{n(n+1)}{2}\n\\]\n\nGiven this sum equals \\(mk\\), we have\n\n\\[\n\\frac{n(n+1)}{2} = mk \\quad \\text{(1)}\n\\]\n\nWe need to show that the numbers \\(1, 2, \\ldots, n\\) can be divided into \\(k\\) groups such that each group sums to \\(m\\).\n\nWe'll proceed via induction on \\(n\\).\n\n#### Base Cases:\n- For \\(n = 1\\), it\u2019s trivial, as the only group is \\(\\{1\\}\\), and \\(m = 1\\).\n- For \\(n = 2\\), we have \\(1 + 2 = 3 = 3 \\times 1\\), so \\(m = 3\\), \\(k = 1\\). Trivially, \\(\\{1, 2\\}\\) forms one group of sum \\(3\\).\n\n#### Induction Step:\n\nAssume the statement is true for \\(n' < n\\) and consider the case of \\(n\\).\n\n**1. Case when \\(n\\) is odd:**\n\nIf \\(n\\) is odd, notice:\n\n\\[\nn = 1 + 2 + \\cdots + n \n\\]\n\ncan form pairs such that each pair sums to \\(n + 1\\):\n\n\\[\nn = (n-1) + 1 = (n-2) + 2 = \\cdots = \\frac{n+1}{2} + \\frac{n-1}{2}\n\\]\n\nHence, the result is true for \\(m = n\\) and \\(k = \\frac{n+1}{2}\\).\n\n**2. Case when \\(n\\) is even:**\n\nIf \\(n\\) is even, note that:\n\n\\[\nn = (n-1) + 1 + (n-2) + 2 + \\cdots = \\left(\\frac{n}{2}\\right) + \\left(\\frac{n}{2} + 1\\right) = m\n\\]\n\nThus, \\(k = \\frac{n}{2}\\).\n\n#### General Case for \\(m > n\\) and \\(2n > m > n+1\\):\n\nFor odd \\(m\\), we have sums such as:\n\n\\[\nm = n + (m-n) = (n-1) + (m-n+1) = \\cdots = \\left(\\frac{m+1}{2}\\right) + \\left(\\frac{m-1}{2}\\right)\n\\]\n\nThis uses up the numbers \\(m-n, m-n+1, \\ldots, n\\) to form sums of \\(m\\). By induction, the remaining numbers \\(1, 2, \\ldots, m-n-1\\) can be grouped to form remaining sums of \\(m\\).\n\n#### For even \\(m\\):\n\nSimilarly, we have sums such as:\n\n\\[\nm = n + (m-n) = (n-1) + (m-n+1) = \\cdots = \\left(\\frac{m}{2}\\right) + \\left(\\frac{m}{2}\\right)\n\\]\n\nThis leaves us with integers \\(1, 2, \\ldots, m-n-1\\) that can form sums of \\(\\frac{m}{2}\\). Including \\(\\frac{m}{2}\\), we can form sums of \\(m\\).\n\n#### Finally, consider \\(m \\geq 2n\\):\n\nWe can form \\(k\\) sums such as:\n\n\\[\n2n - 2k + 1 = n + (n - 2k + 1) = (n - 1) + (n - 2k + 2) = \\cdots = (n - k + 1) + (n - k)\n\\]\n\nThe remaining integers \\(1, 2, \\ldots, n - 2k\\) can be proven by induction to form \\(k\\) sums if \\(m - (2n - 2k + 1) \\geq n - 2k\\). Eventually deriving adequate conditional inequalities confirms this is true: \n\n\\[\n(m - 2n)(m - n - 1) \\geq 0 \\text{ is true under given constraints.}\n\\]\n\nHence, we conclude that each number \\(1, 2, \\ldots, n\\) can indeed be divided into \\(k\\) groups where each group sums to \\(m\\).\n\n\\[\n\\boxed{}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L0_INDUCT",
+      "NT_L0_MOD"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Rewrite the hypothesis as n(n+1)/2 = mk and set up induction on n with trivial base cases n=1 and n=2.",
+      "Pair largest and smallest available numbers so that each pair sums to m, thereby consuming a block of the largest numbers.",
+      "Apply the induction hypothesis to the remaining initial segment after verifying its total-sum condition and required size bound.",
+      "Handle parity cases and the m >= 2n regime by analogous pairing, checking the residual inequality (m-2n)(m-n-1) >= 0."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_664",
+    "source": "NuminaMath-olympiads",
+    "domain": "Number Theory",
+    "statement": "Find all integers \\(a\\) such that the equation\n$$\nx^{2} + axy + y^{2} = 1\n$$\nhas infinitely many integer solutions \\((x, y)\\). Prove your conclusion.",
+    "reference_proof": "To solve for all integers \\(a\\) such that the equation\n\\[ x^2 + axy + y^2 = 1 \\]\nhas infinitely many integer solutions \\((x, y)\\), we proceed as follows:\n\n1. **Case \\( a = 0 \\):**\n   \\[\n   x^2 + y^2 = 1\n   \\]\n   The integer solutions to this equation can be obtained by checking the possible values:\n   \\[\n   (x, y) = (\\pm 1, 0) \\quad \\text{or} \\quad (x, y) = (0, \\pm 1)\n   \\]\n   Thus, there are exactly 4 solutions:\n   \\[\n   (1, 0), (-1, 0), (0, 1), (0, -1)\n   \\]\n   Since there are only finite solutions, \\(a = 0\\) does not result in infinitely many solutions.\n\n2. **Necessary Condition for \\( a \\neq 0 \\):**\n   Assume \\((x, y)\\) is a solution to the original equation. Then \\((x, -y)\\) must be a solution to:\n   \\[\n   x^2 - axy + y^2 = 1\n   \\]\n   This symmetry implies that without loss of generality, we can consider only \\( a < 0 \\), as \\(a > 0\\) and replacing \\( a \\) by \\(-a\\) covers the same cases.\n\n3. **Case \\( a = -1 \\):**\n   The equation becomes:\n   \\[\n   x^2 - xy + y^2 = 1\n   \\]\n   Multiply both sides by 4 to facilitate completing the square:\n   \\[\n   4x^2 - 4xy + 4y^2 = 4\n   \\]\n   Rearrange terms and complete the square:\n   \\[\n   (2x - y)^2 + 3y^2 = 4\n   \\]\n   We look for integer solutions to this equation. Substituting possible values of \\( y \\):\n   \\[\n   \\begin{align*}\n   \\text{For } y = 0: & \\quad (2x)^2 + 0 = 4 \\Rightarrow x = \\pm 1, \\\\\n   \\text{For } y = 1: & \\quad (2x - 1)^2 + 3 = 4 \\Rightarrow (2x - 1)^2 = 1 \\Rightarrow 2x - 1 = \\pm 1 \\Rightarrow x = 1, 0, \\\\\n   \\text{For } y = -1: & \\quad (2x + 1)^2 + 3 = 4 \\Rightarrow (2x + 1)^2 = 1 \\Rightarrow 2x + 1 = \\pm 1 \\Rightarrow x = 0, -1.\n   \\end{align*}\n   \\]\n   Thus, this results in the finite set of solutions\n   \\[\n   (1, 0), (-1, 0), (1, 1), (0, 1), (0, -1), (-1, -1)\n   \\]\n   proving that there are only finite solutions for \\(a = -1\\).\n\n4. **Case \\( a < -1 \\):**\n   Consider the specific nature of solutions for \\(a < -1\\). Consider \\((x, y)\\) as a positive integer solution. This implies:\n   \\[\n   x^2 + axy + y^2 = 1 \\quad \\Rightarrow \\quad \\text{integer solutions for } a < -1.\n   \\]\n   By assuming \\(x > y > 0\\), it can be further shown that:\n   \\[\n   (-ax + y, x) \\quad \\text{is also an integer solution}.\n   \\]\n   This recurrence suggests an infinite sequence of positive integer solutions due to the perpetuation of integer solutions in this particular form.\n\n5. **General Conclusion:**\n   By summarizing all possible cases for \\(a\\):\n   - When \\(|a| > 1\\), the equation has infinitely many integer solutions.\n   - When \\(|a| \\leq 1\\), the equation has only finitely many integer solutions.\n\nTherefore, the main conclusion is:\n\\[\n\\boxed{|a| > 1}\n\\]\nTo satisfy the condition that the given equation has infinitely many integer solutions.",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "NT_L2_VIETA",
+      "NT_L1_PELL"
+    ],
+    "depth": 2,
+    "milestones": [
+      "For a=0, x^2+y^2=1 has only the four integer solutions (\u00b11,0),(0,\u00b11), so finitely many.",
+      "Replacing y by -y changes a to -a, so the sign of a is symmetric and it suffices to treat one sign.",
+      "For a=-1 (and by symmetry a=1), completing the square gives (2x-y)^2+3y^2=4, which has only finitely many integer solutions.",
+      "For a<-1 (and by symmetry a>1), a Vieta-type recurrence on the quadratic form, as invoked in the reference, preserves integer solutions and produces infinitely many positive integer solutions, yielding |a|>1."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_701",
+    "source": "NuminaMath-olympiads",
+    "domain": "Number Theory",
+    "statement": "Let \\( p \\) be a given prime, and \\( a_{1}, \\cdots, a_{k} \\) be \\( k \\) integers (\\( k \\geq 3 \\)) that are not divisible by \\( p \\) and are pairwise distinct modulo \\( p \\). Define\n\\[\nS = \\{n \\mid 1 \\leq n \\leq p-1, \\left(n a_{1}\\right)_{p} < \\cdots < \\left(n a_{k}\\right)_{p} \\},\n\\]\nwhere \\((b)_{p}\\) denotes the remainder of \\( b \\) divided by \\( p \\). Prove that \\( |S| < \\frac{2p}{k+1} \\).",
+    "reference_proof": "1. **Defining Variables:**\n\n   Let \\( p \\) be a given prime number, and let \\( a_1, a_2, \\dots, a_k \\) be \\( k \\) integers such that \\( k \\geq 3 \\). Also, none of these integers are divisible by \\( p \\), and they all have different residues modulo \\( p \\).\n\n2. **Set Definition:**\n\n   Consider the set \n   \\[ S = \\left\\{ n \\mid 1 \\leq n \\leq p-1, \\left( n a_1 \\right)_p < \\left( n a_2 \\right)_p < \\cdots < \\left( n a_k \\right)_p \\right\\}, \\]\n   where \\( (b)_p \\) denotes the residue of the integer \\( b \\) modulo \\( p \\).\n\n3. **Transformation and New Set \\( S' \\):**\n\n   Define:\n   \\[ b_0 = p - a_k, \\quad b_i = a_i - a_{i-1} \\text{ for } i = 1, 2, \\ldots, k, \\]\n   with \\( a_0 = 0 \\).\n\n   Next, define the set:\n   \\[ S' = \\left\\{ n \\mid 1 \\leq n \\leq p-1, \\left( b_0 n \\right)_p + \\left( b_1 n \\right)_p + \\cdots + \\left( b_k n \\right)_p = p \\right\\}. \\]\n   \n   We need to show that \\( |S| = |S'| \\).\n\n4. **Equivalence Proof for Sets \\( S \\) and \\( S' \\):**\n\n    If \\( n \\in S \\), then:\n    \\[ 0 < \\left( a_{i-1} n \\right)_p < \\left( a_i n \\right)_p < p \\quad \\text{for} \\quad i = 2, \\cdots, k. \\]\n    \n    Hence,\n    \\[ 0 < \\left( a_i n \\right)_p - \\left( a_{i-1} n \\right)_p < p. \\]\n    Also,\n    \\[ \\left( a_i n \\right)_p - \\left( a_{i-1} n \\right)_p \\equiv \\left( b_i n \\right)_p \\pmod{p}, \\]\n    which implies\n    \\[ \\left( a_i n \\right)_p - \\left( a_{i-1} n \\right)_p = \\left( b_i n \\right)_p \\text{ for } i = 2, \\cdots, k. \\]\n\n    Summing these congruences, we get:\n    \\[ \\left( a_k n \\right)_p = \\left( b_1 n \\right)_p + \\left( b_2 n \\right)_p + \\cdots + \\left( b_k n \\right)_p. \\]\n\n    Since\n    \\[ \\left( b_0 n \\right)_p + \\left( a_k n \\right)_p = p, \\]\n    adding \\( \\left(b_0 n\\right)_p \\) to both sides:\n    \\[ \\left(b_0 n\\right)_p + \\left(b_1 n\\right)_p + \\left(b_2 n\\right)_p + \\cdots + \\left(b_k n\\right)_p = p. \\]\n\n    Thus,\n    \\[ n \\in S' \\Rightarrow n \\in S. \\]\n\n    Conversely, if \\( n \\in S' \\), then:\n    \\[ \\left( b_0 n \\right)_p + \\left( b_1 n \\right)_p + \\ldots + \\left( b_k n \\right)_p = p. \\]\n\n    We have:\n    \\[ (a_i n)_p \\equiv (b_1 n)_p + (b_2 n)_p + \\cdots + (b_i n)_p \\pmod{p}. \\]\n    \n    Given:\n    \\[ 0 < (a_i n)_p < p \\text{ and } 0 < (b_1 n)_p + (b_2 n)_p + \\cdots + (b_i n)_p < p, \\]\n    it follows that:\n    \\[ (a_i n)_p = (b_1 n)_p + (b_2 n)_p + \\cdots + (b_i n)_p \\text{ for } i = 1, 2, \\ldots, k. \\]\n\n    Therefore:\n    \\[ (a_i n)_p = (a_{i-1} n)_p + (b_i n)_p > (a_{i-1} n)_p \\text{ for } i = 2, \\ldots, k, \\]\n    implying:\n    \\[ n \\in S. \\]\n\n    Accordingly, we conclude that:\n    \\[ |S| = |S'|. \\]\n\n5. **Bounding \\( |S'| \\):**\n   \n   Now, observe that for \\( n = 1, 2, \\ldots, p - 1 \\), the residues \\( (b_i n)_p \\) are all distinct (since multiplication by a non-zero integer \\( b_i \\) which is not divisible by \\( p \\) permutes residues modulo \\( p \\)). Hence, for \\( i = 0, 1, \\ldots, k \\):\n   \\[ \\sum_{n \\in S'} (b_i n)_p \\geq 1 + 2 + \\cdots + |S'| = \\frac{|S'|(|S'|+1)}{2}. \\]\n\n6. **Summing Over All \\( b_i \\):**\n\n   Summing the above inequality over all \\( b_i \\) from \\( i = 0 \\) to \\( i = k \\), and using the definition of \\( S' \\):\n\n   \\[\n   p |S| = p \\left| S' \\right| = \\sum_{n \\in S'} \\left( (b_0 n)_p + (b_1 n)_p + \\cdots + (b_k n)_p \\right) \\geq (k+1) \\frac{|S'|(|S'| + 1)}{2}.\n   \\]\n   \n7. **Final Inequality:**\n\n   Solving this inequality for \\( |S| \\) gives:\n   \n   \\[\n   p |S| \\geq (k+1) \\frac{|S|(|S|+1)}{2},\n   \\]\n   \n   which simplifies to:\n   \n   \\[\n   2p \\geq (k+1)|S|,\n   \\]\n   \n   leading to:\n   \n   \\[\n   |S| < \\frac{2p}{k+1}.\n   \\]\n   \nTherefore, the final answer is:\n\\[\n\\boxed{\\left| S \\right| < \\frac{2p}{k+1}}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "NT_L0_MOD",
+      "COMB_L1_DBL_CNT"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Define b0 = p - ak and bi = ai - a(i-1) for 1 \u2264 i \u2264 k; prove n \u2208 S iff the sum of the residues (bi n)_p for i = 0,...,k equals p, hence |S| = |S'|.",
+      "Show each bi is nonzero modulo p, so for fixed i the residues (bi n)_p with n \u2208 S' are distinct positive integers; if m = |S'|, their sum is at least 1 + 2 + ... + m = m(m+1)/2.",
+      "Sum this lower bound over i = 0,...,k and use the defining condition of S' to obtain (k+1)m(m+1)/2 \u2264 pm.",
+      "For m > 0 cancel m to get m + 1 \u2264 2p/(k+1), hence m < 2p/(k+1); the case m = 0 is immediate."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_744",
+    "source": "NuminaMath-olympiads",
+    "domain": "Number Theory",
+    "statement": "Show that for any integers \\( a \\), \\( b \\), \\( c \\), not all zero, and such that \\( |a|, |b|, |c| < 10^6 \\), we have \\( |a + b \\sqrt{2} + c \\sqrt{3}| > 10^{-21} \\). However, show that we can find such \\( a \\), \\( b \\), \\( c \\) with \\( |a + b \\sqrt{2} + c \\sqrt{3}| < 10^{-11} \\).",
+    "reference_proof": "To show that for any integers \\( a, b, c \\), not all zero, and such that \\( |a|, |b|, |c| < 10^6 \\), we have \\( |a + b\\sqrt{2} + c\\sqrt{3}| > 10^{-21} \\), and to also find such \\( a, b, c \\) such that \\( |a + b\\sqrt{2} + c\\sqrt{3}| < 10^{-11} \\):\n\n1. **Establish the Main Identity:**\n\n   Consider the expression \\( a + b\\sqrt{2} + c\\sqrt{3} \\). The problem can be approached by examining its product with its conjugates:\n   \\[\n   (a + b\\sqrt{2} + c\\sqrt{3})(a + b\\sqrt{2} - c\\sqrt{3})(a - b\\sqrt{2} + c\\sqrt{3})(a - b\\sqrt{2} - c\\sqrt{3}) \n   \\]\n\n2. **Expand the Expression:**\n\n   Let's expand this product. Notice that:\n   \\[\n   (A + B)(A - B) = A^2 - B^2\n   \\]\n   Applying this to our product, we get:\n   \\[\n   \\left((a + b\\sqrt{2}) + c\\sqrt{3}\\right)\\left((a + b\\sqrt{2}) - c\\sqrt{3}\\right) = (a + b\\sqrt{2})^2 - (c\\sqrt{3})^2\n   \\]\n   Similarly,\n   \\[\n   \\left((a - b\\sqrt{2}) + c\\sqrt{3}\\right)\\left((a - b\\sqrt{2}) - c\\sqrt{3}\\right) = (a - b\\sqrt{2})^2 - (c\\sqrt{3})^2\n   \\]\n   Therefore, the original expression becomes:\n   \\[\n   \\left[(a + b\\sqrt{2})^2 - (c\\sqrt{3})^2\\right]\\left[(a - b\\sqrt{2})^2 - (c\\sqrt{3})^2\\right]\n   \\]\n\n3. **Combine and Simplify:**\n\n   Let's expand each term:\n   \\[\n   (a + b\\sqrt{2})^2 = a^2 + 2ab\\sqrt{2} + 2b^2\n   \\]\n   and\n   \\[\n   (a - b\\sqrt{2})^2 = a^2 - 2ab\\sqrt{2} + 2b^2\n   \\]\n   Similarly, for the \\( c\\sqrt{3} \\) term:\n   \\[\n   (c\\sqrt{3})^2 = 3c^2\n   \\]\n   Therefore:\n   \\[\n   [(a^2 + 2\\sqrt{2}ab + 2b^2) - 3c^2][(a^2 - 2ab\\sqrt{2} + 2b^2) - 3c^2]\n   \\]\n   Simplifying further, we get:\n   \\[\n   (a^2 + 2b^2 - 3c^2)^2 - (2ab\\sqrt{2})^2 = a^4 + 4b^4 + 9c^4 - 4a^2b^2 - 6a^2c^2 - 12b^2c^2\n   \\]\n\n4. **Identify the Key Non-zero Integer:**\n\n   The left-hand side expression \\( a^4 + 4b^4 + 9c^4 - 4a^2b^2 - 6a^2c^2 - 12b^2c^2 \\) is always an integer. Suppose it equals zero, then a similar argument used to show the irrationality of \\(\\sqrt{2}\\) would lead to a contradiction unless \\( a = 0 \\), \\( b = 0 \\), or \\( c = 0 \\), which violates the condition that not all are zero. Thus, the expression must be non-zero.\n\n5. **Bound the Product:**\n\n   Each factor \\( (a \\pm b\\sqrt{2} \\pm c\\sqrt{3}) \\) is bounded by:\n   \\[\n   |a|, |b|, |c| < 10^6\n   \\]\n   So, each factor is at most \\( 10^6 + 10^6\\sqrt{2} + 10^6\\sqrt{3} < 10^7 \\).\n\n6. **Lower Bound for \\( |a + b\\sqrt{2} + c\\sqrt{3}| \\):**\n\n   Thus:\n   \\[\n   |(a + b\\sqrt{2} + c\\sqrt{3})| \\geq \\frac{1}{|(a + b\\sqrt{2} - c\\sqrt{3})(a - b\\sqrt{2} + c\\sqrt{3})(a - b\\sqrt{2} - c\\sqrt{3})|} \n   \\]\n   Each of the three terms is at most \\( 10^7 \\), so:\n   \\[\n   |a + b\\sqrt{2} + c\\sqrt{3}| > \\frac{1}{10^7 \\times 10^7 \\times 10^7} = 10^{-21}\n   \\]\n   So we have:\n   \\[\n   |a + b\\sqrt{2} + c\\sqrt{3}| > 10^{-21}\n   \\]\n\n7. **Upper Bound Using the Pigeonhole Principle:**\n\n   Now consider the interval \\( [0, 5 \\times 10^6] \\). There are \\( 10^{18} \\) distinct numbers \\( a + b\\sqrt{2} + c\\sqrt{3} \\) with \\( 0 \\leq a, b, c < 10^6 \\). Divide this interval into \\( 6 \\times 10^{17} \\) equal parts. Then, by the pigeonhole principle, at least two numbers must lie in the same part. Subtracting them:\n   \\[\n   |a_1 + b_1\\sqrt{2} + c_1\\sqrt{3} - (a_2 + b_2\\sqrt{2} + c_2\\sqrt{3})| < \\frac{5 \\times 10^6}{6 \\times 10^{17}} = \\frac{5}{6} \\times 10^{-11}\n   \\]\n\n8. **Conclusion:**\n\n   There exist integers \\( a, b, c \\) such that:\n   \\[\n   |a + b\\sqrt{2} + c\\sqrt{3}| < \\frac{5}{6} \\times 10^{-11}\n   \\]\n\nThus, we have shown both parts of the problem:\n\n1. \\( |a + b\\sqrt{2} + c\\sqrt{3}| > 10^{-21} \\)\n2. \\( |a + b\\sqrt{2} + c\\sqrt{3}| < 10^{-11} \\)\n\n\\[ \\boxed{} \\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L0_PHP",
+      "NT_L0_MOD"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Form the product of the four conjugates and simplify it to the integer N = (a^2 + 2b^2 - 3c^2)^2 - 8a^2b^2 = a^4 + 4b^4 + 9c^4 - 4a^2b^2 - 6a^2c^2 - 12b^2c^2.",
+      "Show N is nonzero when a, b, c are not all zero, using linear independence of 1, \u221a2, \u221a3 over Q, so |N| \u2265 1.",
+      "Bound each of the other three conjugate factors by less than 10^7, giving |a + b\u221a2 + c\u221a3| > 1/(10^7)^3 = 10^-21.",
+      "Apply the pigeonhole principle to the 10^18 values a + b\u221a2 + c\u221a3 with 0 \u2264 a,b,c < 10^6 in an interval of length less than 5\u00d710^6 divided into 6\u00d710^17 bins; two values in one bin differ by less than 10^-11 and yield nonzero integer coefficients with |a|,|b|,|c| < 10^6."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_745",
+    "source": "NuminaMath-aops_forum",
+    "domain": "Number Theory",
+    "statement": "**Q.** Show that for any given positive integers  $k, l$ , there exists infinitely many positive integers  $m$ , such that $i) m \\geqslant k$  $ii) \\text{gcd}\\left(\\binom{m}{k}, l\\right)=1$ *Suggested by pigeon_in_a_hole*",
+    "reference_proof": "1. **Define the sequence \\( m_n \\):**\n   Consider the arithmetic sequence \\( m_n = k + nl^a \\) where \\( n \\in \\mathbb{N} \\) and \\( a \\) is sufficiently large such that \\( l^a > k \\). This ensures that \\( m_n > k \\) for all \\( n \\in \\mathbb{N} \\).\n\n2. **Expression for the binomial coefficient:**\n   The binomial coefficient \\( \\binom{m_n}{k} \\) can be written as:\n   \\[\n   \\binom{m_n}{k} = \\frac{(k + nl^a)(k - 1 + nl^a) \\cdots (2 + nl^a)(1 + nl^a)}{k!}\n   \\]\n\n3. **Prime factor consideration:**\n   Let \\( p \\) be any prime divisor of \\( l \\). We need to show that \\( \\text{gcd}\\left(\\binom{m_n}{k}, l\\right) = 1 \\). \n\n4. **Modulo \\( p \\) analysis:**\n   For \\( 1 \\leq j \\leq k \\), consider \\( j + nl^a \\mod p \\). Since \\( l^a \\) is a multiple of \\( p \\) (because \\( l \\) is composed of primes including \\( p \\)), we have:\n   \\[\n   j + nl^a \\equiv j \\pmod{p}\n   \\]\n   This implies \\( j + nl^a \\not\\equiv 0 \\pmod{p} \\) because \\( 1 \\leq j \\leq k \\) and \\( k < l^a \\).\n\n5. **Valuation of \\( p \\) in the binomial coefficient:**\n   The \\( p \\)-adic valuation \\( v_p \\) of \\( j + nl^a \\) is the same as \\( v_p(j) \\) because \\( j + nl^a \\equiv j \\pmod{p} \\). Therefore:\n   \\[\n   v_p(j + nl^a) = v_p(j)\n   \\]\n   Summing over all \\( j \\) from 1 to \\( k \\):\n   \\[\n   v_p\\left(\\binom{m_n}{k}\\right) = \\sum_{j=1}^k v_p(j + nl^a) - \\sum_{j=1}^k v_p(j) = 0\n   \\]\n   This shows that \\( \\binom{m_n}{k} \\) has no factors of \\( p \\).\n\n6. **Conclusion for gcd:**\n   Since \\( p \\) was an arbitrary prime divisor of \\( l \\), and \\( \\binom{m_n}{k} \\) has no factors of \\( p \\) for any such \\( p \\), it follows that:\n   \\[\n   \\text{gcd}\\left(\\binom{m_n}{k}, l\\right) = 1\n   \\]\n\n7. **Infinitely many \\( m \\):**\n   The sequence \\( m_n = k + nl^a \\) provides infinitely many \\( m \\) such that \\( m \\geq k \\) and \\( \\text{gcd}\\left(\\binom{m}{k}, l\\right) = 1 \\).\n\n\\(\\blacksquare\\)",
+    "tier_hint": "mixed",
+    "dependency_ids": [
+      "NT_L0_MOD",
+      "NT_L1_LEGENDRE",
+      "NT_L2_KUMMER"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Choose a sufficiently large exponent a and define m_n = k + n l^a, giving infinitely many m_n >= k.",
+      "Express C(m_n,k) as the product over j=1..k of (j + n l^a) divided by k!.",
+      "For each prime p dividing l, compare v_p(j + n l^a) with v_p(j) using the high divisibility of l^a and the congruence j + n l^a \u2261 j mod p.",
+      "Sum the p-adic valuations over j to cancel the denominator, obtaining v_p(C(m_n,k)) = 0 for every p|l, hence gcd(C(m_n,k), l) = 1."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_792",
+    "source": "NuminaMath-olympiads",
+    "domain": "Number Theory",
+    "statement": "Determine all pairs of integers \\((x, y)\\) satisfying \\(x^{2} = y^{2}\\left(x + y^{4} + 2y^{2}\\right)\\).",
+    "reference_proof": "1. **Formulating the Polynomial**:\n   We begin by arranging the equation \\(x^2 = y^2(x + y^4 + 2y^2)\\) in the form of a polynomial:\n   \\[\n   x^2 - y^2 x - (y^6 + 2 y^4) = 0\n   \\]\n\n2. **Requirement for Integer Solutions**:\n   For \\(x\\) to be an integer, the discriminant \\(\\Delta\\) of the quadratic equation must be a perfect square.\n\n3. **Calculating the Discriminant**:\n   The general form of a quadratic equation \\(ax^2 + bx + c\\) has a discriminant given by \\(\\Delta = b^2 - 4ac\\). For the given polynomial:\n   \\[\n   a = 1, \\quad b = -y^2, \\quad c = -(y^6 + 2y^4)\n   \\]\n   Therefore, the discriminant \\(\\Delta\\) is:\n   \\[\n   \\Delta = (-y^2)^2 - 4 \\cdot 1 \\cdot -(y^6 + 2y^4) = y^4 + 4(y^6 + 2 y^4) = y^4 + 4y^6 + 8y^4 = 4y^6 + 9y^4\n   \\]\n\n4. **Condition for Discriminant to be a Perfect Square**:\n   The discriminant \\(\\Delta = 4y^6 + 9y^4\\) must be a perfect square. Let:\n   \\[\n   \\Delta = z^2\n   \\]\n   This simplifies to:\n   \\[\n   z^2 = 4y^6 + 9y^4\n   \\]\n\n5. **Transforming the Condition**:\n   Consider the equation \\(4y^2 + 9 = k^2\\):\n   \\[\n   k^2 - 4y^2 = 9\n   \\]\n   This can be factored using the difference of squares:\n   \\[\n   (k - 2y)(k + 2y) = 9\n   \\]\n\n6. **Solving Factored Form**:\n   We now have the factor pairs of 9 to consider, and because \\(y \\geq 0\\), we consider non-negative solutions. The pairs \\((k - 2y, k + 2y)\\) that satisfy the equation are:\n   \n   - \\((1, 9)\\) leading to \\(k - 2y = 1\\) and \\(k + 2y = 9\\)\n   - \\((3, -3)\\) can be ignored as it doesn't satisfy the requirement for non-negative solutions.\n\n   Solving \\((k - 2y = 1, k + 2y = 9)\\):\n   \\[\n   k - 2y = 1\n   \\]\n   \\[\n   k + 2y = 9\n   \\]\n   Adding these equations:\n   \\[\n   2k = 10 \\implies k = 5\n   \\]\n   Subtracting these equations:\n   \\[\n   4y = 8 \\implies y = 2\n   \\]\n\n7. **Calculating \\(x\\) for \\(y = 2\\)**:\n   Substitute \\(y = 2\\) back into the original polynomial equation for \\(x\\):\n   \\[\n   x^2 - (2^2)x - (2^6 + 2 \\cdot 2^4) = 0\n   \\]\n   Simplify:\n   \\[\n   x^2 - 4x - (64 + 32) = 0\n   \\]\n   \\[\n   x^2 - 4x - 96 = 0\n   \\]\n\n   Using the quadratic formula \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\) with \\(a = 1, b = -4, \\Delta = 400\\):\n   \\[\n   \\Delta = (-4)^2 + 4 \\cdot 96 = 16 + 384 = 400\n   \\]\n   \\[\n   x = \\frac{-(-4) \\pm \\sqrt{400}}{2 \\cdot 1} = \\frac{4 \\pm 20}{2}\n   \\]\n   Giving us:\n   \\[\n   x = \\frac{24}{2} = 12 \\quad \\text{or} \\quad x = \\frac{-16}{2} = -8\n   \\]\n\n8. **Checking the \\(y = 0\\) case**:\n   If \\(y = 0\\), the equation simplifies to \\(x^2 = 0 \\Rightarrow x = 0\\).\n\n### Conclusion:\nThe integer solutions to \\(x^2 = y^2(x + y^4 + 2y^2)\\) are\n\\[\n\\boxed{(0, 0), (12, 2), (-8, 2)}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "NT_L0_MOD",
+      "ALG_L1_POLY_ROOTS"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Rewrite the equation as a quadratic in x and require its discriminant \u0394 = 4y^6 + 9y^4 to be a perfect square.",
+      "For y \u2260 0, divide the square condition by y^4 to obtain k^2 = 4y^2 + 9, hence (k - 2y)(k + 2y) = 9.",
+      "Solve the factor pairs of 9 to obtain |y| = 2 (the reference records y = 2 after assuming y \u2265 0), and handle y = 0 separately to get (0, 0).",
+      "Substitute y^2 = 4 into the quadratic to get x^2 - 4x - 96 = 0, yielding x = 12 or x = -8; sign symmetry gives y = \u00b12."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_974",
+    "source": "NuminaMath-olympiads",
+    "domain": "Number Theory",
+    "statement": "Show that a number is divisible by 3 if and only if the sum of its digits in its base 10 decomposition is divisible by 3. Then, show the same result for 9.",
+    "reference_proof": "1. Firstly, we can express any non-negative integer \\( n \\) in terms of its decimal (base-10) digits. Let these digits be \\( a_0, a_1, \\ldots, a_k \\). Specifically, we write:\n\\[ n = a_0 \\cdot 10^0 + a_1 \\cdot 10^1 + a_2 \\cdot 10^2 + \\ldots + a_k \\cdot 10^k \\]\n\n2. Observe that the value of each power of 10 modulo 3 and 9 simplifies as follows:\n\\[ 10^0 \\equiv 1 \\pmod{3 \\text{ or } 9} \\]\n\\[ 10^1 \\equiv 1 \\pmod{3 \\text{ or } 9} \\]\n\\[ 10^2 \\equiv 1 \\pmod{3 \\text{ or } 9} \\]\n\\[ \\vdots \\]\n\\[ 10^k \\equiv 1 \\pmod{3 \\text{ or } 9} \\]\n\n3. Using these congruences, we will calculate \\( n \\) modulo 3 and 9:\n\\[ n = a_0 \\cdot 10^0 + a_1 \\cdot 10^1 + a_2 \\cdot 10^2 + \\ldots + a_k \\cdot 10^k \\]\n\\[ \\equiv a_0 \\cdot 1 + a_1 \\cdot 1 + a_2 \\cdot 1 + \\ldots + a_k \\cdot 1 \\pmod{3 \\text{ or } 9} \\]\n\\[ = a_0 + a_1 + a_2 + \\ldots + a_k \\pmod{3 \\text{ or } 9} \\]\n\nSo we have:\n\\[ n \\equiv a_0 + a_1 + a_2 + \\ldots + a_k \\pmod{3 \\text{ or } 9} \\]\n\n4. From the above relation, we can state that:\n\\[ n \\equiv \\sum_{i=0}^{k} a_i \\pmod{3} \\]\nHence, \\( n \\) is divisible by 3 if and only if \\( \\sum_{i=0}^{k} a_i \\) is divisible by 3.\n\n5. Similarly, we state that:\n\\[ n \\equiv \\sum_{i=0}^{k} a_i \\pmod{9} \\]\nHence, \\( n \\) is divisible by 9 if and only if \\( \\sum_{i=0}^{k} a_i \\) is divisible by 9.\n\n### Conclusion:\nBoth results have been shown:\n- A number is divisible by 3 if and only if the sum of its decimal digits is divisible by 3.\n- A number is divisible by 9 if and only if the sum of its decimal digits is divisible by 9.\n\n\\(\\blacksquare\\)",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "NT_L0_MOD"
+    ],
+    "depth": 1,
+    "milestones": [
+      "Express the integer in base 10 as n = sum_{i=0}^k a_i 10^i, where a_i are decimal digits.",
+      "Observe that 10 \u2261 1 (mod 3) and 10 \u2261 1 (mod 9), so 10^i \u2261 1 modulo both 3 and 9 for every i \u2265 0.",
+      "Substitute these congruences to obtain n \u2261 sum_{i=0}^k a_i (mod 3) and n \u2261 sum_{i=0}^k a_i (mod 9).",
+      "Conclude that n is divisible by 3 or 9 exactly when its digit sum is congruent to 0 modulo 3 or 9, respectively."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_346",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Prove that for \\( n \\geqslant 1 \\) and \\( m \\geqslant 0 \\) the following equality holds:\n\\[ \nF_{n+m} = F_{n-1} F_{m} + F_{n} F_{m+1} \n\\]\n\nTry to prove it in two ways: using the method of mathematical induction and using the Fibonacci number interpretation from problem 3.109. Also, prove that Cassini's identity (see problem 3.112) is a special case of this equality.",
+    "reference_proof": "First, we need to prove the identity using the method of mathematical induction.\n\n**Base Case:**\nFor \\( n = 1 \\) and \\( m \\geq 0 \\), we need to verify that:\n\n\\[ F_{1+m} = F_{0}F_{m} + F_{1}F_{m+1} \\]\n\nLet us check the base cases for some values of \\( m \\):\n\n1. For \\( m = 0 \\):\n\n\\[ F_{1+0} = F_1 = 1 \\]\n\\[ F_{0}F_{0} + F_{1}F_{1} = 0 \\cdot 0 + 1 \\cdot 1 = 1 \\]\n\n2. For \\( m = 1 \\):\n\n\\[ F_{1+1} = F_2 = 1 \\]\n\\[ F_{0}F_{1} + F_{1}F_{2} = 0 \\cdot 1 + 1 \\cdot 1 = 1 \\]\n\nBoth base cases hold true. Hence, the base case is valid.\n\n**Inductive Step:**\n\nAssuming the identity holds for \\( n = k \\). That is:\n\n\\[ F_{k+m} = F_{k-1}F_{m} + F_{k}F_{m+1} \\]\n\nWe need to show that it also holds for \\( n = k + 1 \\). Therefore, we need to prove:\n\n\\[ F_{(k+1)+m} = F_{k+m} + F_{(k+1)-1}F_{m} + F_{k+1}F_{m+1} \\]\n\nUsing the recurrence relation \\( F_{n+1} = F_n + F_{n-1} \\), we can manipulate the right-hand side:\n\n\\[ F_{(k+1)+m} = F_{(k+m)+1} = F_{(k+m)} + F_{(k+m)-1} \\]\n\nBy the inductive hypothesis:\n\n\\[ F_{(k+m)-1} = F_{k-1}F_{m-1} + F_{k}F_{m} \\]\n\\[ F_{k+m} = F_{k-1}F_{m} + F_{k}F_{m+1} \\]\n\nTherefore:\n\n\\[ F_{(k+m)+1} = (F_{k-1}F_{m} + F_{k}F_{m+1}) + (F_{k-1}F_{m-1} + F_{k}F_m) \\]\n\nBy factoring out similar terms, we rewrite it as:\n\n\\[ F_{(k+m)+1} = F_{k-1}(F_{m-1} + F_m) + F_{k}(F_m + F_{m+1}) \\]\n\nUsing the recurrence relation again \\( F_{m+1} = F_m + F_{m-1} \\):\n\n\\[ F_{m-1} + F_m = F_{m+1} \\]\n\nThus, the equation simplifies to:\n\n\\[ F_{(k+m)+1} = F_{k-1}F_{m+1} + F_{k}F_{m+2} \\]\n\nThis concludes the proof by induction.\n\n**Next, show its geometric interpretation:**\n\nInterpret Fibonacci numbers as pathways of a \"hopping\" problem. Specifically, \\( F_k \\) can represent the number of ways to hop to the \\( k \\)-th cell.\n\n**Case 1:** If a hopper jumps to \\( n \\)-th cell then hops to \\( m \\)-cells ahead of it, this accounts for \\( F_{n}F_{m+1} \\).\n\n**Case 2:** If the hopper skips \\( n \\)-th cell totally and jumps to \\( n-1 \\)-th cell, then takes \\( m+1 \\)-cells ahead, \\( F_{n-1}F_m \\).\n\nBoth approaches sum identically to:\n\n\\[ F_{n+m} = F_{n-1}F_{m} + F_{n}F_{m+1} \\]\n\nConclusively:\n\\[ \\boxed{}]\n\n**Proving Cassini\u2019s Identity:**\n\nTo show that Cassini's Identity is a special case, set \\( n=1 \\):\n\n\\[ F_{n}^2 - F_{(n-1)}F_{(n+1)} = F_{1}^2 - F_{0}F_{2} = 1 - 0 = 1 \\]\n\nCassini encapsulates equality for \\( F_{n+1} F_{n-1} - F_n^2 = (-1)^n \\).\n\nThus, Cassini's identity follows **quadratically** wherein \\( n = 1 \\). For all \\( n \\geq 1 \\):\n\n\\[ (-1)^{k}= \\boxed + \\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L0_INDUCT",
+      "COMB_L1_DBL_CNT"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Base case n=1, using F0=0 and F1=1, verifies F_{1+m}=F0 F_m+F1 F_{m+1}.",
+      "Inductive step assumes the identity for n=k, applies the Fibonacci recurrence to F_{k+m+1}, substitutes the hypotheses for F_{k+m} and F_{k+m-1}, factors F_{k-1} and F_k, and uses F_{m-1}+F_m=F_{m+1} to obtain the case n=k+1.",
+      "The hopping-path interpretation splits paths to cell n+m according to whether they pass through cell n, producing the terms F_n F_{m+1} and F_{n-1}F_m.",
+      "Cassini is claimed as a special case by setting n=1, yielding F1^2-F0F2=1; the excerpt does not actually derive the general (-1)^n identity."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_364",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "In a class of \\( n \\geq 3 \\) students, the teacher has \\( m = \\frac{1}{2} n(n-1) \\) cards, each with a unique number from \\( 1, 2, 3, \\ldots, m \\). The teacher gives each student one card. For each pair of students, the sum of the numbers on their cards is calculated and written on the board. It turns out that the numbers on the board give different remainders when divided by \\( m \\). Prove that if \\( m \\) is even, then \\( n \\) is a square of a natural number.",
+    "reference_proof": "1. **Problem Setup and Known Information:**\n   We start by noting that there are $n \\geq 3$ students in the class. The teacher has $m = \\frac{1}{2}n(n-1)$ cards, each labeled with a unique number from 1 to $m$. Each student receives one card, and all pairwise sums of these cards leave distinct remainders when divided by $m$. We aim to prove that if $m$ is even, then $n$ must be a perfect square.\n\n2. **Parameter Definitions and Initial Observations:**\n   We number the students from 1 to $n$. Let $a_j$ represent the number on the card received by the $j$th student. Since we are dealing with pairs of students, all pairwise sums $a_i + a_j$ (where $i \\neq j$) produce distinct remainders modulo $m$.\n\n3. **Parity of Cards and Pairwise Sums:**\n   Let's assume that $k$ of the numbers $a_1, a_2, \\ldots, a_n$ are even, and the remaining $n - k$ numbers are odd. Therefore:\n   - The sum of two odd numbers or two even numbers is even.\n   - The sum of an odd number and an even number is odd.\n\n4. **Counting the Number of Each Type of Sum:**\n   Observing the sums:\n   - The total number of sums $a_i + a_j$ where $i \\neq j$ is $\\binom{n}{2} = \\frac{n(n-1)}{2}$.\n   - The sums that will be odd are exactly those where we add an even and an odd number, i.e., $k$ even numbers paired with $n-k$ odd numbers, resulting in $k(n - k)$ odd sums.\n\n5. **Using Given that $m$ is Even:**\n   Since $m = \\frac{1}{2}n(n-1)$ is even, we have that the number of odd sums is half the total number of sums:\n   \\[\n   2k(n-k) = m = \\frac{1}{2} n(n-1)\n   \\]\n   \n6. **Forming a Quadratic Equation:**\n   Rearranging the equality $2k(n - k) = \\frac{1}{2} n(n-1)$:\n   \\[\n   4k(n-k) = n(n-1)\n   \\]\n   \\[\n   4kn - 4k^2 = n^2 - n\n   \\]\n   \\[\n   4k^2 - 4kn + n^2 - n = 0\n   \\]\n   We get the quadratic equation:\n   \\[\n   4k^2 - 4nk + n(n-1) = 0\n   \\]\n\n7. **Recognizing the Properties of the Quadratic Equation:**\n   This can be identified for discriminant analysis. The discriminant $\\Delta$ of this quadratic equation:\n   \\[\n   \\Delta = (4n)^2 - 4 \\cdot 4 \\cdot n(n-1) \n   \\]\n   \\[\n   \\Delta = 16n^2 - 16n(n-1) \n   \\]\n   \\[\n   \\Delta = 16n^2 - 16n^2 + 16n \n   \\]\n   \\[\n   \\Delta = 16n \n   \\]\n\n8. **Implicating the Condition for $n$:**\n   We observe:\n   \\[\n   \\Delta = 16n \n   \\]\n   which must be a perfect square. Hence:\n   \\[\n   16n = k^2 \n   \\]\n   where $k$ is an integer. Therefore, for $16n$ to be a perfect square, $n$ itself must be a perfect square (since 16 is already a perfect square). If $n = t^2$ for some integer $t$, then $16t^2 = k^2$ implies $k = 4t$, confirming $n$ must be a perfect square.\n\n### Conclusion:\n\\boxed{n \\text{ is a perfect square}}",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "NT_L0_MOD",
+      "COMB_L2_PARITY_COLOR",
+      "ALG_L1_POLY_ROOTS"
+    ],
+    "depth": 2,
+    "milestones": [
+      "The m pairwise sums have distinct residues modulo m, so they form a complete residue system modulo m; since m is even, exactly m/2 of the sums are odd.",
+      "If k of the n card numbers are even, then exactly k(n-k) pairwise sums are odd, hence k(n-k)=m/2=n(n-1)/4.",
+      "Rearranging yields the quadratic equation 4k^2-4nk+n(n-1)=0, which has an integer root k.",
+      "The discriminant of this quadratic is 16n and must be a perfect square, so n itself is a perfect square."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_378",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Let \\( F(x) \\) be the antiderivative of the function \\( f(x) \\) on the interval \\([a, b]\\), and let \\( \\varphi(y) \\) be a differentiable function on the interval \\([p, q]\\). Suppose \\( a \\leq \\varphi(y) \\leq b \\) for all \\( y \\) in the interval \\([p, q]\\), and for any point \\( y_0 \\) in the interval \\([p, q]\\), there exists a neighborhood \\( U(y_0) \\) such that if \\( y \\in U(y_0) \\) and \\( y \\neq y_0 \\), then \\( \\varphi(y) \\neq \\varphi(y_0) \\). Prove that \\( F(\\varphi(y)) \\) is the antiderivative of the function \\( f(\\varphi(y)) \\varphi'(y) \\).",
+    "reference_proof": "1. Given that \\( F(x) \\) is the antiderivative of \\( f(x) \\) on the interval \\([a, b]\\), and \\( \\varphi(y) \\) is a differentiable function on the interval \\([p, q]\\), we know that \\( a \\leq \\varphi(y) \\leq b \\) for all \\( y \\in [p, q] \\).\n2. Define the function \\( G(y) = F(\\varphi(y)) \\). We need to show that \\( G(y) \\) is the antiderivative of \\( f(\\varphi(y)) \\varphi'(y) \\).\n\n3. Using the chain rule for differentiation, we have:\n   \\[\n   G'(y) = \\frac{d}{dy} \\left( F(\\varphi(y)) \\right)\n           = F'(\\varphi(y)) \\cdot \\varphi'(y)\n   \\]\n   \n4. Since \\( F(x) \\) is the antiderivative of \\( f(x) \\), we know by definition that:\n   \\[\n   F'(x) = f(x)\n   \\]\n   Substituting \\( \\varphi(y) \\) for \\( x \\), we get:\n   \\[\n   F'(\\varphi(y)) = f(\\varphi(y))\n   \\]\n   \n5. Combining the results from steps 3 and 4, we obtain:\n   \\[\n   G'(y) = F'(\\varphi(y)) \\cdot \\varphi'(y)\n         = f(\\varphi(y)) \\cdot \\varphi'(y)\n   \\]\n   \n6. Therefore, \\( G(y) = F(\\varphi(y)) \\) is indeed the antiderivative of \\( f(\\varphi(y)) \\varphi'(y) \\).\n   \n7. This implies that:\n   \\[\n   \\int f(\\varphi(y)) \\varphi'(y) \\, dy = F(\\varphi(y)) + C\n   \\]\n   where \\( C \\) is the constant of integration.\n\n### Conclusion:\n\\[\n\\boxed{\\int f(\\varphi(y)) \\varphi'(y) \\, dy = F(\\varphi(y)) + C}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "ALG_L2_RECIP_SUB"
+    ],
+    "depth": 1,
+    "milestones": [
+      "Define G(y) = F(phi(y)).",
+      "Apply the chain rule to obtain G'(y) = F'(phi(y)) * phi'(y).",
+      "Use F'(x) = f(x) to replace F'(phi(y)) with f(phi(y)).",
+      "Conclude G'(y) = f(phi(y)) * phi'(y), so F(phi(y)) is an antiderivative and the integral formula follows."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_460",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "The first term and the difference of an arithmetic progression are natural numbers. Prove that there exists a term in the progression that contains the digit 9.",
+    "reference_proof": "To solve the problem, let's proceed with the assumption and detailed steps outlined below:\n\n1. **Define the Arithmetic Progression:**\n   - Let the first term of the arithmetic progression be \\( a \\).\n   - Let the common difference be \\( d \\).\n   - Therefore, the \\( n \\)-th term of the arithmetic progression is given by:\n     \\[\n     a_n = a + (n-1) \\cdot d\n     \\]\n\n2. **Assumptions:**\n   - Both \\( a \\) and \\( d \\) are natural numbers.\n   - Assuming the absolute value of \\( d \\) fits within the range \\( 1 \\le d < 10 \\).\n\n3. **Objective:**\n   - We need to show there exists an \\( n \\) such that the \\( n \\)-th term \\( a_n \\) contains the digit \\( 9 \\).\n\n4. **General Term Analysis:**\n   - Consider the sequence of terms:\n     \\[\n     a, \\, a+d, \\, a+2d, \\, a+3d, \\, \\ldots, \\, a + (k-1)d, \\, \\ldots\n     \\]\n   - Notice that the common difference \\( d \\), being less than \\( 10 \\), means that adding \\( d \\) repeatedly shifts the digits in predictable cycles.\n\n5. **Cyclic Nature of Digit Incorporation:**\n   - Since \\( d \\) is smaller than 10, repeatedly adding \\( d \\) to \\( a \\) will eventually lead to the presence of any given digit in the sequence.\n   - For sufficiently large \\( k \\), the effect of adding \\( d \\) periodically will ensure every possible single digit (0-9) appears in each positional digit place eventually.\n\n6. **Specific Digit Focus:**\n   - Particularly, we are interested in finding a term that includes the digit 9.\n   - This is equivalent to showing that there exists some integer \\( k \\) such that:\n     \\[\n     a + kd \\text{ contains the digit 9}\n     \\]\n\n7. **Ensuring the Digit 9:**\n   - From number theory, usually handling digits modulo \\( 10 \\), any sequence where \\( d \\) is not a multiple of \\( 10 \\) will traverse all possible last digits of the number, ensuring the appearance of 9 eventually.\n   - Since the cyclic nature of adding \\( d \\) (<10) ensures all digits are seen within the progression, we find that for sufficiently large \\( k \\):\n     \\[\n     (a + k \\cdot d) \\bmod 10 \\equiv 9 \\text{ for some } k\n     \\]\n\n8. **Conclusion:**\n   - Therefore, by the pigeonhole principle and the periodic nature of addition, there will be some term \\( a + kd \\) which includes the digit \\( 9 \\).\n\nThus, we have rigorously shown there exists at least one term in the arithmetic progression that contains the digit \\( 9 \\).\n\n\\[\n\\boxed{}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "NT_L0_MOD",
+      "NT_L0_DIV",
+      "COMB_L0_PHP"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Define the progression term as a_n = a + (n-1)d with natural a and d.",
+      "Restrict without justification to 1 <= d < 10 and assert that repeated addition shifts digits cyclically.",
+      "Claim that modulo 10 the progression reaches residue 9, so some term has last digit 9.",
+      "Conclude by periodicity and the pigeonhole principle that some term contains the digit 9."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_469",
+    "source": "NuminaMath-aops_forum",
+    "domain": "Algebra",
+    "statement": "Let  $S = \\{x_0, x_1,\\dots , x_n\\}$  be a finite set of numbers in the interval  $[0, 1]$  with  $x_0 = 0$  and  $x_1 = 1$ . We consider pairwise distances between numbers in  $S$ . If every distance that appears, except the distance  $1$ , occurs at least twice, prove that all the  $x_i$  are rational.",
+    "reference_proof": "1. **Define the set and distances:**\n   Let \\( S = \\{x_0, x_1, \\dots, x_n\\} \\) be a finite set of numbers in the interval \\([0, 1]\\) with \\( x_0 = 0 \\) and \\( x_1 = 1 \\). We consider the pairwise distances between the numbers in \\( S \\). \n\n2. **Condition on distances:**\n   Every distance that appears, except the distance \\(1\\), occurs at least twice. This means that for any distance \\(d \\neq 1\\), there exist at least two pairs \\((x_i, x_j)\\) and \\((x_k, x_l)\\) such that \\( |x_i - x_j| = |x_k - x_l| = d \\).\n\n3. **Basis of \\( x_i \\):**\n   Assume that the \\( x_i \\) are elements of a field extension of \\(\\mathbb{Q}\\), say \\(\\mathbb{Q}[r_1, r_2, \\ldots, r_m]\\), where \\( r_1, r_2, \\ldots, r_m \\) are algebraic numbers.\n\n4. **Choosing a basis element:**\n   Choose any basis element, say \\( r_1 \\). Since \\( r_1 \\) is in the basis, there must exist two \\( x_i \\) such that their difference contains \\( r_1 \\). This ensures that the component of \\( r_1 \\) in the difference is not zero.\n\n5. **Define sets \\( X_1 \\) and \\( X_2 \\):**\n   Let \\( X_1 \\) be the set of \\( x_i \\) that have the maximum component of \\( r_1 \\), and \\( X_2 \\) be the set of \\( x_i \\) having the minimum component of \\( r_1 \\).\n\n6. **Consider the difference:**\n   Consider the difference between the \"rightmost\" (i.e., greatest) member of \\( X_1 \\) and the \"leftmost\" (i.e., smallest) member of \\( X_2 \\). This difference must have a corresponding pair with the same distance due to the given condition.\n\n7. **Contradiction:**\n   If this difference has to have a corresponding pair, then one vertex must be in \\( X_1 \\) and the other in \\( X_2 \\). However, any such pair (other than this one) will have a length strictly less than the earlier chosen pair, leading to a contradiction.\n\n8. **Conclusion:**\n   Since the assumption that \\( x_i \\) are elements of a field extension of \\(\\mathbb{Q}\\) leads to a contradiction, all \\( x_i \\) must be rational.\n\n\\(\\blacksquare\\)",
+    "tier_hint": "mixed",
+    "dependency_ids": [
+      "COMB_L1_EXTREMAL",
+      "COMB_L1_INV"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Assume the x_i lie in a nontrivial field extension of Q and choose a basis component r whose coefficient is nonzero in some pairwise difference.",
+      "Partition S according to the coefficient of r and select the sets X_max and X_min having maximum and minimum r-coefficients.",
+      "Take an extremal pair between X_max and X_min; its distance is not 1 and therefore must be realized by at least one other pair.",
+      "Any other pair realizing that distance must also connect the extremal coefficient levels, but strict extremality forces a shorter distance or a contradiction, so no irrational component can occur and all x_i are rational."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_476",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Consider an assembly of \\( n \\) people such that in any group of 4 people, there are either 3 who all know each other, or 3 who do not know each other. Show that it is possible to separate the assembly into two groups such that all members of the first group know each other, and no pair of people in the second group know each other.",
+    "reference_proof": ": \n1. **Graph Construction:**\n   Define a graph \\( G = (V, E) \\) where the vertices \\( V \\) represent the \\( n \\) persons and the edges \\( E \\) represent the acquaintance relationships between pairs of these persons. Specifically, an edge \\( (v_i, v_j) \\in E \\) means that persons \\( v_i \\) and \\( v_j \\) know each other.\n\n2. **Maximal Clique:**\n   Let \\( A \\) be a subset of \\( V \\) that forms a maximal clique in \\( G \\). This means that every pair of vertices in \\( A \\) is connected by an edge, and no additional vertex can be added to \\( A \\) without losing this property.\n\n3. **Vertices outside the clique \\( A \\):**\n   Consider vertices \\( x \\) and \\( y \\) that are not in \\( A \\), i.e., \\( x, y \\in V \\setminus A \\).\n\n4. **Proof by Contradiction:**\n   Assume for contradiction that \\( x \\) and \\( y \\) are connected by an edge, i.e., \\( (x, y) \\in E \\).\n\n5. **Non-Adjacent Vertex:**\n   Because \\( A \\) is maximal, there must be at least one vertex in \\( A \\) that is not adjacent to \\( x \\). If all vertices in \\( A \\) were adjacent to \\( x \\), we could add \\( x \\) to \\( A \\), which would contradict the maximality of \\( A \\). The same logic applies to \\( y \\), meaning there is at least one vertex in \\( A \\) that is not adjacent to \\( y \\).\n\n6. **Set \\( B \\):**\n   Define \\( B \\subseteq A \\) to be the set of vertices in \\( A \\) that are not adjacent to both \\( x \\) and \\( y \\). Since \\( A \\) is maximal, \\( B \\) is non-empty.\n\n7. **Minimal Size of \\( B \\):**\n   Suppose \\( B \\) has only one vertex, \\( z \\). Then, all other vertices in \\( A \\) are adjacent to either \\( x \\) or \\( y \\). By removing \\( z \\) from \\( A \\) and adding \\( x \\) and \\( y \\) to \\( A \\), \\( A \\) remains a clique, which contradicts the maximality of \\( A \\). Therefore, \\( B \\) must contain at least two vertices.\n\n8. **Vertices \\( z \\) and \\( w \\):**\n   Let \\( z \\) and \\( w \\) be two distinct vertices in \\( B \\) such that \\( z \\) is not adjacent to \\( y \\) and \\( w \\) is not adjacent to \\( x \\). This means the set \\( \\{x, y, z, w\\} \\) contain pairs that neither completely know each other nor are entirely unacquainted.\n\n9. **Contradiction:**\n   Now, consider the set \\( \\{x, y, z, w\\} \\). For this set neither:\n   - Do any three of them mutually know each other,\n   - Nor are any three of them mutually strangers.\n\n   This is a direct contradiction of the hypothesis, which requires that every group of 4 people has a subset of three who either all know each other or none of whom know each other.\n\n**Conclusion:** The assumption that \\( x \\) and \\( y \\) are connected by an edge leads to a contradiction. Therefore, \\( x \\) and \\( y \\) cannot be connected, which means that all vertices outside the maximal clique \\( A \\) must form an independent set (i.e., no two of them are connected).\n\n#### Therefore, we can partition the assembly into two groups:\n- \\( A \\), where everyone knows each other (a clique),\n- and \\( V \\setminus A \\), where no one knows each other (an independent set).\n\nThus, it is confirmed that there exists such a partition.\n\\[\n\\boxed{}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L1_EXTREMAL",
+      "COMB_L1_RAMSEY"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Model the assembly as a graph and choose a maximal clique A; maximality implies every vertex outside A has at least one non-neighbor in A.",
+      "Assume two outside vertices x and y are adjacent, and let B be the vertices of A not adjacent to both x and y; show |B| >= 2, since otherwise replacing the sole vertex of B by x and y would enlarge the clique A.",
+      "Choose distinct z,w in B with z nonadjacent to y and w nonadjacent to x; then {x,y,z,w} contains the edges xy and zw but no triangle and no independent triple, contradicting the hypothesis.",
+      "Conclude that no two vertices outside A are adjacent, so A is a clique and V\\A is an independent set, giving the required partition."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_479",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Prove that each odd square ends in the digit 1 in the octal system (base 8); moreover, if this digit is removed, the remaining part will represent a certain triangular number.",
+    "reference_proof": "1. **Represent the odd square:**\n    Consider an odd integer, which can be expressed in the form \\(2n + 1\\) for some integer \\(n\\).\n    \n    The square of this odd integer is:\n    \\[\n    (2n + 1)^2\n    \\]\n\n2. **Expand the square:**\n    Expanding the square, we get:\n    \\[\n    (2n + 1)^2 = 4n^2 + 4n + 1\n    \\]\n\n3. **Rewrite the expression:**\n    Notice that the expression \\(4n^2 + 4n\\) can be factored:\n    \\[\n    4n^2 + 4n + 1 = 4n(n + 1) + 1\n    \\]\n\n4. **Express in base 8:**\n    Since \\(n(n + 1)\\) is the product of two consecutive integers, one of which is always even, \\(n(n + 1)\\) is always even. Therefore, \\(4n(n + 1)\\) is a multiple of 8:\n    \\[\n    4n(n + 1) = 8k \\quad \\text{for some integer } k\n    \\]\n    Hence, we can rewrite the initial expansion in terms of \\(8k\\):\n    \\[\n    4n(n + 1) + 1 = 8k + 1\n    \\]\n\n5. **Interpret the result in base 8:**\n    The result \\(8k + 1\\) indicates that all odd squares end in 1 when represented in base 8.\n\n6. **Demonstrate the triangular number property:**\n    When we remove this last digit \\(1\\), we are essentially considering \\(8k\\):\n    \\[\n    8k = 4n(n + 1)\n    \\]\n    Dividing both sides of the equation by 4, we get:\n    \\[\n    2n(n + 1)\n    \\]\n    Since \\(n(n + 1)\\) is the product of two consecutive integers, \\(2n(n + 1)\\) is always twice a triangular number, because triangular numbers are defined as:\n    \\[\n    T_m = \\frac{m(m + 1)}{2}\n    \\]\n    \n    In our context, setting \\(m = n(n + 1)/2\\), we get twice a triangular number.\n\n### Conclusion:\nThus, every odd square ends in 1 in base 8, and if you strip away this last digit 1, the remaining part is always a triangular number.\n\n$\\blacksquare$",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "NT_L0_MOD",
+      "NT_L0_DIV"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Write any odd integer as 2n+1, so its square is (2n+1)^2 = 4n(n+1)+1.",
+      "Since n(n+1) is even, 4n(n+1) is divisible by 8; hence every odd square is congruent to 1 modulo 8 and ends in digit 1 in base 8.",
+      "Write the odd square as 8k+1, where k = n(n+1)/2; removing the final octal digit 1 leaves the number k.",
+      "The remaining number k = n(n+1)/2 is the triangular number T_n."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_488",
+    "source": "NuminaMath-aops_forum",
+    "domain": "Algebra",
+    "statement": "The sequence  $a_1 = 1$ ,  $a_2, a_3, \\cdots$   is defined as follows: if  $a_n - 2$  is a natural number not already occurring on the board, then  $a_{n+1} = a_n-2$ ; otherwise,  $a_{n+1} = a_n + 3$ .  Prove that every nonzero perfect square occurs in the sequence as the previous term increased by  $3$ .",
+    "reference_proof": "1. **Define the sequence and the problem statement:**\n   The sequence \\( \\{a_n\\} \\) is defined as follows:\n   - \\( a_1 = 1 \\)\n   - For \\( n \\geq 1 \\), if \\( a_n - 2 \\) is a natural number not already in the sequence, then \\( a_{n+1} = a_n - 2 \\); otherwise, \\( a_{n+1} = a_n + 3 \\).\n\n   We need to prove that every nonzero perfect square occurs in the sequence as the previous term increased by 3.\n\n2. **Consider the sequence modulo 5:**\n   We observe that the sequence modulo 5 maintains the same amount of each residue with a period of 5. This is because \\( a_n - 2 \\equiv a_n + 3 \\pmod{5} \\).\n\n3. **Inductive Hypothesis:**\n   We will prove by induction that:\n   \\[\n   a_{5n+\\{1,2,3,4,5\\}} = 5n + \\{1, 4, 2, 5, 3\\}\n   \\]\n   Specifically, \\( a_1, a_2, \\ldots, a_{5n} \\) is a permutation of \\( \\{1, 2, \\ldots, 5n\\} \\).\n\n4. **Base Case:**\n   Verify the base case for \\( n = 1 \\):\n   \\[\n   a_1 = 1, \\quad a_2 = 4, \\quad a_3 = 2, \\quad a_4 = 5, \\quad a_5 = 3\n   \\]\n   This is a permutation of \\( \\{1, 2, 3, 4, 5\\} \\).\n\n5. **Inductive Step:**\n   Assume the hypothesis holds for \\( n \\). We need to show it holds for \\( n+1 \\).\n\n   - By the inductive hypothesis, \\( a_{5n} \\) is already included in the set.\n   - Since \\( a_{5n} - 2 = 5n - 4 \\) is already included, \\( a_{5n+1} = a_{5n} + 3 \\).\n\n   Continuing similarly for the other terms, we can show that:\n   \\[\n   a_{5(n+1)+\\{1,2,3,4,5\\}} = 5(n+1) + \\{1, 4, 2, 5, 3\\}\n   \\]\n   Thus, the induction is complete.\n\n6. **Perfect Squares Modulo 5:**\n   Note that perfect squares modulo 5 are \\( 0, 1, 4 \\). We need to show that for \\( k \\equiv 0, 1, 4 \\pmod{5} \\), \\( a_k \\) can be expressed as \\( a_{k-1} + 3 \\).\n\n7. **Conclusion:**\n   Since each perfect square is \\( 0, 1, 4 \\pmod{5} \\), and we have shown that \\( a_k \\) for \\( k \\equiv 0, 1, 4 \\pmod{5} \\) is equal to \\( a_{k-1} + 3 \\), it follows that every nonzero perfect square occurs in the sequence as the previous term increased by 3.\n\n\\(\\blacksquare\\)",
+    "tier_hint": "mixed",
+    "dependency_ids": [
+      "COMB_L0_INDUCT",
+      "NT_L0_MOD"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Verify the base block a1 through a5 is 1, 4, 2, 5, 3, a permutation of {1,2,3,4,5}.",
+      "Use induction to prove that each block of five terms is the previous block shifted by 5, so the first 5n terms form a permutation of {1,...,5n}.",
+      "Identify that within the repeating block pattern, the +3 transitions produce exactly the values congruent to 0, 1, or 4 modulo 5.",
+      "Since every nonzero perfect square is congruent to 0, 1, or 4 modulo 5, conclude that every such square appears in the sequence as a previous term increased by 3."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_512",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Let \\(\\xi_{1}, \\ldots, \\xi_{m}\\) and \\(\\eta_{1}, \\ldots, \\eta_{n}\\) be random variables. Form the random vectors \\(X=\\left(\\xi_{1}, \\ldots, \\xi_{m}\\right)\\) and \\(Y=\\left(\\eta_{1}, \\ldots, \\eta_{n}\\right)\\). Suppose the following conditions are satisfied:\n1) The random variables \\(\\xi_{1}, \\ldots, \\xi_{m}\\) are independent;\n2) The random variables \\(\\eta_{1}, \\ldots, \\eta_{n}\\) are independent;\n3) The random vectors \\(X\\) and \\(Y\\), considered as random elements taking values in \\(\\mathbb{R}^{m}\\) and \\(\\mathbb{R}^{n}\\) respectively, are independent.\n\nProve that the random variables \\(\\xi_{1}, \\ldots, \\xi_{m}, \\eta_{1}, \\ldots, \\eta_{n}\\) are independent.",
+    "reference_proof": "1. **Defining the Problem:**\n\n   We are given two sets of random variables:\n\n   - $\\xi_{1}, \\ldots, \\xi_{m}$ (random variables)\n   - $\\eta_{1}, \\ldots, \\eta_{n}$ (random variables)\n\n   From these sets, we can form vectors:\n   \n   - $X=(\\xi_{1}, \\ldots, \\xi_{m}) \\in \\mathbb{R}^{m}$\n   - $Y=(\\eta_{1}, \\ldots, \\eta_{n}) \\in \\mathbb{R}^{n}$\n\n   We assume the following conditions:\n\n   1. $\\xi_{1}, \\ldots, \\xi_{m}$ are independent random variables.\n   2. $\\eta_{1}, \\ldots, \\eta_{n}$ are independent random variables.\n   3. Vectors $X$ and $Y$ are independent.\n\n   We need to prove that $\\xi_{1}, \\ldots, \\xi_{m}, \\eta_{1}, \\ldots, \\eta_{n}$ are independent random variables.\n\n2. **Consider Events for Independence:**\n\n   For the random variables to be independent, the probability of their intersections must factor as the product of their individual probabilities.\n\n   Consider events $B_{1}, \\ldots, B_{m}$ and $C_{1}, \\ldots, C_{n}$, where each $B_{i}$ and $C_{j}$ belong to $\\mathscr{B}(\\mathbb{R})$, the Borel sigma-algebra on $\\mathbb{R}$.\n\n3. **Form the Vectors and Events:**\n\n   Define:\n\n   \\[\n   B = B_{1} \\times \\ldots \\times B_{m} \\in \\mathscr{B}(\\mathbb{R}^{m}), \\quad C = C_{1} \\times \\ldots \\times C_{n} \\in \\mathscr{B}(\\mathbb{R}^{n})\n   \\]\n\n4. **Using Given Independence Conditions:**\n\n   By the conditions given, we have:\n   \n   \\[\n   \\begin{aligned}\n   &\\mathrm{P}\\left(\\bigcap_{i=1}^{m} \\{\\xi_{i} \\in B_{i}\\} \\cap \\bigcap_{j=1}^{n} \\{\\eta_{j} \\in C_{j}\\}\\right) \\\\ \n   &= \\mathrm{P}(X \\in B, Y \\in C) \\quad \\text{(since $X$ and $Y$ are random vectors)} \\\\\n   &= \\mathrm{P}(X \\in B) \\mathrm{P}(Y \\in C) \\quad \\text{(by independence of vectors $X$ and $Y$)}\n   \\end{aligned}\n   \\]\n\n5. **Factor the Probabilities Further:**\n\n   Since $\\xi_{1}, \\ldots, \\xi_{m}$ are independent:\n\n   \\[\n   \\mathrm{P}(X \\in B) = \\mathrm{P}\\left(\\bigcap_{i=1}^{m} \\{\\xi_{i} \\in B_{i}\\}\\right) = \\prod_{i=1}^{m} \\mathrm{P}(\\xi_{i} \\in B_{i})\n   \\]\n\n   Similarly, since $\\eta_{1}, \\ldots, \\eta_{n}$ are independent:\n\n   \\[\n   \\mathrm{P}(Y \\in C) = \\mathrm{P}\\left(\\bigcap_{j=1}^{n} \\{\\eta_{j} \\in C_{j}\\}\\right) = \\prod_{j=1}^{n} \\mathrm{P}(\\eta_{j} \\in C_{j})\n   \\]\n\n6. **Combine the Results:**\n\n   Thus, we have:\n\n   \\[\n   \\begin{aligned}\n   \\mathrm{P}\\left(\\bigcap_{i=1}^{m} \\{\\xi_{i} \\in B_{i}\\} \\cap \\bigcap_{j=1}^{n} \\{\\eta_{j} \\in C_{j}\\}\\right) &= \\mathrm{P}(X \\in B, Y \\in C) \\\\\n   &= \\mathrm{P}(X \\in B) \\mathrm{P}(Y \\in C) \\\\\n   &= \\left( \\prod_{i=1}^{m} \\mathrm{P}(\\xi_{i} \\in B_{i}) \\right) \\left( \\prod_{j=1}^{n} \\mathrm{P}(\\eta_{j} \\in C_{j}) \\right)\n   \\end{aligned}\n   \\]\n\n7. **Conclusion:**\n\n   The equation:\n\n   \\[\n   \\mathrm{P}\\left(\\bigcap_{i=1}^{m} \\{\\xi_{i} \\in B_{i}\\} \\cap \\bigcap_{j=1}^{n} \\{\\eta_{j} \\in C_{j}\\}\\right) = \\left( \\prod_{i=1}^{m} \\mathrm{P}(\\xi_{i} \\in B_{i}) \\right) \\left( \\prod_{j=1}^{n} \\mathrm{P}(\\eta_{j} \\in C_{j}) \\right)\n   \\]\n\n   shows that the random variables $\\xi_{1}, \\ldots, \\xi_{m}$ and $\\eta_{1}, \\ldots, \\eta_{n}$ are independent.\n\n   Hence, we have proven that $\\xi_{1}, \\ldots, $\\xi_{m}$ and $\\eta_{1}, \\ldots, \\eta_{n}$ are independent random variables.\n\n   $\\blacksquare$",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L2_PROB_METHOD"
+    ],
+    "depth": 1,
+    "milestones": [
+      "For arbitrary Borel sets B_i and C_j, identify the joint event with {X in product B_i, Y in product C_j}.",
+      "Use independence of the random vectors X and Y to factor the joint probability into P(X in product B_i) times P(Y in product C_j).",
+      "Use coordinate independence within X and within Y to factor each vector probability into the product of the individual coordinate probabilities.",
+      "Conclude that the joint probability equals the product over all xi_i and eta_j events, which is the definition of mutual independence."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_603",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Show that\n\n$$\nf_{n}+f_{n-1}+\\sum_{k=0}^{n-2} f_{k} 2^{n-2-k}=2^{n}\n$$",
+    "reference_proof": "To prove the statement:\n\n\\[ f_{n}+f_{n-1}+\\sum_{k=0}^{n-2} f_{k} 2^{n-2-k}=2^{n}, \\]\n\nwe will use a combinatorial argument.\n\n1. **Interpretation of \\(2^n\\):**\n\n   We interpret \\(2^n\\) as the number of binary sequences of length \\(n\\). There are exactly \\(2^n\\) such sequences.\n\n2. **Binary Sequence Representation:**\n\n   We represent a tile or paving configuration using binary sequences:\n   - A square tile is represented by `0`,\n   - A domino tile is represented by `10`.\n\n   For example, the paving \"square-square-domino-square\" is represented by the binary number `00100`.\n\n3. **Valid Binary Sequences Representation:**\n\n   Valid tiled configurations are represented by binary sequences where:\n   - No two consecutive `1`s appear,\n   - The sequence ends in `0`.\n\n   This forms a specific structure, which reduces our problem to counting these specific types of binary sequences.\n\n4. **Total Count of Valid Binary Sequences:**\n\n   The number of such sequences of length \\(n\\) can be counted by:\n   - Sequences ending with `0`: There are \\(f_n\\) such sequences.\n   - Sequences ending with `01`: There are \\(f_{n-1}\\) such sequences.\n\n   The total number of valid sequences of length \\(n\\) is therefore \\(f_n + f_{n-1}\\).\n\n5. **Counting Invalid Sequences with \\(11\\):**\n\n   Now, let\u2019s count the binary sequences of length \\(n\\) that contain at least one pair of consecutive `1`s:\n   - Identify the position of the first pair of consecutive `1`s, e.g., positions \\(k+1\\) and \\(k+2\\). \n   - The \\(k\\)-th position must be `0`, ensuring that the first \\(k\\) digits form a valid sequence or configuration.\n   - Each of the remaining \\(n-2-k\\) digits can be either `0` or `1`, leading to \\(2^{n-2-k}\\) choices for these positions.\n   \n6. **Summing Over All Invalid Cases:**\n\n   For each \\(0 \\le k \\le n-2\\), the number of invalid sequences of length \\(n\\) where the first pair of consecutive `1`s appears at positions \\(k+1\\) and \\(k+2\\) is given by:\n   \\[ f_k \\cdot 2^{n-2-k}. \\]\n   \n7. **Total Count of Sequences:**\n\n   Thus, summing all such cases, we obtain:\n   \\[ \\sum_{k=0}^{n-2} f_k \\cdot 2^{n-2-k}. \\]\n\n8. **Final Step:**\n\n   Combining the valid and invalid sequences:\n\n   \\[ f_n + f_{n-1} + \\sum_{k=0}^{n-2} f_k \\cdot 2^{n-2-k} = 2^n. \\]\n   \n   This is exactly what we aimed to prove; the left-hand side, which counts valid and invalid sequences, equals the total number of all possible binary sequences of length \\(n\\) on the right-hand side.\n\nConclusion: \n\n\\[\n\\boxed{f_{n} + f_{n-1} + \\sum_{k=0}^{n-2} f_{k} 2^{n-2-k} = 2^{n}}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "COMB_L1_DBL_CNT",
+      "COMB_L0_INDUCT"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Interpret 2^n as the total number of binary sequences of length n.",
+      "Count valid sequences with no consecutive 1s as f_n + f_{n-1}, splitting by ending 0 or ending 01.",
+      "Partition invalid sequences by the first occurrence of 11 at positions k+1 and k+2; the prefix contributes f_k choices and the remaining n-2-k positions contribute 2^{n-2-k} choices.",
+      "Sum over all k and add valid and invalid counts to obtain f_n + f_{n-1} + sum_{k=0}^{n-2} f_k 2^{n-2-k} = 2^n."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_614",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "A group of children are arranged into two equal rows. Every child in the back row is taller than the child standing in front of him in the other row. Prove that this remains true if each row is rearranged so that the children increase in height from left to right.",
+    "reference_proof": "To solve this problem, we need to prove that if the children are rearranged in such a way that they increase in height from left to right in each row, the condition that every child in the back row is taller than the child standing directly in front of him still holds.\n\n1. **Initial Arrangement**:\n   We start with two rows of children. Let the heights of the children in the back row be denoted as \\( a_1, a_2, \\ldots, a_n \\). Similarly, let the heights of the children in the front row be denoted as \\( b_1, b_2, \\ldots, b_n \\).\n   \n   It's given that:\n   \\[\n   a_i > b_i \\quad \\text{for all} \\ i = 1, 2, \\ldots, n\n   \\]\n   That means each child in the back row is taller than the corresponding child directly in front of him in the front row.\n\n2. **Rearrange the Back Row**:\n   Rearrange the back row so that the children are sorted by increasing height. Let the new heights in the back row be:\n   \\[\n   a'_1 \\leq a'_2 \\leq \\ldots \\leq a'_n\n   \\]\n\n3. **Rearrange the Front Row in the Same Arrangement**:\n   After sorting the back row, rearrange the front row in such a way so that each child stays in front of the same child in the back row. The heights in the front row are adjusted correspondingly.\n   \n   Denote the rearranged heights in the front row as \\( b'_1, b'_2, \\ldots, b'_n \\). \n\n4. **Maintain Condition**:\n   We need to show that after this rearrangement, for all \\( i \\):\n   \\[\n   b'_i < a'_i\n   \\]\n   \n5. **Swapping Mechanics**:\n   To create a sorted front row with increasing heights while maintaining the condition \\( b'_i < a'_i \\), we can perform a series of swaps. \n   \n   - Whenever we have two children in the front row such that \\( b'_i > b'_j \\) (for \\( i < j \\)), we can swap \\( b'_i \\) and \\( b'_j \\). \n   - Each of these swaps will still satisfy \\( b_i < a_i \\) and \\( b_j < a_j \\) due to the ordering of \\( a_i \\).\n   \n   Let\u2019s demonstrate this process:\n   \n   Suppose \\( i < j \\) but \\( b'_i > b'_j \\). After swapping:\n   \\[\n   b'_i \\text{ shifts to position } j \\text{, and } b'_j \\text{ shifts to position } i\n   \\]\n   Since \\( b'_i < a'_i \\) and \\( b'_j < a'_j \\) before the swap, by the nature of the swap and the ordering, we ensure that:\n   \\[\n   b'_i < a'_j \\text{ and } b'_j < a'_i\n   \\]\n   \n6. **Final Arrangement**:\n   By continuously applying such swaps, we eventually obtain a front row ordered in increasing heights. At each step, the condition \\( b'_i < a'_i \\) remains true for all \\( i = 1, 2, \\ldots, n \\).\n\nTherefore, the final reordered arrangement still satisfies the requirement that every child in the back row is taller than the child directly in front of him.\n\\[\n\\boxed{\\text{True}}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "ALG_L1_REARRANGEMENT",
+      "COMB_L1_INV"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Label the initial paired heights a_i and b_i with a_i > b_i for every i.",
+      "Sort the back row increasingly as a'_1 <= ... <= a'_n while carrying each paired front-row child with it, preserving b'_i < a'_i.",
+      "Whenever the front row has an inversion i < j with b'_i > b'_j, swap those two front heights; since a'_i <= a'_j, the inequalities b'_j < a'_i and b'_i < a'_j remain valid.",
+      "Repeated inversion swaps terminate with the front row increasing, so both rows are sorted and b'_i < a'_i holds for every position."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_633",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Prove that if \\( \\frac{a}{b} = \\frac{b}{c} \\), then \\( a^{2} + c^{2} \\geq 2 b^{2} \\).",
+    "reference_proof": "1. **Given the condition**: We are given \\( a : b = b : c \\). This implies that the ratio of \\( a \\) to \\( b \\) is the same as the ratio of \\( b \\) to \\( c \\).\n\n2. **Expressing the ratio**: From the given proportion, we can express this as a fraction:\n   \\[\n   \\frac{a}{b} = \\frac{b}{c}\n   \\]\n\n3. **Cross-multiplying to find the relationship**: Using cross multiplication, we get:\n   \\[\n   a \\cdot c = b \\cdot b \\quad \\implies \\quad ac = b^2\n   \\]\n\n4. **Rewriting \\( 2b^2 \\)**: From \\( ac = b^2 \\), we can express \\( 2b^2 \\) as:\n   \\[\n   2b^2 = 2ac\n   \\]\n\n5. **Using the inequality form of squares**: Now, we consider the non-negative property of squares. For any real numbers \\( a \\) and \\( c \\), the square of their difference is non-negative:\n   \\[\n   (a - c)^2 \\geq 0\n   \\]\n\n6. **Expanding \\( (a - c)^2 \\)**: Expanding the left-hand side, we get:\n   \\[\n   (a - c)^2 = a^2 - 2ac + c^2 \\geq 0\n   \\]\n\n7. **Simplifying the inequality**: Solving this inequality for \\( a^2 + c^2 \\), we add \\( 2ac \\) to both sides:\n   \\[\n   a^2 - 2ac + c^2 \\geq 0 \\quad \\implies \\quad a^2 + c^2 \\geq 2ac\n   \\]\n\n8. **Substituting back \\( b^2 \\)**: Since we established that \\( b^2 = ac \\), substitute \\( 2ac \\) with \\( 2b^2 \\):\n   \\[\n   a^2 + c^2 \\geq 2ac \\quad \\implies \\quad a^2 + c^2 \\geq 2b^2\n   \\]\n\n**Conclusion**: From the steps above, we have proven that:\n\\[\na^2 + c^2 \\geq 2b^2\n\\]\nThus, the desired inequality holds. \n\\[\n\\boxed{a^2 + c^2 \\geq 2b^2}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "ALG_L0_AMGM"
+    ],
+    "depth": 1,
+    "milestones": [
+      "Cross-multiply a/b = b/c to obtain ac = b^2.",
+      "Use nonnegativity of (a-c)^2 (equivalently AM-GM) to derive a^2 + c^2 >= 2ac.",
+      "Substitute ac = b^2 into the inequality to conclude a^2 + c^2 >= 2b^2."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_692",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Let \\(a, b,\\) and \\(c\\) be strictly positive real numbers such that \\(abc = 1\\). Show that\n\n$$\n\\left(a+\\frac{1}{b}\\right)^{2}+\\left(b+\\frac{1}{c}\\right)^{2}+\\left(c+\\frac{1}{a}\\right)^{2} \\geq 3(a+b+c+1)\n$$",
+    "reference_proof": "1. We start by considering the given inequality: \n$$\\left(a + \\frac{1}{b}\\right)^2 + \\left(b + \\frac{1}{c}\\right)^2 + \\left(c + \\frac{1}{a}\\right)^2 \\geqslant 3(a + b + c + 1).$$\n\n2. To use the Power Mean Inequality (or the Muirhead Inequality in this context), we need to apply it to the function $f(x) = x^2$, which is convex. This gives us:\n$$\\left(a + \\frac{1}{b}\\right)^2 + \\left(b + \\frac{1}{c}\\right)^2 + \\left(c + \\frac{1}{a}\\right)^2 \\geqslant \\frac{\\left(a + \\frac{1}{b} + b + \\frac{1}{c} + c + \\frac{1}{a}\\right)^2}{3}.$$\n\n3. We are given that $abc = 1$. Therefore, applying the AM-GM inequality:\n$$\\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c} \\geqslant 3\\sqrt[3]{\\frac{1}{abc}} = 3.$$\n\n4. Let's denote $S = a + b + c$. This allows us to rewrite the inequality:\n$$\\left(a + \\frac{1}{b} + b + \\frac{1}{c} + c + \\frac{1}{a}\\right)^2 \\geqslant (S + 3)^2.$$\n\n5. Hence, substituting back into the inequality:\n$$ \\left(a + \\frac{1}{b}\\right)^2 + \\left(b + \\frac{1}{c}\\right)^2 + \\left(c + \\frac{1}{a}\\right)^2 \\geqslant \\frac{(S + 3)^2}{3}.$$\n\n6. We need to show that \n$$\\frac{(S + 3)^2}{3} \\geqslant 3(S + 1).$$\n   \n7. Multiplying both sides by 3 to clear the fraction:\n$$ (S + 3)^2 \\geqslant 9(S + 1).$$\n\n8. Expanding both sides:\n$$ S^2 + 6S + 9 \\geqslant 9S + 9.$$\n\n9. Simplifying the inequality:\n$$ S^2 + 6S + 9 - 9S - 9 \\geqslant 0.$$\n$$ S^2 - 3S \\geqslant 0.$$\n$$ S(S - 3) \\geqslant 0.$$\n\n10. Solving this inequality, we see that since $a, b$, and $c$ are positive real numbers and $abc = 1$,\n$$S \\geq 3.$$\nThus, $S(S - 3) \\geq 0$ is always true for $S \\geq 3$.\n\n### Conclusion\nTherefore, the original inequality is proved:\n$$\\boxed{\\left(a + \\frac{1}{b}\\right)^2 + \\left(b + \\frac{1}{c}\\right)^2 + \\left(c + \\frac{1}{a}\\right)^2 \\geqslant 3(a + b + c + 1)}$$",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "ALG_L0_QM_AM_GM_HM",
+      "ALG_L0_AMGM"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Apply Cauchy-Schwarz or the QM-AM inequality to obtain sum of squares >= (sum of the three terms)^2 / 3.",
+      "Use abc = 1 and AM-GM to prove 1/a + 1/b + 1/c >= 3, hence the sum of the three terms is at least S + 3 where S = a + b + c.",
+      "Reduce the desired bound to (S + 3)^2 / 3 >= 3(S + 1), which is equivalent to S(S - 3) >= 0.",
+      "Use abc = 1 and AM-GM to show S = a + b + c >= 3, completing the proof."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_714",
+    "source": "NuminaMath-aops_forum",
+    "domain": "Algebra",
+    "statement": "Problem 3.\nLet  $f:\\left[ 0,\\frac{\\pi }{2} \\right]\\to \\left[ 0,\\infty  \\right)$   an increasing function .Prove that:\n(a)  $\\int_{0}^{\\frac{\\pi }{2}}{\\left( f\\left( x \\right)-f\\left( \\frac{\\pi }{4} \\right) \\right)}\\left( \\sin x-\\cos x \\right)dx\\ge 0.$ (b) Exist  $a\\in \\left[ \\frac{\\pi }{4},\\frac{\\pi }{2} \\right]$   such that  $\\int_{0}^{a}{f\\left( x \\right)\\sin x\\ dx=}\\int_{0}^{a}{f\\left( x \\right)\\cos x\\ dx}.$",
+    "reference_proof": "### Part (a)\n\nWe need to prove that:\n\\[\n\\int_{0}^{\\frac{\\pi}{2}} \\left( f(x) - f\\left( \\frac{\\pi}{4} \\right) \\right) \\left( \\sin x - \\cos x \\right) dx \\geq 0\n\\]\n\n1. **Substitute \\( u = \\frac{\\pi}{2} - x \\):**\n\n   Let \\( u = \\frac{\\pi}{2} - x \\). Then \\( du = -dx \\) and the limits of integration change as follows:\n   - When \\( x = 0 \\), \\( u = \\frac{\\pi}{2} \\)\n   - When \\( x = \\frac{\\pi}{2} \\), \\( u = 0 \\)\n\n   Therefore, the integral becomes:\n   \\[\n   \\int_{\\frac{\\pi}{2}}^{0} \\left( f\\left( \\frac{\\pi}{2} - u \\right) - f\\left( \\frac{\\pi}{4} \\right) \\right) \\left( \\sin\\left( \\frac{\\pi}{2} - u \\right) - \\cos\\left( \\frac{\\pi}{2} - u \\right) \\right) (-du)\n   \\]\n\n2. **Simplify the integrand:**\n\n   Using the trigonometric identities \\( \\sin\\left( \\frac{\\pi}{2} - u \\right) = \\cos u \\) and \\( \\cos\\left( \\frac{\\pi}{2} - u \\right) = \\sin u \\), the integral becomes:\n   \\[\n   \\int_{0}^{\\frac{\\pi}{2}} \\left( f\\left( \\frac{\\pi}{2} - u \\right) - f\\left( \\frac{\\pi}{4} \\right) \\right) \\left( \\cos u - \\sin u \\right) du\n   \\]\n\n3. **Combine the original and transformed integrals:**\n\n   Adding the original integral and the transformed integral, we get:\n   \\[\n   \\int_{0}^{\\frac{\\pi}{2}} \\left( f(x) - f\\left( \\frac{\\pi}{4} \\right) \\right) \\left( \\sin x - \\cos x \\right) dx + \\int_{0}^{\\frac{\\pi}{2}} \\left( f\\left( \\frac{\\pi}{2} - x \\right) - f\\left( \\frac{\\pi}{4} \\right) \\right) \\left( \\cos x - \\sin x \\right) dx\n   \\]\n\n   Notice that \\( f\\left( \\frac{\\pi}{2} - x \\right) \\) is also an increasing function since \\( f \\) is increasing.\n\n4. **Combine the integrals:**\n\n   \\[\n   \\int_{0}^{\\frac{\\pi}{2}} \\left( f(x) - f\\left( \\frac{\\pi}{4} \\right) \\right) \\left( \\sin x - \\cos x \\right) dx + \\int_{0}^{\\frac{\\pi}{2}} \\left( f\\left( \\frac{\\pi}{2} - x \\right) - f\\left( \\frac{\\pi}{4} \\right) \\right) \\left( \\cos x - \\sin x \\right) dx = 0\n   \\]\n\n   Since both integrals are equal and opposite, the original integral must be non-negative:\n   \\[\n   \\int_{0}^{\\frac{\\pi}{2}} \\left( f(x) - f\\left( \\frac{\\pi}{4} \\right) \\right) \\left( \\sin x - \\cos x \\right) dx \\geq 0\n   \\]\n\n### Part (b)\n\nWe need to prove that there exists \\( a \\in \\left[ \\frac{\\pi}{4}, \\frac{\\pi}{2} \\right] \\) such that:\n\\[\n\\int_{0}^{a} f(x) \\sin x \\, dx = \\int_{0}^{a} f(x) \\cos x \\, dx\n\\]\n\n1. **Define the function \\( F(a) \\):**\n\n   Let:\n   \\[\n   F(a) = \\int_{0}^{a} f(x) \\sin x \\, dx - \\int_{0}^{a} f(x) \\cos x \\, dx\n   \\]\n\n2. **Evaluate \\( F \\) at the endpoints:**\n\n   - When \\( a = 0 \\):\n     \\[\n     F(0) = 0\n     \\]\n\n   - When \\( a = \\frac{\\pi}{2} \\):\n     \\[\n     F\\left( \\frac{\\pi}{2} \\right) = \\int_{0}^{\\frac{\\pi}{2}} f(x) \\sin x \\, dx - \\int_{0}^{\\frac{\\pi}{2}} f(x) \\cos x \\, dx\n     \\]\n\n3. **Analyze the behavior of \\( F(a) \\):**\n\n   Since \\( f \\) is increasing and non-negative, and \\( \\sin x \\) and \\( \\cos x \\) are positive in \\( \\left[ 0, \\frac{\\pi}{2} \\right] \\), the integrals are well-defined.\n\n4. **Apply the Intermediate Value Theorem:**\n\n   Since \\( F(a) \\) is continuous and \\( F(0) = 0 \\), if \\( F\\left( \\frac{\\pi}{2} \\right) \\neq 0 \\), by the Intermediate Value Theorem, there must exist some \\( a \\in \\left[ 0, \\frac{\\pi}{2} \\right] \\) such that \\( F(a) = 0 \\).\n\n   Given that \\( f \\) is increasing, it is reasonable to assume that \\( F\\left( \\frac{\\pi}{2} \\right) \\) is non-zero. Therefore, there exists \\( a \\in \\left[ \\frac{\\pi}{4}, \\frac{\\pi}{2} \\right] \\) such that:\n   \\[\n   \\int_{0}^{a} f(x) \\sin x \\, dx = \\int_{0}^{a} f(x) \\cos x \\, dx\n   \\]\n\n\\(\\blacksquare\\)",
+    "tier_hint": "mixed",
+    "dependency_ids": [
+      "ALG_L1_REARRANGEMENT"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Use the symmetry substitution u = pi/2 - x and trigonometric identities to rewrite the integral with cos u - sin u.",
+      "Combine the original and transformed integrals and use monotonicity of f to establish the required nonnegativity in part (a).",
+      "Define F(a) = integral from 0 to a of f(x)(sin x - cos x) dx and establish continuity with F(pi/4) <= 0 and F(pi/2) >= 0 using part (a).",
+      "Apply the Intermediate Value Theorem on [pi/4, pi/2] to obtain a with F(a) = 0, proving part (b)."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_718",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "(a) Determine the largest possible value $M$ that $x + y + z$ can take if $x$, $y$, and $z$ are positive real numbers satisfying\n\n$$\n16 x y z = (x + y)^2 (x + z)^2\n$$\n\n(b) Show that there are infinitely many triples $(x, y, z)$ of positive rational numbers such that\n\n$$\n16 x y z = (x + y)^2 (x + z)^2 \\text{ and } x + y + z = M\n$$",
+    "reference_proof": "### L\u00f6sung:\n#### Teil (a)\n1. Gegeben ist die Gleichung:\n   \\[\n   16 x y z = (x + y)^2 (x + z)^2\n   \\]\n2. Zur Anwendung der Arithmetisch-Geometrischen Mittelungleichung (AM-GM) f\u00fchren wir eine Umformung ein:\n   \\[\n   4 \\sqrt{x y z} = (x + y)(x + z)\n   \\]\n3. Die Terme $(x + y)(x + z)$ kann man weiter umformen:\n   \\[\n   (x + y)(x + z) = x^2 + xz + xy + yz\n   \\]\n   Um zu pr\u00fcfen, ob sich dieser Ausdruck durch AM-GM absch\u00e4tzen l\u00e4sst, beachtet man, dass:\n   \\[\n   (x + y)(x + z) = x(x + y + z) + yz\n   \\]\n4. Wir wenden die AM-GM-Ungleichung an:\n   \\[\n   x(x + y + z) + yz \\geq 2 \\sqrt{x y z (x + y + z)}\n   \\]\n5. Durch Quadrieren der beiden Seiten und Vergleich mit der gegeben Bedingung ziehen wir:\n   \\[\n   4 \\sqrt{x y z} \\geq 2 \\sqrt{x y z (x + y + z)}\n   \\]\n   Dies f\u00fchrt zu:\n   \\[\n   2 \\geq \\sqrt{x + y + z}\n   \\]\n6. Durch Quadrieren beider Seiten ergibt sich:\n   \\[\n   4 \\geq x + y + z\n   \\]\n7. Da wir im zweiten Teil unendlich viele Tripel angeben werden, f\u00fcr die \\(x + y + z = 4\\) gilt, folgt:\n   \\[\n   M = 4\n   \\]\n\n#### Teil (b)\n1. Wir betrachten den Gleichheitsfall der angewandten Ungleichung:\n   \\[\n   x(x + y + z) = yz\n   \\]\n   Zus\u00e4tzlich soll \\(x + y + z = 4\\) gelten.\n2. Setzen wir \\(y = t\\) mit \\(t\\) rational, erhalten wir:\n   \\[\n   x(4) = t(4 - x - t)\n   \\]\n   Dies l\u00f6st sich nach \\(x\\) auf:\n   \\[\n   x = \\frac{4t - t^2}{4 + t}\n   \\]\n3. Dann ergibt sich f\u00fcr \\(z\\):\n   \\[\n   z = 4 - x - y = 4 - \\frac{4t - t^2}{4 + t} - t = \\frac{16 - 4t}{4 + t}\n   \\]\n4. Diese Ausdr\u00fccke f\u00fcr \\(x\\) und \\(z\\) sind positiv und rational, wenn \\(0 < t < 4\\).\n5. Damit sind die Tripel:\n   \\[\n   \\left( \\frac{4t - t^2}{4 + t}, t, \\frac{16 - 4t}{4 + t} \\right)\n   \\]\n   mit \\(0 < t < 4\\) unendlich viele L\u00f6sungen.\n\n### Conclusion:\n\\[\n\\boxed{M = 4}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "ALG_L0_AMGM"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Rewrite the given equation as (x+y)(x+z) = 4\u221a(xyz) and use the identity (x+y)(x+z) = x(x+y+z) + yz.",
+      "Apply AM-GM to x(x+y+z) + yz to obtain x(x+y+z) + yz \u2265 2\u221a(xyz(x+y+z)); combining with the equation gives x+y+z \u2264 4.",
+      "For equality at x+y+z = 4, the AM-GM equality condition is x(x+y+z) = yz; setting y = t and solving yields x = t(4-t)/(4+t) and z = (16-4t)/(4+t).",
+      "For every rational t with 0 < t < 4, these expressions give positive rational triples satisfying the equality condition and original equation, so infinitely many exist and M = 4."
+    ],
+    "valid": true
+  },
+  {
+    "id": "NUMINA_728",
+    "source": "NuminaMath-olympiads",
+    "domain": "Algebra",
+    "statement": "Find all pairs of positive numbers \\((x, y)\\) that satisfy the system of equations:\n\\[\n\\left\\{\n\\begin{array}{l}\n2 x - \\sqrt{x y} - 4 \\sqrt{\\frac{x}{y}} + 2 = 0 \\\\\n2 x^{2} + x^{2} y^{4} = 18 y^{2}.\n\\end{array}\n\\right.\n\\]",
+    "reference_proof": "Firstly, let us introduce new variables to simplify the given system of equations. Define:\n\\[\nu = \\sqrt{\\frac{x}{y}}, \\quad v = \\sqrt{x y}\n\\]\nGiven that both \\(x\\) and \\(y\\) are positive, we have \\(u > 0\\) and \\(v > 0\\).\n\nFrom these new variables, we can express \\(x\\) and \\(y\\) as follows:\n\\[\nu v = \\sqrt{\\frac{x}{y}} \\cdot \\sqrt{x y} = \\sqrt{x^2} = |x| = x\n\\]\nSince \\(x\\) is positive, \\(x = u v\\).\n\nSimilarly,\n\\[\n\\frac{v}{u} = \\sqrt{x y} \\div \\sqrt{\\frac{x}{y}} = \\sqrt{y^2} = |y| = y\n\\]\nSince \\(y\\) is positive, \\(y = \\frac{v}{u}\\).\n\nNow, using these substitutions, the system of equations:\n\\[\n\\begin{cases}\n2x - \\sqrt{xy} - 4 \\sqrt{\\frac{x}{y}} + 2 = 0 \\\\\n2x^2 + x^2y^4 = 18y^2\n\\end{cases}\n\\]\nbecomes:\n\\[\n\\begin{cases}\n2uv - v - 4u + 2 = 0 \\\\\n2u^2v^2 + \\frac{v^6}{u^2} = \\frac{18v^2}{u^2}\n\\end{cases}\n\\]\n\n### Simplifying the first equation:\nThe first equation is:\n\\[\n2uv - v - 4u + 2 = 0\n\\]\n\nWe can factor this equation:\n\\[\n(2u - 1)(v - 2) = 0\n\\]\n\nThus, we have:\n1. \\(v = 2\\)\n2. \\(2u - 1 = 0 \\Rightarrow u = \\frac{1}{2}\\)\n\n### Case 1: When \\(v = 2\\):\nSubstituting \\(v = 2\\) into the second equation:\n\\[\nv^4 + 2u^4 = 18\n\\]\nyield:\n\\[\n2u^4 + 2^4 = 18\n\\]\n\\[\n2u^4 + 16 = 18\n\\]\n\\[\n2u^4 = 2\n\\]\n\\[\nu^4 = 1\n\\]\n\\[\nu = 1\n\\]\n\nSo, for this case, we have:\n\\[\nx = uv = 1 \\cdot 2 = 2, \\quad y = \\frac{v}{u} = \\frac{2}{1} = 2\n\\]\n\nThis gives the pair \\((x, y) = (2, 2)\\).\n\n### Case 2: When \\(u = \\frac{1}{2}\\):\nSubstituting \\(u = \\frac{1}{2}\\) into the second equation:\n\\[\nv^4 + 2u^4 = 18\n\\]\nyield:\n\\[\nv^4 + 2 \\left( \\frac{1}{2} \\right)^4 = 18\n\\]\n\\[\nv^4 + 2 \\cdot \\frac{1}{16} = 18\n\\]\n\\[\nv^4 + \\frac{1}{8} = 18\n\\]\n\\[\nv^4 = 18 - \\frac{1}{8}\n\\]\n\\[\nv^4 = \\frac{144 - 1}{8}\n\\]\n\\[\nv^4 = \\frac{143}{8}\n\\]\n\\[\nv = \\sqrt[4]{\\frac{143}{2}} \\left(\\text{Simplifying the fraction}\\right)\n\\]\n\\[\nv = \\frac{\\sqrt[4]{286}}{2}\n\\]\n\nSo, for this case, we have:\n\\[\nx = uv = \\left(\\frac{1}{2}\\right) \\cdot \\frac{\\sqrt[4]{286}}{2} = \\frac{\\sqrt[4]{286}}{4}, \\quad y = \\frac{v}{u} = \\frac{\\frac{\\sqrt[4]{286}}{2}}{\\frac{1}{2}} = \\sqrt[4]{286}\n\\]\n\nThis gives the pair \\((x, y) = \\left(\\frac{\\sqrt[4]{286}}{4}, \\sqrt[4]{286}\\right)\\).\n\nIn conclusion, the pairs of positive numbers \\((x, y)\\) that satisfy the system of equations are:\n\\[\n\\boxed{(2, 2), \\left(\\frac{\\sqrt[4]{286}}{4}, \\sqrt[4]{286}\\right)}\n\\]",
+    "tier_hint": "transfer",
+    "dependency_ids": [
+      "ALG_L2_RECIP_SUB"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Introduce positive variables u = sqrt(x/y) and v = sqrt(xy), giving x = uv and y = v/u.",
+      "Transform the first equation into 2uv - v - 4u + 2 = 0 and factor it as (2u - 1)(v - 2) = 0, so v = 2 or u = 1/2.",
+      "Transform the second equation into 2u^4 + v^4 = 18 after substitution and cancellation.",
+      "Solve each branch for positive u and v, then recover the pairs (2, 2) and (286^(1/4)/4, 286^(1/4))."
+    ],
+    "valid": true
+  }
+]

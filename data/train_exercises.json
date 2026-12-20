@@ -1,0 +1,94 @@
+[
+  {
+    "id": "TRAIN_NT_1",
+    "domain": "Number Theory",
+    "source": "Textbook Ex 1.1",
+    "statement": "Prove that for every positive integer n >= 2, n does not divide 2^n - 1.",
+    "reference_proof": "Let p be the smallest prime factor of n. Then gcd(n, p-1)=1 and ord_p(2) | gcd(n, p-1) = 1, impossible.",
+    "dependency_ids": [
+      "NT_L1_ORD"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Let p be the smallest prime factor of n (noting n is odd so p >= 3).",
+      "Show d = ord_p(2) divides both n and p - 1.",
+      "Use minimality of p to deduce gcd(n, p - 1) = 1, hence d = 1, contradiction."
+    ]
+  },
+  {
+    "id": "TRAIN_NT_2",
+    "domain": "Number Theory",
+    "source": "Textbook Ex 1.2",
+    "statement": "Let p be an odd prime and n a positive integer. Prove that v_p((p+1)^n - 1) = v_p(n) + 1.",
+    "reference_proof": "Apply LTE with x = p + 1, y = 1, since p | (p + 1 - 1) and p \u2224 (p+1), p \u2224 1.",
+    "dependency_ids": [
+      "NT_L1_LTE"
+    ],
+    "depth": 1,
+    "milestones": [
+      "Check LTE hypotheses: p is odd, p | (p+1) - 1, p \u2224 p+1, p \u2224 1.",
+      "Conclude v_p((p+1)^n - 1) = v_p(p) + v_p(n) = 1 + v_p(n)."
+    ]
+  },
+  {
+    "id": "TRAIN_ALG_1",
+    "domain": "Algebra",
+    "source": "Textbook Ex 2.1",
+    "statement": "For positive real numbers a, b, c, prove that a^2/(b+c) + b^2/(c+a) + c^2/(a+b) >= (a+b+c)/2.",
+    "reference_proof": "Direct application of Titu's Lemma: sum a^2/(b+c) >= (a+b+c)^2 / (2(a+b+c)) = (a+b+c)/2.",
+    "dependency_ids": [
+      "ALG_L1_TITU"
+    ],
+    "depth": 1,
+    "milestones": [
+      "Apply Titu's Lemma (Cauchy-Schwarz in Engel form) to the three terms.",
+      "Simplify (a+b+c)^2 / (2(a+b+c)) = (a+b+c)/2."
+    ]
+  },
+  {
+    "id": "TRAIN_ALG_2",
+    "domain": "Algebra",
+    "source": "Textbook Ex 2.2",
+    "statement": "Let x, y, z > 0 with xyz = 1. Prove that x^2 + y^2 + z^2 >= x + y + z.",
+    "reference_proof": "By AM-GM, x+y+z >= 3(xyz)^(1/3) = 3, and by Cauchy-Schwarz x^2+y^2+z^2 >= (x+y+z)^2/3 >= x+y+z.",
+    "dependency_ids": [
+      "ALG_L0_AMGM",
+      "ALG_L1_TITU"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Show x + y + z >= 3 using AM-GM and xyz = 1.",
+      "Apply Cauchy-Schwarz to get x^2 + y^2 + z^2 >= (x+y+z)^2 / 3 >= x + y + z."
+    ]
+  },
+  {
+    "id": "TRAIN_COMB_1",
+    "domain": "Combinatorics",
+    "source": "Textbook Ex 3.1",
+    "statement": "Given any n integers a_1, ..., a_n, prove there exists a non-empty subset whose sum is divisible by n.",
+    "reference_proof": "Define n+1 prefix sums S_0=0, S_1, ..., S_n; by PHP two have the same remainder mod n.",
+    "dependency_ids": [
+      "COMB_L0_PHP"
+    ],
+    "depth": 1,
+    "milestones": [
+      "Define n+1 prefix sums S_0 = 0, S_1, ..., S_n.",
+      "Apply Pigeonhole Principle modulo n to get S_i \u2261 S_j (mod n) with i < j, so S_j - S_i is divisible by n."
+    ]
+  },
+  {
+    "id": "TRAIN_COMB_2",
+    "domain": "Combinatorics",
+    "source": "Textbook Ex 3.2",
+    "statement": "A pebble is at (0, 0) in the first quadrant. In each step, we may remove a pebble at (x, y) and place two pebbles at (x+1, y) and (x, y+1). Prove that we can never clear the set {(0,0), (1,0), (0,1)} of all pebbles.",
+    "reference_proof": "Weight w(x, y) = 2^(-(x+y)) is invariant = 1. Outside {(0,0),(1,0),(0,1)} total possible weight is sum_{k>=2} (k+1) 2^(-k) = 1, only achieved at infinity.",
+    "dependency_ids": [
+      "COMB_L2_WEIGHT_INV"
+    ],
+    "depth": 2,
+    "milestones": [
+      "Assign weight w(x,y) = 2^(-(x+y)) and prove total weight is invariant (= 1).",
+      "Sum weights over all cells with x + y >= 2 (finite subset < sum_{k>=2} (k+1)2^(-k) = 1) to reach contradiction."
+    ]
+  }
+]
